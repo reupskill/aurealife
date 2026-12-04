@@ -1,94 +1,79 @@
+import Image from "next/image";
 import { Logo } from "@/components/ui/Logo";
-import { BodyScan } from "./BodyScan";
+import { Eyebrow } from "@/components/ui/primitives";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
-/**
- * Alternative second lines approved for A/B testing:
- * "Then change it." | "Then rewrite it." | "Before it finds you." |
- * "Then add years to it." | "Then outlive it." | "It's in your blood."
- */
-export const HERO_LINE_TWO = "Then change it.";
-
-const navLinks = [
+const nav = [
+  { href: "#approach", label: "Our approach" },
+  { href: "#biology", label: "Your biology" },
   { href: "#membership", label: "Membership" },
-  { href: "#systems", label: "What we test" },
-  { href: "#next", label: "The future" },
+  { href: "#faq", label: "FAQ" },
 ];
 
-const marqueeItems = [
-  "ApoB", "HbA1c", "Testosterone", "eGFR", "Ferritin", "hs-CRP", "Vitamin D", "Genotype",
-  "TSH", "Lp(a)", "Insulin", "AMH", "PSA", "G6PD", "Cortisol", "Omega-3",
+const pillars = [
+  { label: "Personal to you", icon: <><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" /><path d="M9 12l2 2 4-4" /></> },
+  { label: "Grounded in science", icon: <><path d="M9 3h6" /><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3" /></> },
+  { label: "Private by design", icon: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></> },
 ];
 
 export function Hero() {
   return (
-    <header className="relative bg-abyss bg-[radial-gradient(900px_700px_at_70%_45%,rgba(18,162,143,0.22)_0%,rgba(5,15,21,0)_65%)]">
-      <nav aria-label="Main" className="relative z-30 mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-8 py-6">
+    <>
+      <nav aria-label="Main" className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 py-6 md:px-10">
         <Logo />
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="hidden text-sm font-medium text-muted no-underline hover:text-ink sm:inline">
-              {l.label}
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          {nav.map((n) => (
+            <a key={n.href} href={n.href} className="hidden text-[15px] text-soft no-underline hover:text-ink md:inline">
+              {n.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-abyss no-underline"
-          >
-            Talk to us
+          <a href="#join" className="inline-flex min-h-[46px] items-center rounded-full bg-ink px-[22px] text-sm font-medium text-ivory no-underline">
+            Join the waitlist
           </a>
         </div>
       </nav>
 
-      <section id="top" className="relative z-20 mx-auto flex max-w-[1280px] flex-wrap items-center gap-10 px-8 pt-6 pb-[72px]">
-        <div className="flex min-w-0 flex-[1_1_540px] flex-col gap-7">
-          <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-raised/60 px-3.5 py-2 text-[13px] text-soft">
-            <span className="animate-glow h-2 w-2 rounded-full bg-mint" />
-            Coming soon
-          </span>
-          <h1 className="m-0 font-display text-[clamp(54px,7.4vw,108px)] leading-[0.95] font-semibold tracking-[-0.045em]">
-            See your future.
-            <br />
-            <span className="text-gradient-mint-x">{HERO_LINE_TWO}</span>
+      <header id="top" className="mx-auto flex max-w-[1320px] flex-wrap items-stretch gap-14 px-6 pt-8 pb-24 md:px-10">
+        <div className="flex min-w-0 flex-[1_1_520px] flex-col justify-center gap-7 py-6">
+          <Eyebrow>A private membership · By invitation</Eyebrow>
+          <h1 className="m-0 font-serif text-[clamp(56px,6.6vw,96px)] leading-[0.98] font-normal tracking-[-0.02em]">
+            Know what your body is <em className="text-teal">telling&nbsp;you.</em>
           </h1>
-          <p className="m-0 max-w-[480px] text-[clamp(18px,1.5vw,21px)] leading-normal text-soft">
-            One simple blood test shows you how your body is really doing, and how to feel your best for years to come.
+          <p className="m-0 max-w-[480px] text-[19px] leading-[1.55] text-body">
+            A private health membership for people who intend to live long, and live well. Opening soon, by invitation.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#membership"
-              className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-mint px-7 text-[15px] font-semibold text-abyss no-underline"
-            >
-              Explore the membership <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="#systems"
-              className="inline-flex min-h-14 items-center rounded-full border border-line px-7 text-[15px] font-medium text-ink no-underline"
-            >
-              What we test
-            </a>
-          </div>
+          <WaitlistForm source="hero" />
+          <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-7 gap-y-3 border-t border-edge p-0 pt-6">
+            {pillars.map((p) => (
+              <li key={p.label} className="inline-flex items-center gap-2 text-sm text-soft">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {p.icon}
+                </svg>
+                {p.label}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="flex min-w-0 flex-[1_1_460px] justify-center">
-          <div className="-mb-[190px] origin-top scale-[0.7] sm:mb-0 sm:scale-100">
-            <BodyScan />
-          </div>
-        </div>
-      </section>
-
-      <div
-        aria-hidden="true"
-        className="relative z-20 overflow-hidden border-y border-raised bg-abyss/70 py-[18px] whitespace-nowrap"
-      >
-        <div className="animate-marquee inline-flex gap-10 pl-10 font-display text-[15px] text-faint">
-          {[...marqueeItems, ...marqueeItems].map((m, i) => (
-            <span key={i} className="inline-flex gap-10">
-              <span>{m}</span>
-              <span className="text-mint">✦</span>
+        <div className="relative min-h-[520px] min-w-0 flex-[1_1_520px] overflow-hidden rounded-[28px] md:min-h-[640px]">
+          <Image
+            src="/images/hero.jpg"
+            alt="A woman in her sixties stretching outdoors in warm morning light"
+            fill
+            priority
+            sizes="(min-width: 1100px) 50vw, 100vw"
+            className="object-cover object-[center_30%]"
+          />
+          <div className="absolute bottom-6 left-6 flex w-[280px] max-w-[calc(100%-48px)] flex-col gap-2.5 rounded-[20px] bg-white/95 p-[22px] shadow-[0_20px_50px_rgba(14,30,34,0.18)] backdrop-blur-md">
+            <Eyebrow>Founding membership</Eyebrow>
+            <span className="font-serif text-[30px] leading-[1.05]">
+              By invitation.
+              <br />
+              <em className="text-teal">Limited places.</em>
             </span>
-          ))}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
