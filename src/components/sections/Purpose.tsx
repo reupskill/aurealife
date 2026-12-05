@@ -6,7 +6,7 @@ export function Purpose() {
     <section className="flex flex-wrap items-stretch bg-ink text-ivory">
       <div className="flex min-w-0 flex-[1_1_560px] flex-col justify-center gap-7 px-[clamp(24px,6vw,96px)] py-[clamp(64px,9vw,140px)]">
         <Eyebrow tone="mint">Why we exist</Eyebrow>
-        <p className="m-0 font-serif text-[clamp(44px,5vw,76px)] leading-[1.02] tracking-[-0.015em]">
+        <p className="m-0 font-serif text-[clamp(44px,5vw,76px)] leading-[1.02] tracking-[-0.03em]">
           We exist to give humanity <em className="text-mint">more healthy years</em> of life.
         </p>
         <p className="m-0 max-w-[460px] text-lg leading-[1.55] text-[#B9C4C2]">

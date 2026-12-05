@@ -64,7 +64,7 @@ export function MemberApp() {
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-[72px] px-6 py-24 md:px-10 md:py-[120px]">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
           <Eyebrow tone="mint">For members</Eyebrow>
-          <h2 className="m-0 font-serif text-[clamp(40px,4.6vw,68px)] leading-[1.02] font-normal tracking-[-0.015em]">
+          <h2 className="m-0 font-serif text-[clamp(40px,4.6vw,68px)] leading-[1.02] tracking-[-0.03em]">
             Your health, in one <em className="text-mint">quiet</em> place.
           </h2>
           <p className="m-0 max-w-[440px] text-lg leading-[1.55] text-[#B9C4C2]">

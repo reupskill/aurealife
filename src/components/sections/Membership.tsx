@@ -14,7 +14,7 @@ export function Membership() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[760px] flex-col gap-4">
             <Eyebrow>The membership</Eyebrow>
-            <h2 className="m-0 font-serif text-[clamp(40px,4.6vw,68px)] leading-[1.02] font-normal tracking-[-0.015em]">
+            <h2 className="m-0 font-serif text-[clamp(40px,4.6vw,68px)] leading-[1.02] tracking-[-0.03em]">
               Attention, <em>not appointments.</em>
             </h2>
           </div>

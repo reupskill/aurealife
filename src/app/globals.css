@@ -24,9 +24,9 @@
   --color-watch: #8a5200;
   --color-watch-bg: #f7ebd3;
 
-  --font-serif: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-brand: var(--font-sora), var(--font-inter), sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: var(--font-sora), var(--font-hanken), sans-serif;
 }
 
 html {
@@ -38,6 +38,13 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Fraunces is set light, with optical sizing, wherever the serif is used. */
+.font-serif {
+  font-weight: 300;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
 
 :focus-visible {

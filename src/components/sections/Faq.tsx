@@ -16,14 +16,14 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto flex max-w-[1320px] flex-wrap gap-16 px-6 py-24 md:px-10 md:py-[120px]">
-      <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
+    <section id="faq" className="mx-auto flex max-w-[1320px] flex-col gap-12 px-6 py-24 md:px-10 md:py-[120px]">
+      <div className="flex flex-col gap-4">
         <Eyebrow>Questions</Eyebrow>
-        <h2 className="m-0 font-serif text-[clamp(40px,4.4vw,60px)] leading-[1.02] font-normal">Good to know.</h2>
+        <h2 className="m-0 font-serif text-[clamp(40px,4.4vw,60px)] leading-[1.02]">Good to know.</h2>
       </div>
-      <div className="min-w-0 flex-[2_1_560px] border-t border-rule">
+      <div className="gap-x-[72px] lg:columns-2">
         {faqs.map((f) => (
-          <details key={f.q} className="border-b border-rule py-6">
+          <details key={f.q} className="break-inside-avoid border-t border-rule py-6">
             <summary className="flex min-h-11 items-center justify-between gap-4 text-[19px] font-medium">
               {f.q}
               <span aria-hidden="true" className="faq-plus font-serif text-[32px] text-teal transition-transform duration-200">

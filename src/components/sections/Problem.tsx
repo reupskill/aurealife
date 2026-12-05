@@ -12,7 +12,7 @@ export function Problem() {
       <div className="mx-auto flex max-w-[1320px] flex-col gap-16 px-6 py-24 md:px-10 md:py-[120px]">
         <div className="flex max-w-[900px] flex-col gap-[18px]">
           <Eyebrow tone="amber">The problem</Eyebrow>
-          <h2 className="m-0 font-serif text-[clamp(44px,5.4vw,80px)] leading-none font-normal tracking-[-0.02em]">
+          <h2 className="m-0 font-serif text-[clamp(44px,5.4vw,80px)] leading-none tracking-[-0.02em]">
             We only look when something feels wrong. <em className="text-amber">By then, years have passed.</em>
           </h2>
         </div>

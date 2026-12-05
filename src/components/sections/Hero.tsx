@@ -36,7 +36,7 @@ export function Hero() {
       <header id="top" className="mx-auto flex max-w-[1320px] flex-wrap items-stretch gap-14 px-6 pt-8 pb-24 md:px-10">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col justify-center gap-7 py-6">
           <Eyebrow>A private membership · By invitation</Eyebrow>
-          <h1 className="m-0 font-serif text-[clamp(56px,6.6vw,96px)] leading-[0.98] font-normal tracking-[-0.02em]">
+          <h1 className="m-0 font-serif text-[clamp(48px,5.6vw,84px)] leading-none tracking-[-0.035em]">
             Know what your body is <em className="text-teal">telling&nbsp;you.</em>
           </h1>
           <p className="m-0 max-w-[480px] text-[19px] leading-[1.55] text-body">

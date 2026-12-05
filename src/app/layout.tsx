@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, Sora } from "next/font/google";
+import { Fraunces, Hanken_Grotesk, Sora } from "next/font/google";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["600"], display: "swap" });
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${instrument.variable} ${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${hanken.variable} ${sora.variable}`}>
       <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">{children}</body>
     </html>
   );

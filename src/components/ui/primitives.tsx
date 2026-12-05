@@ -8,7 +8,7 @@ export function Eyebrow({ children, tone = "teal" }: { children: ReactNode; tone
 
 export function Heading({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <h2 className={`m-0 font-serif text-[clamp(40px,4.4vw,64px)] leading-[1.02] font-normal tracking-[-0.015em] ${className}`}>
+    <h2 className={`m-0 font-serif text-[clamp(40px,4.4vw,64px)] leading-[1.02] tracking-[-0.03em] ${className}`}>
       {children}
     </h2>
   );
