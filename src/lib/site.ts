@@ -2,7 +2,7 @@
 export const site = {
   /** Shown as "Join {waitlistCount} people already on the list". */
   waitlistCount: "over 2,000",
-  priceLine: "Membership from $350 a year.",
+  priceLine: "Membership from $250 a year.",
   domain: "aurealife.co",
   handle: "@aurealife",
 };

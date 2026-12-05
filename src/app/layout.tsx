@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: "We exist to give humanity more healthy years of life.",
     url: "https://aurealife.co",
     siteName: "Aurea",
-    images: ["/images/hero.jpg"],
+    images: ["/img/stretch.jpg"],
     type: "website",
   },
 };

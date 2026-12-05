@@ -68,3 +68,10 @@ details[open] .faq-plus {
     scroll-behavior: auto;
   }
 }
+
+/* Styles carried over from the design canvas pages. */
+a { color: var(--color-teal); }
+a:hover { color: var(--color-ink); }
+input, button { font-family: inherit; }
+input::placeholder { color: #7a8583; }
+details[open] .au-plus { transform: rotate(45deg); }
