@@ -372,6 +372,10 @@ export function HomeView() {
           <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(80px, 9vw, 140px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
           <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
         </div>
+        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(56px, 6vw, 96px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>200,000+</span>
+          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>patients in the data our technology was trained on, with over 24 million biomarker data points.</span>
+        </div>
       </div>
       <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
         <div style={{"display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
