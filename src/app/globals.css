@@ -75,3 +75,12 @@ a:hover { color: var(--color-ink); }
 input, button { font-family: inherit; }
 input::placeholder { color: #7a8583; }
 details[open] .au-plus { transform: rotate(45deg); }
+
+/* Biomarkers A–Z: compact sticky bar on phones */
+@media (max-width: 640px) {
+  .bm-bar { padding: 12px 20px !important; gap: 10px !important; }
+  .bm-area { display: none; }
+  .bm-letters { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+  .bm-letters::-webkit-scrollbar { display: none; }
+  .bm-letters > * { flex: 0 0 auto; }
+}
