@@ -15,11 +15,20 @@ export async function POST(request: Request) {
   let email = "";
   let source = "";
   let company = "";
+  const details: Record<string, string> = {};
   try {
     const body = await request.json();
     email = String(body.email ?? "").trim().toLowerCase();
     source = String(body.source ?? "").slice(0, 40);
     company = String(body.company ?? "");
+    // Optional extra fields from lead forms (quiz score, organisation, team size...).
+    // Only short strings with known keys are kept.
+    if (body.details && typeof body.details === "object") {
+      for (const key of ["name", "organisation", "teamSize", "orgType", "role", "audience", "score", "band", "relation"]) {
+        const v = (body.details as Record<string, unknown>)[key];
+        if (v != null && String(v).trim()) details[key] = String(v).trim().slice(0, 120);
+      }
+    }
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
@@ -41,7 +50,7 @@ export async function POST(request: Request) {
     const res = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, source, joinedAt: new Date().toISOString() }),
+      body: JSON.stringify({ email, source, ...details, joinedAt: new Date().toISOString() }),
     });
     if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
   } catch (err) {
