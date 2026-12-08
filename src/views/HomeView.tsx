@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
+import { Compare } from "@/components/Compare";
 import { site } from "@/lib/site";
 import { useWaitlist, usePricing } from "@/lib/canvas";
 
@@ -104,51 +105,8 @@ export function HomeView() {
     </div>
     <p style={{"flex": "1 1 360px", "minWidth": "0", "margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856"}}>{"Keep your watch. Aurea brings its data in, then adds everything it can't see."}</p>
   </div>
-  <div style={{"overflowX": "auto", "borderRadius": "28px", "background": "#FFFFFF", "border": "1px solid #E3DDD2"}}>
-    <table style={{"width": "100%", "minWidth": "860px", "borderCollapse": "collapse", "textAlign": "left"}}>
-      <caption style={{"position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)"}}>How a fitness tracker and a routine check-up compare with Aurea</caption>
-      <thead>
-        <tr>
-          <th scope="col" style={{"width": "22%", "padding": "28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#6B7674"}}></th>
-          <th scope="col" style={{"width": "24%", "padding": "28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#6B7674"}}>YOUR FITNESS TRACKER</th>
-          <th scope="col" style={{"width": "24%", "padding": "28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#6B7674"}}>A ROUTINE CHECK-UP</th>
-          <th scope="col" style={{"width": "30%", "padding": "28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "background": "#0E1E22", "color": "#7FD8C8", "borderTopRightRadius": "28px"}}>AUREA</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row" style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px"}}>What it sees</th>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Movement, sleep and heart rate</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>A handful of numbers</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid rgba(246,242,234,0.12)", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "16px", "lineHeight": "1.55"}}>120+ signals from inside your body, plus your tracker</td>
-        </tr>
-        <tr>
-          <th scope="row" style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px"}}>When it helps</th>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Today</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>When something already feels wrong</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid rgba(246,242,234,0.12)", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "16px", "lineHeight": "1.55"}}>Years ahead, and all year round</td>
-        </tr>
-        <tr>
-          <th scope="row" style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px"}}>What you get</th>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Scores and streaks</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>“Come back if it gets worse”</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid rgba(246,242,234,0.12)", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "16px", "lineHeight": "1.55"}}>A clear plan for food, movement, sleep and more</td>
-        </tr>
-        <tr>
-          <th scope="row" style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px"}}>Who is behind it</th>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>An algorithm</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid #ECE7DE", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>A busy doctor, for a few minutes</td>
-          <td style={{"padding": "26px 28px", "borderBottom": "1px solid rgba(246,242,234,0.12)", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "16px", "lineHeight": "1.55"}}>Scientists, doctors and technology, working together</td>
-        </tr>
-        <tr>
-          <th scope="row" style={{"padding": "26px 28px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px"}}>Your information</th>
-          <td style={{"padding": "26px 28px", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>In one app</td>
-          <td style={{"padding": "26px 28px", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Scattered across clinics and paper</td>
-          <td style={{"padding": "26px 28px", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "16px", "lineHeight": "1.55", "borderBottomRightRadius": "28px"}}>In one private place that is yours</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  {/* Custom visual comparison, not from the canvas: keep when regenerating. */}
+  <Compare />
 </section>
 
 
