@@ -42,10 +42,10 @@ body {
 
 /* Fraunces is set light, with optical sizing, wherever the serif is used. */
 .font-serif {
-  font-weight: 300;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
+:root { --font-fraunces: var(--font-hanken); }
 
 :focus-visible {
   outline: 2px solid var(--color-teal);
@@ -75,3 +75,56 @@ a:hover { color: var(--color-ink); }
 input, button { font-family: inherit; }
 input::placeholder { color: #7a8583; }
 details[open] .au-plus { transform: rotate(45deg); }
+
+/* Lead pages: restore list markers inside guides and the health check */
+.au-prose ul { list-style: disc; }
+.au-prose ol { list-style: decimal; }
+
+/* Biomarkers A–Z: compact sticky bar on phones */
+@media (max-width: 640px) {
+  .bm-bar { padding: 12px 20px !important; gap: 10px !important; }
+  .bm-area { display: none; }
+  .bm-letters { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+  .bm-letters::-webkit-scrollbar { display: none; }
+  .bm-letters > * { flex: 0 0 auto; }
+}
+
+/* Comparison cards: rows only need equal heights when cards sit side by side */
+@media (max-width: 960px) { .cmp-block { min-height: 0 !important; } }
+
+/* Premium motion: one easing curve everywhere, gentle and quick. */
+:root { --ease-au: cubic-bezier(.2, .7, .2, 1); }
+h1, h2, h3 { text-wrap: balance; }
+/* Headings: one confident sans, bold and tightly set. Accent words stay upright and change colour instead. */
+[style*="--font-fraunces"] { font-weight: 700 !important; letter-spacing: -0.035em !important; }
+[style*="--font-fraunces"] em, .font-serif em { font-style: normal; }
+p { text-wrap: pretty; }
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-au), transform 1s var(--ease-au); }
+.rv.rv-in { opacity: 1; transform: none; }
+a, button { transition: color .25s var(--ease-au), background-color .25s var(--ease-au), transform .3s var(--ease-au), box-shadow .3s var(--ease-au), opacity .25s; }
+a[style*="border-radius: 999px"]:hover, button[style*="border-radius: 999px"]:hover, .au-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(14, 30, 34, .45);
+}
+img { transition: transform 1.2s var(--ease-au); }
+details > p, details > div { animation: au-open .45s var(--ease-au); }
+@keyframes au-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq-item summary:hover .au-plus { background: #0E1E22; color: #F6F2EA !important; border-color: #0E1E22 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  details > p, details > div { animation: none; }
+  a, button, img { transition: none; }
+}
+@media (max-width: 640px) { .faq-item > p { padding-right: 0 !important; } #faq { padding-top: 72px !important; padding-bottom: 72px !important; } }
+.mk-pill:hover { filter: brightness(1.15); }
+.mk-card { animation: au-open .45s var(--ease-au); }
+@media (prefers-reduced-motion: reduce) { .mk-card { animation: none; } }
+/* Calculator sliders */
+.au-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #E3DDD2; outline-offset: 6px; }
+.au-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 999px; background: #0E1E22; border: 4px solid #FFFFFF; box-shadow: 0 2px 8px rgba(14,30,34,.3); cursor: pointer; }
+.au-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: #0E1E22; border: 4px solid #FFFFFF; box-shadow: 0 2px 8px rgba(14,30,34,.3); cursor: pointer; }
+.lift-card { transition: transform .35s var(--ease-au), box-shadow .35s var(--ease-au); }
+.lift-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(14,30,34,.35); }
+@media (max-width: 640px) { .yr-title { display: none; } }
+@media (max-width: 640px) { img[src="/img/app-home-night.webp"] { display: none; } }
+.au-consent { margin: -6px 0 0; font-size: 12px; line-height: 1.5; opacity: .7; }

@@ -2,6 +2,28 @@
 
 import { useState, type CSSProperties, type FormEvent } from "react";
 
+/** Campaign tags from the page address, kept with each sign-up. */
+function utm() {
+  if (typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  const out: Record<string, string> = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const v = q.get(k);
+    if (v) out[k] = v.slice(0, 100);
+  }
+  return out;
+}
+
+/** "How did you hear about us?" answers, if given. */
+function heard(data: FormData) {
+  const out: Record<string, string> = {};
+  for (const k of ["heardAbout", "heardAboutDetail"]) {
+    const v = String(data.get(k) || "").trim();
+    if (v) out[k] = v.slice(0, 120);
+  }
+  return out;
+}
+
 /** Waitlist sign-up shared by every form on the site. Posts to /api/waitlist. */
 export function useWaitlist(source: string) {
   const [joined, setJoined] = useState(false);
@@ -15,7 +37,7 @@ export function useWaitlist(source: string) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source }),
+        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, details: heard(data), ...utm() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -36,7 +58,8 @@ const PER_DAY = {
   GBP: "Less than 55p a day.",
   NGN: "Under ₦950 a day.",
 } as const;
-type Currency = keyof typeof PRICES;
+export type Currency = keyof typeof PRICES;
+export const PRICE_NUM: Record<Currency, number> = { USD: 250, GBP: 195, NGN: 346000 };
 
 const base: CSSProperties = {
   minHeight: 44,
@@ -62,5 +85,5 @@ export function usePricing(tone: "light" | "dark" = "light") {
         : { ...base, background: "transparent", color: tone === "dark" ? "#F6F2EA" : "#3E4C4A", fontWeight: 500 },
     pick: () => setCur(code),
   }));
-  return { price: PRICES[cur], perDay: PER_DAY[cur], currencies };
+  return { price: PRICES[cur], perDay: PER_DAY[cur], currencies, code: cur };
 }
