@@ -58,6 +58,8 @@ export function toAttributes(lead: Lead, now = new Date()): BrevoAttributes {
     teamSize: "TEAM_SIZE",
     role: "JOB_TITLE",
     band: "CHECK_BAND",
+    heardAbout: "HEARD_ABOUT",
+    heardAboutDetail: "HEARD_ABOUT_DETAIL",
     utm_source: "UTM_SOURCE",
     utm_medium: "UTM_MEDIUM",
     utm_campaign: "UTM_CAMPAIGN",

@@ -24,6 +24,8 @@ const DETAIL_KEYS = [
   "score",
   "band",
   "relation",
+  "heardAbout",
+  "heardAboutDetail",
   "utm_source",
   "utm_medium",
   "utm_campaign",
