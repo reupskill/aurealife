@@ -2,6 +2,7 @@
 
 import { site } from "@/lib/site";
 import { useWaitlist } from "@/lib/canvas";
+import { WhatWeMeasure, YearWithAurea } from "@/components/ApproachExtras";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
@@ -52,7 +53,7 @@ export function ApproachView() {
     </div>
     <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856", "maxWidth": "400px"}}>The ideas behind every decision we make, and every conversation we have with you.</p>
   </div>
-  <div style={{"display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(420px, 1fr))", "gap": "20px"}}>
+  <div style={{"display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(min(420px, 100%), 1fr))", "gap": "20px"}}>
       <div style={{"borderRadius": "24px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "padding": "40px", "display": "flex", "flexDirection": "column", "gap": "16px", "minHeight": "260px"}}>
         <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "24px", "color": "#0B5D55"}}>i.</span>
         <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "31px", "lineHeight": "1.05", "letterSpacing": "-0.025em"}}>Early beats urgent</span>
@@ -77,40 +78,10 @@ export function ApproachView() {
 </section>
 
 
-<section style={{"background": "#0E1E22", "color": "#F6F2EA"}}>
-  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexDirection": "column", "gap": "48px"}}>
-    <div style={{"display": "flex", "flexDirection": "column", "gap": "16px", "maxWidth": "820px"}}>
-      <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>THE JOURNEY</span>
-      <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(32px, 3.5vw, 51.2px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"From not knowing, "}<em style={{"color": "#7FD8C8"}}>to knowing what to do.</em></h2>
-    </div>
-    <div style={{"position": "relative", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))", "gap": "40px", "borderTop": "1px solid #2A3B3F"}}>
-      <div style={{"position": "relative", "paddingTop": "40px", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
-        <span aria-hidden="true" style={{"position": "absolute", "left": "0", "top": "-7px", "width": "14px", "height": "14px", "borderRadius": "999px", "background": "#F6F2EA", "boxShadow": "0 0 0 6px rgba(127,216,200,0.08)"}}></span>
-        <span style={{"fontSize": "13px", "letterSpacing": "0.14em", "color": "#7FD8C8"}}>01</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "29px", "lineHeight": "1.05", "letterSpacing": "-0.025em"}}>Understand</span>
-        <span style={{"fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2", "maxWidth": "260px"}}>{"A complete, quiet look at what's happening inside you."}</span>
-      </div>
-      <div style={{"position": "relative", "paddingTop": "40px", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
-        <span aria-hidden="true" style={{"position": "absolute", "left": "0", "top": "-7px", "width": "14px", "height": "14px", "borderRadius": "999px", "background": "#F6F2EA", "boxShadow": "0 0 0 6px rgba(127,216,200,0.08)"}}></span>
-        <span style={{"fontSize": "13px", "letterSpacing": "0.14em", "color": "#7FD8C8"}}>02</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "29px", "lineHeight": "1.05", "letterSpacing": "-0.025em"}}>Interpret</span>
-        <span style={{"fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2", "maxWidth": "260px"}}>Every signal read together, then explained in plain words.</span>
-      </div>
-      <div style={{"position": "relative", "paddingTop": "40px", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
-        <span aria-hidden="true" style={{"position": "absolute", "left": "0", "top": "-7px", "width": "14px", "height": "14px", "borderRadius": "999px", "background": "#F6F2EA", "boxShadow": "0 0 0 6px rgba(127,216,200,0.08)"}}></span>
-        <span style={{"fontSize": "13px", "letterSpacing": "0.14em", "color": "#7FD8C8"}}>03</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "29px", "lineHeight": "1.05", "letterSpacing": "-0.025em"}}>Guide</span>
-        <span style={{"fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2", "maxWidth": "260px"}}>A clear plan for the year ahead, shaped around your life.</span>
-      </div>
-      <div style={{"position": "relative", "paddingTop": "40px", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
-        <span aria-hidden="true" style={{"position": "absolute", "left": "0", "top": "-7px", "width": "14px", "height": "14px", "borderRadius": "999px", "background": "#7FD8C8", "boxShadow": "0 0 0 6px rgba(127,216,200,0.25)"}}></span>
-        <span style={{"fontSize": "13px", "letterSpacing": "0.14em", "color": "#7FD8C8"}}>04</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "29px", "lineHeight": "1.05", "letterSpacing": "-0.025em"}}>Renew</span>
-        <span style={{"fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2", "maxWidth": "260px"}}>We keep looking with you, so progress is something you can see.</span>
-      </div>
-    </div>
-  </div>
-</section>
+{/* Custom sections, not from the canvas: keep when regenerating. */}
+<WhatWeMeasure />
+
+<YearWithAurea />
 
 
 <section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexWrap": "wrap", "gap": "48px", "alignItems": "center"}}>
@@ -125,8 +96,8 @@ export function ApproachView() {
     <ol style={{"margin": "0", "padding": "0", "listStyle": "none", "borderBottom": "1px solid #DDD6CA"}}>
         <li style={{"display": "flex", "gap": "20px", "alignItems": "baseline", "padding": "24px 0", "borderTop": "1px solid #DDD6CA"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px", "color": "#0B5D55"}}>01</span><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(19.2px, 1.8vw, 24px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>We will never rush you.</span></li>
         
-        <li style={{"display": "flex", "gap": "20px", "alignItems": "baseline", "padding": "24px 0", "borderTop": "1px solid #DDD6CA"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px", "color": "#0B5D55"}}>03</span><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(19.2px, 1.8vw, 24px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>{"We will never tell you something we can't stand behind."}</span></li>
-        <li style={{"display": "flex", "gap": "20px", "alignItems": "baseline", "padding": "24px 0", "borderTop": "1px solid #DDD6CA"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px", "color": "#0B5D55"}}>04</span><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(19.2px, 1.8vw, 24px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>We will never use fear to make you act.</span></li>
+        <li style={{"display": "flex", "gap": "20px", "alignItems": "baseline", "padding": "24px 0", "borderTop": "1px solid #DDD6CA"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px", "color": "#0B5D55"}}>02</span><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(19.2px, 1.8vw, 24px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>{"We will never tell you something we can't stand behind."}</span></li>
+        <li style={{"display": "flex", "gap": "20px", "alignItems": "baseline", "padding": "24px 0", "borderTop": "1px solid #DDD6CA"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "22px", "color": "#0B5D55"}}>03</span><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(19.2px, 1.8vw, 24px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>We will never use fear to make you act.</span></li>
     </ol>
   </div>
 </section>

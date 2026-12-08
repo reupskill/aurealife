@@ -2,6 +2,7 @@
 
 import { site } from "@/lib/site";
 import { useWaitlist } from "@/lib/canvas";
+import { CheckupGap, OftenMissed, TwoStories } from "@/components/CheckupGap";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
@@ -39,12 +40,10 @@ export function BiologyView() {
 </header>
 
 
-<section style={{"background": "#FBF9F5", "borderTop": "1px solid #E3DDD2", "borderBottom": "1px solid #E3DDD2"}}>
-  <div style={{"maxWidth": "1100px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexDirection": "column", "alignItems": "center", "textAlign": "center", "gap": "24px"}}>
-    <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(32px, 4vw, 57.6px)", "lineHeight": "1.05", "letterSpacing": "-0.03em"}}>{"One signal tells you very little. "}<em style={{"color": "#0B5D55"}}>Read together, they tell your story.</em></p>
-    <p style={{"margin": "0", "fontSize": "19px", "lineHeight": "1.6", "color": "#4A5856", "maxWidth": "620px"}}>{"A single reading is a snapshot. Many readings, understood together, become a clear picture of how you're really doing, and where you're heading."}</p>
-  </div>
-</section>
+{/* Custom sections, not from the canvas: keep when regenerating. */}
+<CheckupGap />
+<TwoStories />
+<OftenMissed />
 
 
 <section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
@@ -100,7 +99,7 @@ export function BiologyView() {
 </section>
 
 
-<section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "0 40px 128px", "display": "flex", "flexWrap": "wrap", "gap": "48px", "alignItems": "center"}}>
+<section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "0 40px 80px", "display": "flex", "flexWrap": "wrap", "gap": "48px", "alignItems": "center"}}>
   <div style={{"flex": "1 1 480px", "minWidth": "0", "position": "relative", "height": "600px", "borderRadius": "28px", "overflow": "hidden"}}>
     <img src="/img/smile.jpg" alt="A smiling woman in activewear with her hands together" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": "center 20%"}} />
   </div>

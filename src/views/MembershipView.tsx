@@ -3,13 +3,14 @@
 import { Fragment } from "react";
 import { site } from "@/lib/site";
 import { useWaitlist, usePricing } from "@/lib/canvas";
+import { PricingFAQ, ValueCalculator } from "@/components/ValueCalculator";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
 export function MembershipView() {
   const { joined, join, error } = useWaitlist("membership");
   const waitlistCount = site.waitlistCount;
-  const { price, perDay, currencies } = usePricing("dark");
+  const { price, perDay, currencies, code } = usePricing("dark");
   return (
 <>
 
@@ -93,8 +94,11 @@ export function MembershipView() {
   </div>
 </section>
 
+{/* Custom, not from the canvas: keep when regenerating. */}
+<ValueCalculator cur={code} />
 
-<section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "0 40px 128px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
+
+<section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "0 40px 80px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
   <div style={{"display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "alignItems": "flex-end", "gap": "24px"}}>
     <div style={{"display": "flex", "flexDirection": "column", "gap": "16px", "maxWidth": "760px"}}>
       <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>FOUNDING MEMBERS</span>
@@ -136,38 +140,8 @@ export function MembershipView() {
 </section>
 
 
-<section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexDirection": "column", "gap": "48px"}}>
-  <div style={{"display": "flex", "flexDirection": "column", "gap": "16px"}}>
-    <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>QUESTIONS</span>
-    <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(32px, 3.5vw, 51.2px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>About membership.</h2>
-  </div>
-  <div style={{"columns": "2 420px", "columnGap": "72px"}}>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>How much does membership cost?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>{"Membership starts at "}{price}{" a year. Founding members hear the full details, and their benefits, first."}</p>
-    </details>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>Who is Aurea for?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>Adults who want to stay ahead of their health, especially if something runs in the family or a reading has ever worried you.</p>
-    </details>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>When does Aurea open?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>Soon. People on the waitlist will be invited first, as founding members.</p>
-    </details>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>What happens after I join the waitlist?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>{"You'll receive a confirmation, then a personal invitation when a founding place opens for you."}</p>
-    </details>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>Can I join with my family?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>Yes. Founding members will be able to bring the people they love.</p>
-    </details>
-    <details style={{"breakInside": "avoid", "borderTop": "1px solid #DDD6CA", "padding": "24px 0"}}>
-      <summary style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "16px", "fontSize": "19px", "fontWeight": "500", "minHeight": "44px"}}>Does Aurea replace my doctor?<span className="au-plus" aria-hidden="true" style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#0B5D55", "transition": "transform .2s"}}>+</span></summary>
-      <p style={{"margin": "10px 0 0", "fontSize": "16px", "lineHeight": "1.6", "color": "#4A5856"}}>No. Aurea works alongside the care you already have, and gives you far better information to bring to it.</p>
-    </details>
-  </div>
-</section>
+{/* Custom, not from the canvas: keep when regenerating. */}
+<PricingFAQ price={price} perDay={perDay} />
 
 
 <section id="join" style={{"padding": "0 40px 80px"}}>

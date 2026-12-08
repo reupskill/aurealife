@@ -36,7 +36,8 @@ const PER_DAY = {
   GBP: "Less than 55p a day.",
   NGN: "Under ₦950 a day.",
 } as const;
-type Currency = keyof typeof PRICES;
+export type Currency = keyof typeof PRICES;
+export const PRICE_NUM: Record<Currency, number> = { USD: 250, GBP: 195, NGN: 346000 };
 
 const base: CSSProperties = {
   minHeight: 44,
@@ -62,5 +63,5 @@ export function usePricing(tone: "light" | "dark" = "light") {
         : { ...base, background: "transparent", color: tone === "dark" ? "#F6F2EA" : "#3E4C4A", fontWeight: 500 },
     pick: () => setCur(code),
   }));
-  return { price: PRICES[cur], perDay: PER_DAY[cur], currencies };
+  return { price: PRICES[cur], perDay: PER_DAY[cur], currencies, code: cur };
 }
