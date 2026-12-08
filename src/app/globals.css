@@ -84,3 +84,6 @@ details[open] .au-plus { transform: rotate(45deg); }
   .bm-letters::-webkit-scrollbar { display: none; }
   .bm-letters > * { flex: 0 0 auto; }
 }
+
+/* Comparison cards: rows only need equal heights when cards sit side by side */
+@media (max-width: 960px) { .cmp-block { min-height: 0 !important; } }

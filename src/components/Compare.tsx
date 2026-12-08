@@ -21,7 +21,7 @@ const COLS: Col[] = [
     when: "Today",
     get: "Scores and streaks",
     who: "An algorithm",
-    people: ["Algorithm"],
+    people: ["An algorithm"],
     info: "In one app",
   },
   {
@@ -30,21 +30,21 @@ const COLS: Col[] = [
     sees: "A handful of numbers",
     dots: 10,
     when: "When something already feels wrong",
-    get: "“Come back if it gets worse”",
+    get: "“Come back if it’s worse”",
     who: "A busy doctor, for a few minutes",
-    people: ["Doctor"],
-    info: "Scattered across clinics and paper",
+    people: ["A busy doctor"],
+    info: "Scattered on paper",
   },
   {
     key: "aurea",
     label: "Aurea",
-    sees: "120+ signals from inside your body, plus your tracker",
-    dots: 120,
+    sees: "100+ genes monitored now, optimised for more healthy years of life",
+    dots: 100,
     when: "Years ahead, and all year round",
-    get: "A clear plan for food, movement, sleep and more",
+    get: "A clear, personal plan",
     who: "Scientists, doctors and technology, together",
-    people: ["Scientists", "Doctors", "Technology"],
-    info: "In one private place that is yours",
+    people: ["Scientists", "Doctors", "Tech"],
+    info: "Private, and yours",
   },
 ];
 
@@ -55,7 +55,7 @@ function Dots({ n, dark }: { n: number; dark: boolean }) {
   const off = dark ? "rgba(246,242,234,0.1)" : "#ECE7DE";
   return (
     <div aria-hidden="true" style={{ display: "grid", gridTemplateColumns: "repeat(20, 1fr)", gap: 4, maxWidth: 260 }}>
-      {Array.from({ length: 120 }, (_, i) => (
+      {Array.from({ length: 100 }, (_, i) => (
         <span key={i} style={{ aspectRatio: "1", borderRadius: "50%", background: i < n ? on : off, boxShadow: dark && i < n ? "0 0 6px rgba(127,216,200,0.55)" : "none" }} />
       ))}
     </div>
@@ -83,9 +83,13 @@ function Timeline({ k, dark }: { k: Col["key"]; dark: boolean }) {
   );
 }
 
+function term(dark: boolean): React.CSSProperties {
+  return { fontSize: 10.5, fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: dark ? "#7FD8C8" : "#6B7674" };
+}
+
 function Block({ title, dark, children, minH }: { title: string; dark: boolean; children: React.ReactNode; minH: number }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "26px 0", borderTop: `1px solid ${dark ? "rgba(246,242,234,0.14)" : "#ECE7DE"}`, minHeight: minH }}>
+    <div className="cmp-block" style={{ display: "flex", flexDirection: "column", gap: 14, padding: "26px 0", borderTop: `1px solid ${dark ? "rgba(246,242,234,0.14)" : "#ECE7DE"}`, minHeight: minH }}>
       <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", color: dark ? "#7FD8C8" : "#6B7674" }}>{title}</span>
       {children}
     </div>
@@ -104,7 +108,7 @@ export function Compare() {
             aria-label={c.label}
             style={{
               borderRadius: 28,
-              padding: "36px 32px 12px",
+              padding: "36px 32px 8px",
               background: dark ? "radial-gradient(120% 80% at 50% 0%, #163A3A 0%, #0E1E22 60%)" : "#FFFFFF",
               border: dark ? "1px solid #1F3B3C" : "1px solid #E3DDD2",
               color: text,
@@ -120,34 +124,30 @@ export function Compare() {
               ) : null}
             </div>
 
-            <Block title="What it sees" dark={dark} minH={178}>
+            <Block title="What it sees" dark={dark} minH={212}>
               <Dots n={c.dots} dark={dark} />
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>{c.sees}</p>
             </Block>
 
-            <Block title="When it helps" dark={dark} minH={156}>
+            <Block title="When it helps" dark={dark} minH={158}>
               <Timeline k={c.key} dark={dark} />
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>{c.when}</p>
             </Block>
 
-            <Block title="What you get" dark={dark} minH={140}>
-              <p style={{ margin: 0, fontFamily: serif, fontSize: 21, lineHeight: 1.3, color: dark ? "#F6F2EA" : "#0E1E22" }}>{c.get}</p>
-            </Block>
-
-            <Block title="Who is behind it" dark={dark} minH={120}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <dl style={{ margin: 0, padding: "22px 0 24px", borderTop: `1px solid ${dark ? "rgba(246,242,234,0.14)" : "#ECE7DE"}`, display: "grid", gridTemplateColumns: "84px 1fr", rowGap: 16, columnGap: 16, alignItems: "baseline" }}>
+              <dt style={term(dark)}>You get</dt>
+              <dd style={{ margin: 0, fontFamily: serif, fontSize: 18, lineHeight: 1.3, color: dark ? "#F6F2EA" : "#0E1E22" }}>{c.get}</dd>
+              <dt style={term(dark)}>Behind it</dt>
+              <dd style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {c.people.map((p) => (
-                  <span key={p} style={{ fontSize: 13, padding: "6px 12px", borderRadius: 999, border: `1px solid ${dark ? "rgba(127,216,200,0.4)" : "#E3DDD2"}`, color: dark ? "#7FD8C8" : "#3E4C4A" }}>
+                  <span key={p} style={{ fontSize: 12, padding: "3px 9px", borderRadius: 999, border: `1px solid ${dark ? "rgba(127,216,200,0.4)" : "#E3DDD2"}`, color: dark ? "#7FD8C8" : "#3E4C4A" }}>
                     {p}
                   </span>
                 ))}
-              </div>
-              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>{c.who}</p>
-            </Block>
-
-            <Block title="Your information" dark={dark} minH={100}>
-              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>{c.info}</p>
-            </Block>
+              </dd>
+              <dt style={term(dark)}>Your data</dt>
+              <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.45 }}>{c.info}</dd>
+            </dl>
           </section>
         );
       })}
