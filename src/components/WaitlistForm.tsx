@@ -86,7 +86,7 @@ export function WaitlistForm({
         {busy ? "Joining…" : "Join the waitlist"}
       </button>
       <p className="au-consent" style={{ margin: 0 }}>
-        We&apos;ll only email you about Aurea, and you can unsubscribe any time. Read our <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>privacy policy</a>.
+        We&apos;ll only email you about Aurea, and you can unsubscribe any time. See our <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>Privacy Notice</a>.
       </p>
     </form>
   );
