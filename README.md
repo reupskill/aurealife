@@ -1,6 +1,6 @@
 # Aurea — aurealife.co
 
-Marketing site for Aurea (Aurea Life Science Limited). _We exist to give humanity more healthy years of life._
+Marketing site for Aurea (Aurea Life Science Limited). _On a mission to help humanity live more healthy years of life._
 
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
