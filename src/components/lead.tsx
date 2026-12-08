@@ -1,5 +1,6 @@
 "use client";
 
+import { HeardAbout } from "@/components/HeardAbout";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 
 /* Shared look and helpers for the lead pages (for-you, for-family, for-employers, health-check). */
@@ -131,6 +132,7 @@ export function EmailGate({
           {busy ? "Sending…" : cta}
         </button>
       </div>
+      <HeardAbout dark={dark} />
       {consent ? (
         <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 14, lineHeight: 1.5, color: dark ? "#D6E2E0" : "#3E4C4A", cursor: "pointer" }}>
           <input type="checkbox" name="consent" value="yes" required style={{ marginTop: 3, width: 18, height: 18, accentColor: "#0B5D55", flex: "0 0 auto" }} />

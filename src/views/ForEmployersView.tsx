@@ -1,5 +1,6 @@
 "use client";
 
+import { HeardAbout } from "@/components/HeardAbout";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Guide, type GuideSection } from "@/components/Guide";
@@ -116,6 +117,7 @@ function ContactForm() {
         <option>A broker or adviser</option>
         <option>Something else</option>
       </select>
+      <HeardAbout dark />
       <button type="submit" disabled={busy} style={{ ...button, background: cream, color: ink, alignSelf: "flex-start" }}>
         {busy ? "Sending…" : "Talk to us"}
       </button>
