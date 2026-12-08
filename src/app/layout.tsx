@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Sora } from "next/font/google";
 import "./globals.css";
 import { Reveal } from "@/components/Reveal";
+import { CookieConsent } from "@/components/CookieConsent";
 
 // One family for headings and text (close to the Youverify look, and the font already used in Aurea's email banner).
 // The variable names are kept so every page switches at once.
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">
         {children}
         <Reveal />
+        <CookieConsent />
       </body>
     </html>
   );

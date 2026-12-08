@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { EmailGate, button, card, ghost, ink, muted, serif, teal } from "./lead";
 
 /*
@@ -189,6 +190,16 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
   const n = QUESTIONS.length;
   const result = useMemo(() => (step >= n ? score(answers) : null), [step, n, answers]);
 
+  // Analytics: only how far people get (step numbers). Never answers, score or band.
+  const furthest = useRef(-1);
+  useEffect(() => {
+    if (step <= furthest.current) return;
+    furthest.current = step;
+    if (step === 0) track("health_check_started", { source });
+    else if (step === n) track("health_check_completed", { source, questions: n });
+    else if (step > 0) track("health_check_question_answered", { source, step });
+  }, [step, n, source]);
+
   function pick(q: Question, i: number) {
     if (q.multi) {
       const cur = answers[q.id] ?? [];
@@ -331,10 +342,10 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>
               <strong>A questionnaire can only see so much.</strong> Get your full result by email and early access to Aurea, which reads 120+ markers to show what&apos;s really happening inside.
             </p>
-            <EmailGate source={source} cta="Email me my result" consent="Yes, email me my result and occasional news from Aurea. I can unsubscribe any time." details={{ score: String(r.overall), band: b.name }} onDone={() => setSent(true)} note="No spam. One email with your result, then updates on early access." />
+            <EmailGate source={source} cta="Email me my result" consent="Yes, email me my result and occasional news from Aurea. I can unsubscribe any time." details={{ score: String(r.overall), band: b.name }} onDone={() => { setSent(true); track("lead_form_submitted", { source, form: "health-check-result" }); }} note="No spam. One email with your result, then updates on early access." />
           </>
         )}
-        <button type="button" onClick={() => { setAnswers({}); setStep(-1); setSent(false); }} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: 0, color: muted, fontSize: 14, textDecoration: "underline", cursor: "pointer" }}>
+        <button type="button" onClick={() => { furthest.current = -1; setAnswers({}); setStep(-1); setSent(false); }} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: 0, color: muted, fontSize: 14, textDecoration: "underline", cursor: "pointer" }}>
           Start again
         </button>
       </div>
