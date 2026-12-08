@@ -128,3 +128,23 @@ details > p, details > div { animation: au-open .45s var(--ease-au); }
 @media (max-width: 640px) { .yr-title { display: none; } }
 @media (max-width: 640px) { img[src="/img/app-home-night.webp"] { display: none; } }
 .au-consent { margin: -6px 0 0; font-size: 12px; line-height: 1.5; opacity: .7; }
+
+/* Waitlist form: two even columns on wide screens, one column on phones */
+.au-wl { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; }
+.au-wl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.au-wl-row.au-wl-one { grid-template-columns: 1fr; }
+.au-wl select:invalid { color: #6B7674; }
+.au-wl input::placeholder { color: #6B7674; }
+@media (max-width: 560px) {
+  .au-wl-row { grid-template-columns: 1fr; }
+  .au-hero-cta { align-self: stretch !important; }
+}
+
+/* Phones: logo and Join button on one row, page links in one tidy scrollable row beneath */
+@media (max-width: 640px) {
+  nav[aria-label="Main"] { position: relative; padding: 16px 20px !important; row-gap: 14px !important; }
+  nav[aria-label="Main"] > div { width: 100%; flex-wrap: nowrap !important; gap: 0 22px !important; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  nav[aria-label="Main"] > div::-webkit-scrollbar { display: none; }
+  nav[aria-label="Main"] > div > a:last-child { position: absolute; top: 14px; right: 20px; min-height: 40px !important; padding: 0 18px !important; font-size: 13px !important; }
+  img[src="/img/app-home-day.webp"] { transform: none !important; }
+}

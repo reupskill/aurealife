@@ -39,15 +39,7 @@ export function HomeView() {
     <h1 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(38.4px, 4.5vw, 67.2px)", "lineHeight": "1", "letterSpacing": "-0.035em"}}>{"Live to 100. "}<em style={{"color": "#0B5D55"}}>{"Healthy all the way."}</em></h1>
     <p style={{"margin": "0", "fontSize": "19px", "lineHeight": "1.55", "color": "#4A5856", "maxWidth": "480px"}}>Your watch counts your steps. Aurea shows you what’s going on inside, years before you’d feel a thing, and tells you exactly what to do about it.</p>
 
-    {!joined && (<>
-      <WaitlistForm id="wl-home-0" onSubmit={join} dark={false} />
-    </>)}
-    {joined && (<>
-      <div role="status" style={{"display": "flex", "alignItems": "center", "gap": "12px", "padding": "16px 20px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "maxWidth": "520px"}}>
-        <span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0B5D55", "display": "flex", "alignItems": "center", "justifyContent": "center", "flex": "none"}}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-        <span style={{"fontSize": "15px"}}>{"Almost there. Check your inbox to confirm your place."}</span>
-      </div>
-    </>)}{error ? <p role="alert" style={{ margin: 0, fontSize: 14, color: "#B3261E" }}>{error}</p> : null}
+    <a href="#join" className="au-hero-cta" style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "gap": "10px", "minHeight": "56px", "padding": "0 32px", "borderRadius": "999px", "background": "#0B5D55", "color": "#FFFFFF", "textDecoration": "none", "fontSize": "16px", "fontWeight": "600"}}>{"Join the waitlist "}<span aria-hidden="true">→</span></a>
     <div style={{"display": "flex", "alignItems": "center", "gap": "12px"}}><span aria-hidden="true" style={{"display": "inline-flex"}}><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0B5D55", "border": "2px solid #F6F2EA", "marginLeft": "0px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#C98A2E", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0E1E22", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#7FCFC2", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span></span><span style={{"fontSize": "14px", "color": "#3E4C4A"}}>{"Join "}<strong style={{"fontWeight": "600"}}>{waitlistCount}</strong>{" people already on the list"}</span></div>
     <span style={{"fontSize": "13px", "color": "#6B7674"}}>{"Membership from "}{price}{" a year."}</span>
 

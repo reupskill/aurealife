@@ -13,6 +13,7 @@ export const JOINING_FOR = [
 ];
 const NEEDS_DETAIL = new Set(["A podcast", "A creator I follow", "An event", "Other"]);
 
+const CHEVRON = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230E1E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")";
 const hidden = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } as const;
 
 /** Name, email, who it's for and (optionally) how they heard about us. Posts through useWaitlist's join. */
@@ -28,19 +29,20 @@ export function WaitlistForm({
   const [heard, setHeard] = useState("");
   const [busy, setBusy] = useState(false);
   const field = {
-    flex: "1 1 200px",
+    width: "100%",
     minWidth: 0,
+    boxSizing: "border-box",
     minHeight: 50,
     padding: "0 18px",
     borderRadius: 999,
     border: dark ? "1px solid rgba(255,255,255,0.0)" : "1px solid #E3DDD2",
-    background: "#FFFFFF",
+    backgroundColor: "#FFFFFF",
     color: "#0E1E22",
     fontSize: 16,
     fontFamily: "inherit",
     outline: "none",
   } as const;
-  const select = { ...field, paddingRight: 12, cursor: "pointer", appearance: "auto" } as const;
+  const select = { ...field, paddingRight: 44, cursor: "pointer", appearance: "none", backgroundImage: CHEVRON, backgroundRepeat: "no-repeat", backgroundPosition: "right 18px center", backgroundSize: "12px", textOverflow: "ellipsis" } as const;
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     setBusy(true);
@@ -52,14 +54,14 @@ export function WaitlistForm({
   }
 
   return (
-    <form id={id} onSubmit={submit} className="au-wl" style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 560, width: "100%" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+    <form id={id} onSubmit={submit} className="au-wl">
+      <div className="au-wl-row">
         <label htmlFor={`${id}-name`} style={hidden}>First name</label>
         <input id={`${id}-name`} name="name" required maxLength={80} autoComplete="given-name" placeholder="First name" style={field} />
         <label htmlFor={`${id}-email`} style={hidden}>Email address</label>
-        <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="Email address" style={{ ...field, flex: "2 1 240px" }} />
+        <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="Email address" style={field} />
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+      <div className="au-wl-row">
         <label htmlFor={`${id}-for`} style={hidden}>Who are you joining for?</label>
         <select id={`${id}-for`} name="relation" required defaultValue="" style={select}>
           <option value="" disabled>I&apos;m joining for…</option>
@@ -72,7 +74,7 @@ export function WaitlistForm({
         </select>
       </div>
       {NEEDS_DETAIL.has(heard) ? (
-        <div style={{ display: "flex" }}>
+        <div className="au-wl-row au-wl-one">
           <label htmlFor={`${id}-heard-detail`} style={hidden}>Which one?</label>
           <input id={`${id}-heard-detail`} name="heardAboutDetail" maxLength={120} placeholder="Which one? (optional)" style={field} />
         </div>
@@ -81,7 +83,7 @@ export function WaitlistForm({
       <button
         type="submit"
         disabled={busy}
-        style={{ minHeight: 52, padding: "0 26px", border: 0, borderRadius: 999, background: dark ? "#0E1E22" : "#0B5D55", color: "#FFFFFF", fontSize: 15, fontWeight: 600, cursor: busy ? "wait" : "pointer", opacity: busy ? 0.7 : 1, fontFamily: "inherit" }}
+        style={{ width: "100%", minHeight: 52, padding: "0 26px", border: 0, borderRadius: 999, background: dark ? "#0E1E22" : "#0B5D55", color: "#FFFFFF", fontSize: 15, fontWeight: 600, cursor: busy ? "wait" : "pointer", opacity: busy ? 0.7 : 1, fontFamily: "inherit" }}
       >
         {busy ? "Joining…" : "Join the waitlist"}
       </button>
