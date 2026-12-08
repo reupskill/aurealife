@@ -1,4 +1,5 @@
 import { brevoConfigured, saveLead } from "@/lib/server/brevo";
+import { captureServerEvent } from "@/lib/server/analytics";
 
 /**
  * Waitlist sign-up.
@@ -67,6 +68,7 @@ export async function POST(request: Request) {
     try {
       const country = request.headers.get("x-vercel-ip-country") ?? undefined;
       const result = await saveLead({ email, source, details, country });
+      signupEvent(request, source, details, country);
       return Response.json({ ok: true, confirm: result === "confirmation_sent" });
     } catch (err) {
       console.error("Brevo waitlist sign-up failed:", err);
@@ -92,5 +94,21 @@ export async function POST(request: Request) {
     return Response.json({ error: "Something went wrong. Please try again." }, { status: 502 });
   }
 
+  signupEvent(request, source, details);
   return Response.json({ ok: true });
+}
+
+// Analytics: who signed up from where. No email, name, organisation or quiz answers.
+function signupEvent(request: Request, source: string, details: Record<string, string>, country?: string) {
+  captureServerEvent(request, "waitlist_signup", {
+    source: source || "unknown",
+    audience: details.audience,
+    heard_about: details.heardAbout,
+    org_type: details.orgType,
+    team_size: details.teamSize,
+    country,
+    utm_source: details.utm_source,
+    utm_medium: details.utm_medium,
+    utm_campaign: details.utm_campaign,
+  });
 }
