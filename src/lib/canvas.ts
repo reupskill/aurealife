@@ -2,6 +2,18 @@
 
 import { useState, type CSSProperties, type FormEvent } from "react";
 
+/** Campaign tags from the page address, kept with each sign-up. */
+function utm() {
+  if (typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  const out: Record<string, string> = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const v = q.get(k);
+    if (v) out[k] = v.slice(0, 100);
+  }
+  return out;
+}
+
 /** Waitlist sign-up shared by every form on the site. Posts to /api/waitlist. */
 export function useWaitlist(source: string) {
   const [joined, setJoined] = useState(false);
@@ -15,7 +27,7 @@ export function useWaitlist(source: string) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source }),
+        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, ...utm() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

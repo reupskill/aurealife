@@ -123,3 +123,4 @@ details > p, details > div { animation: au-open .45s var(--ease-au); }
 .lift-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(14,30,34,.35); }
 @media (max-width: 640px) { .yr-title { display: none; } }
 @media (max-width: 640px) { img[src="/img/app-home-night.webp"] { display: none; } }
+.au-consent { margin: -6px 0 0; font-size: 12px; line-height: 1.5; opacity: .7; }
