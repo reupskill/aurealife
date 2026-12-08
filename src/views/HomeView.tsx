@@ -373,8 +373,8 @@ export function HomeView() {
           <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
         </div>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(56px, 6vw, 96px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>120+</span>
-          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarkers read side by side, from your heart and hormones to your genes, so nothing important is looked at alone.</span>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(56px, 6vw, 96px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
+          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarker data points studied in our research, so every result you get is read against millions of others, not in isolation.</span>
         </div>
       </div>
       <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
