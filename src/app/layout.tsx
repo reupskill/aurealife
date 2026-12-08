@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "A private health membership for people who intend to live long, and live well. Opening soon, by invitation.",
   openGraph: {
     title: "Aurea — Live long. Live well.",
-    description: "We exist to give humanity more healthy years of life.",
+    description: "On a mission to help humanity live more healthy years of life.",
     url: "https://aurealife.co",
     siteName: "Aurea",
     images: ["/img/stretch.jpg"],

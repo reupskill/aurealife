@@ -306,6 +306,7 @@ export function HomeView() {
       <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>OUR MISSION</span>
       <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(44px, 5vw, 76px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Ninety. A hundred. "}<em style={{"color": "#7FD8C8"}}>And still fully yourself.</em></p>
       <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#B9C4C2", "maxWidth": "460px"}}>Living to 90 or 100 in good health is not luck. It is achievable, and it starts with knowing what your body is telling you today. Helping you get there is why Aurea exists.</p>
+      <p style={{"margin": "0", "fontSize": "20px", "lineHeight": "1.45", "color": "#F6F2EA", "maxWidth": "460px", "fontWeight": "500"}}>{"On a mission to help "}<span style={{"color": "#7FD8C8"}}>humanity</span>{" live more healthy years of life."}</p>
     </div>
     <div style={{"flex": "1 1 480px", "minWidth": "0", "minHeight": "620px", "position": "relative"}}>
       <img src="/img/portrait.jpg" alt="Portrait of a smiling older woman in a patterned headscarf, in black and white" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": "center 25%"}} />
