@@ -118,7 +118,7 @@ export function Compare() {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, paddingBottom: 22, minHeight: 62 }}>
-              <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: 28, letterSpacing: "-0.02em", color: dark ? "#F6F2EA" : "#0E1E22" }}>{c.label}</h3>
+              <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: dark ? "#F6F2EA" : "#0E1E22" }}>{c.label}</h3>
               {dark ? (
                 <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", padding: "6px 12px", borderRadius: 999, background: "rgba(127,216,200,0.14)", color: "#7FD8C8" }}>THE WHOLE STORY</span>
               ) : null}

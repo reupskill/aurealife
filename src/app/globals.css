@@ -42,9 +42,10 @@ body {
 
 /* Fraunces is set light, with optical sizing, wherever the serif is used. */
 .font-serif {
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
+:root { --font-fraunces: var(--font-hanken); }
 
 :focus-visible {
   outline: 2px solid var(--color-teal);
@@ -90,8 +91,9 @@ details[open] .au-plus { transform: rotate(45deg); }
 /* Premium motion: one easing curve everywhere, gentle and quick. */
 :root { --ease-au: cubic-bezier(.2, .7, .2, 1); }
 h1, h2, h3 { text-wrap: balance; }
-/* Instrument Serif is already narrow: keep its natural spacing wherever the serif is used. */
-[style*="--font-fraunces"] { letter-spacing: 0 !important; }
+/* Headings: one confident sans, bold and tightly set. Accent words stay upright and change colour instead. */
+[style*="--font-fraunces"] { font-weight: 700 !important; letter-spacing: -0.035em !important; }
+[style*="--font-fraunces"] em, .font-serif em { font-style: normal; }
 p { text-wrap: pretty; }
 .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-au), transform 1s var(--ease-au); }
 .rv.rv-in { opacity: 1; transform: none; }
@@ -110,3 +112,6 @@ details > p, details > div { animation: au-open .45s var(--ease-au); }
   a, button, img { transition: none; }
 }
 @media (max-width: 640px) { .faq-item > p { padding-right: 0 !important; } #faq { padding-top: 72px !important; padding-bottom: 72px !important; } }
+.mk-pill:hover { filter: brightness(1.15); }
+.mk-card { animation: au-open .45s var(--ease-au); }
+@media (prefers-reduced-motion: reduce) { .mk-card { animation: none; } }

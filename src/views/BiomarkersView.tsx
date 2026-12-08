@@ -65,7 +65,7 @@ export function BiomarkersView() {
 
       <header id="top" style={{ maxWidth: 1320, margin: "0 auto", padding: "48px 40px 56px", display: "flex", flexDirection: "column", gap: 24 }}>
         <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#0B5D55" }}>BIOMARKERS A–Z</span>
-        <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(48px, 6vw, 92px)", lineHeight: 1, letterSpacing: "-0.035em", maxWidth: 980 }}>
+        <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(38.4px, 4.8vw, 73.6px)", lineHeight: 1, letterSpacing: "-0.035em", maxWidth: 980 }}>
           Every number in your body, <em style={{ color: "#0B5D55" }}>in plain language.</em>
         </h1>
         <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "#4A5856", maxWidth: 680 }}>
@@ -79,7 +79,7 @@ export function BiomarkersView() {
             ["1", "complete picture of you"],
           ].map(([n, l]) => (
             <div key={l} style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-              <span style={{ fontFamily: serif, fontSize: 40, letterSpacing: "-0.03em" }}>{n}</span>
+              <span style={{ fontFamily: serif, fontSize: 34, letterSpacing: "-0.03em" }}>{n}</span>
               <span style={{ fontSize: 15, color: "#5A6866" }}>{l}</span>
             </div>
           ))}
@@ -151,7 +151,7 @@ export function BiomarkersView() {
           ) : null}
           {groups.map((g) => (
             <div key={g.letter} id={`letter-${slug(g.letter)}`} style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px", scrollMarginTop: 180 }}>
-              <h2 style={{ flex: "0 0 96px", margin: 0, fontFamily: serif, fontWeight: 400, fontSize: 72, lineHeight: 0.9, color: "#0B5D55", whiteSpace: "nowrap" }}>{g.letter}</h2>
+              <h2 style={{ flex: "0 0 96px", margin: 0, fontFamily: serif, fontWeight: 400, fontSize: 61, lineHeight: 0.9, color: "#0B5D55", whiteSpace: "nowrap" }}>{g.letter}</h2>
               <div style={{ flex: "1 1 600px", minWidth: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
                 {g.items.map((b) => (
                   <article key={b.name} style={{ background: "#FFFFFF", border: "1px solid #ECE7DE", borderRadius: 20, padding: 26, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -177,7 +177,7 @@ export function BiomarkersView() {
         <div style={{ maxWidth: 1320, margin: "0 auto", padding: "96px 40px", display: "flex", flexWrap: "wrap", gap: 40, alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 560px", display: "flex", flexDirection: "column", gap: 20 }}>
             <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#7FD8C8" }}>ALL OF YOU, IN ONE PLACE</span>
-            <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(40px, 4.6vw, 68px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>
+            <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(32px, 3.7vw, 54.4px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>
               One number tells you little. <em style={{ color: "#7FD8C8" }}>Read together, they tell your story.</em>
             </h2>
             <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#B9C4C2", maxWidth: 620 }}>
@@ -195,7 +195,7 @@ export function BiomarkersView() {
       </section>
 
 <footer style={{"borderTop": "1px solid #DDD6CA", "background": "#FBF9F5"}}>
-  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "72px 40px 32px", "display": "flex", "flexDirection": "column", "gap": "56px"}}>
+  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "72px 40px 32px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
     <div style={{"display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "gap": "48px"}}>
       <div style={{"flex": "1 1 340px", "maxWidth": "420px", "display": "flex", "flexDirection": "column", "gap": "20px"}}>
         <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "color": "#0E1E22"}}>
@@ -205,7 +205,7 @@ export function BiomarkersView() {
         <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.25", "letterSpacing": "-0.02em"}}>More healthy years of life.</p>
         <a href="/#join" style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "gap": "10px", "minHeight": "46px", "padding": "0 22px", "borderRadius": "999px", "background": "#0E1E22", "color": "#F6F2EA", "textDecoration": "none", "fontSize": "14px", "fontWeight": "500"}}>{"Join the waitlist "}<span aria-hidden="true">→</span></a>
       </div>
-      <div style={{"display": "flex", "flexWrap": "wrap", "gap": "48px 88px"}}>
+      <div style={{"display": "flex", "flexWrap": "wrap", "gap": "40px 64px"}}>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "14px"}}><span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0E1E22"}}>EXPLORE</span><a href="/approach" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>Our approach</a><a href="/biology" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>Your biology</a><a href="/membership" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>Membership</a><a href="/biomarkers" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>Biomarkers A–Z</a><a href="/#faq" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>Questions</a></div>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "14px"}}><span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0E1E22"}}>FOLLOW</span><div style={{"display": "flex", "gap": "10px"}}><a href="https://instagram.com/aurealife" aria-label="Aurea on Instagram" style={{"width": "44px", "height": "44px", "borderRadius": "999px", "border": "1px solid #DDD6CA", "background": "#FFFFFF", "display": "flex", "alignItems": "center", "justifyContent": "center", "color": "#0E1E22", "textDecoration": "none"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a href="https://x.com/aurealife" aria-label="Aurea on X" style={{"width": "44px", "height": "44px", "borderRadius": "999px", "border": "1px solid #DDD6CA", "background": "#FFFFFF", "display": "flex", "alignItems": "center", "justifyContent": "center", "color": "#0E1E22", "textDecoration": "none"}}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3zm-1.08 16.2h1.7L7.4 4.73H5.58l11.09 14.47z"></path></svg></a><a href="https://facebook.com/aurealife" aria-label="Aurea on Facebook" style={{"width": "44px", "height": "44px", "borderRadius": "999px", "border": "1px solid #DDD6CA", "background": "#FFFFFF", "display": "flex", "alignItems": "center", "justifyContent": "center", "color": "#0E1E22", "textDecoration": "none"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9V7.5c0-.83.67-1.5 1.5-1.5H17V3h-2.5A4.5 4.5 0 0 0 10 7.5V9H8v3h2v9h4v-9h2.6l.4-3z"></path></svg></a></div></div>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "14px"}}><span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0E1E22"}}>COMPANY</span><a href="mailto:hello@aurealife.co" style={{"color": "#3E4C4A", "textDecoration": "none", "fontSize": "15px"}}>hello@aurealife.co</a></div>
