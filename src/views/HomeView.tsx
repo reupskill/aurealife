@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { Compare } from "@/components/Compare";
+import { WhyAurea } from "@/components/WhyAurea";
 import { site } from "@/lib/site";
 import { useWaitlist, usePricing } from "@/lib/canvas";
 
@@ -69,6 +70,21 @@ export function HomeView() {
 </header>
 
 
+<section style={{"background": "#0E1E22", "color": "#F6F2EA"}}>
+  <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "stretch"}}>
+    <div style={{"flex": "1 1 560px", "minWidth": "0", "padding": "clamp(64px, 9vw, 140px) clamp(32px, 6vw, 96px)", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "28px"}}>
+      <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>OUR MISSION</span>
+      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(44px, 5vw, 76px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Ninety. A hundred. "}<em style={{"color": "#7FD8C8"}}>And still fully yourself.</em></p>
+      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#B9C4C2", "maxWidth": "460px"}}>Living to 90 or 100 in good health is not luck. It is achievable, and it starts with knowing what your body is telling you today. Helping you get there is why Aurea exists.</p>
+      <p style={{"margin": "0", "fontSize": "20px", "lineHeight": "1.45", "color": "#F6F2EA", "maxWidth": "460px", "fontWeight": "500"}}>{"On a mission to help "}<span style={{"color": "#7FD8C8"}}>humanity</span>{" live more healthy years of life."}</p>
+    </div>
+    <div style={{"flex": "1 1 480px", "minWidth": "0", "minHeight": "620px", "position": "relative"}}>
+      <img src="/img/portrait.jpg" alt="Portrait of a smiling older woman in a patterned headscarf, in black and white" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": "center 25%"}} />
+    </div>
+  </div>
+</section>
+
+
 <section style={{"background": "#FBF9F5", "borderTop": "1px solid #E3DDD2", "borderBottom": "1px solid #E3DDD2"}}>
   <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "120px 40px", "display": "flex", "flexDirection": "column", "gap": "64px"}}>
     <div style={{"display": "flex", "flexDirection": "column", "gap": "18px", "maxWidth": "900px"}}>
@@ -95,6 +111,10 @@ export function HomeView() {
     <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(30px, 3.2vw, 44px)", "lineHeight": "1.1"}}>{"In two, three, five years, your body will tell you what is wrong. "}<em style={{"color": "#0B5D55"}}>Aurea helps you hear it today.</em></p>
   </div>
 </section>
+
+
+{/* Custom section, not from the canvas: keep when regenerating. */}
+<WhyAurea />
 
 
 <section aria-labelledby="compare-h" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "120px 40px 40px", "display": "flex", "flexDirection": "column", "gap": "56px"}}>
@@ -132,6 +152,46 @@ export function HomeView() {
       <div style={{"display": "flex", "gap": "28px", "padding": "28px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
         <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>03</span>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontSize": "20px", "fontWeight": "500"}}>Live longer, better</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Feel the difference now, and keep it for decades to come.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section aria-labelledby="team-h" style={{"borderTop": "1px solid #E3DDD2"}}>
+  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "120px 40px", "display": "flex", "flexDirection": "column", "gap": "64px"}}>
+    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "40px 72px", "alignItems": "flex-end"}}>
+      <div style={{"flex": "1 1 600px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "16px"}}>
+        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>THE WORK BEHIND AUREA</span>
+        <h2 id="team-h" style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(40px, 4.6vw, 68px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Years of hard work, "}<em style={{"color": "#0B5D55"}}>so it feels effortless for you.</em></h2>
+      </div>
+      <p style={{"flex": "1 1 380px", "minWidth": "0", "margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856"}}>Aurea is built by world-class technology leaders, scientists and doctors. Every insight you see stands on years of research, testing and care.</p>
+    </div>
+    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "48px 72px", "alignItems": "stretch"}}>
+      <div style={{"flex": "1 1 420px", "minWidth": "0", "borderRadius": "28px", "background": "#0E1E22", "color": "#F6F2EA", "padding": "clamp(36px, 4vw, 56px)", "display": "flex", "flexDirection": "column", "justifyContent": "space-between", "gap": "40px"}}>
+        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>{"RESEARCH & DEVELOPMENT"}</span>
+        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px"}}>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
+          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
+        </div>
+        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
+          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarker data points studied in our research, so every result you get is read against millions of others, not in isolation.</span>
+        </div>
+      </div>
+      <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
+          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>01</span>
+          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Technology leaders</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Engineers and data experts who turn thousands of signals into a few clear answers.</span></div>
+        </div>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
+          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>02</span>
+          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Scientists</span><span style={{"fontFamily": "inherit", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Researchers who decide what is worth measuring, and what it really means.</span></div>
+        </div>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
+          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>03</span>
+          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Doctors</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Clinicians who make sure every recommendation is safe, sound and right for you.</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -300,61 +360,6 @@ export function HomeView() {
 </section>
 
 
-<section style={{"background": "#0E1E22", "color": "#F6F2EA"}}>
-  <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "stretch"}}>
-    <div style={{"flex": "1 1 560px", "minWidth": "0", "padding": "clamp(64px, 9vw, 140px) clamp(32px, 6vw, 96px)", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "28px"}}>
-      <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>OUR MISSION</span>
-      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(44px, 5vw, 76px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Ninety. A hundred. "}<em style={{"color": "#7FD8C8"}}>And still fully yourself.</em></p>
-      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#B9C4C2", "maxWidth": "460px"}}>Living to 90 or 100 in good health is not luck. It is achievable, and it starts with knowing what your body is telling you today. Helping you get there is why Aurea exists.</p>
-      <p style={{"margin": "0", "fontSize": "20px", "lineHeight": "1.45", "color": "#F6F2EA", "maxWidth": "460px", "fontWeight": "500"}}>{"On a mission to help "}<span style={{"color": "#7FD8C8"}}>humanity</span>{" live more healthy years of life."}</p>
-    </div>
-    <div style={{"flex": "1 1 480px", "minWidth": "0", "minHeight": "620px", "position": "relative"}}>
-      <img src="/img/portrait.jpg" alt="Portrait of a smiling older woman in a patterned headscarf, in black and white" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": "center 25%"}} />
-    </div>
-  </div>
-</section>
-
-
-<section aria-labelledby="team-h" style={{"borderTop": "1px solid #E3DDD2"}}>
-  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "120px 40px", "display": "flex", "flexDirection": "column", "gap": "64px"}}>
-    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "40px 72px", "alignItems": "flex-end"}}>
-      <div style={{"flex": "1 1 600px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "16px"}}>
-        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>THE WORK BEHIND AUREA</span>
-        <h2 id="team-h" style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(40px, 4.6vw, 68px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Years of hard work, "}<em style={{"color": "#0B5D55"}}>so it feels effortless for you.</em></h2>
-      </div>
-      <p style={{"flex": "1 1 380px", "minWidth": "0", "margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856"}}>Aurea is built by world-class technology leaders, scientists and doctors. Every insight you see stands on years of research, testing and care.</p>
-    </div>
-    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "48px 72px", "alignItems": "stretch"}}>
-      <div style={{"flex": "1 1 420px", "minWidth": "0", "borderRadius": "28px", "background": "#0E1E22", "color": "#F6F2EA", "padding": "clamp(36px, 4vw, 56px)", "display": "flex", "flexDirection": "column", "justifyContent": "space-between", "gap": "40px"}}>
-        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>{"RESEARCH & DEVELOPMENT"}</span>
-        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
-          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
-        </div>
-        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
-          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarker data points studied in our research, so every result you get is read against millions of others, not in isolation.</span>
-        </div>
-      </div>
-      <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>01</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Technology leaders</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Engineers and data experts who turn thousands of signals into a few clear answers.</span></div>
-        </div>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>02</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Scientists</span><span style={{"fontFamily": "inherit", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Researchers who decide what is worth measuring, and what it really means.</span></div>
-        </div>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>03</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Doctors</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Clinicians who make sure every recommendation is safe, sound and right for you.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 <section id="faq" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "120px 40px", "display": "flex", "flexDirection": "column", "gap": "48px"}}>
   <div style={{"display": "flex", "flexDirection": "column", "gap": "16px"}}>
     <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>QUESTIONS</span>
@@ -445,6 +450,8 @@ export function HomeView() {
     </div>
   </div>
 </section>
+
+
 
 
 <footer style={{"borderTop": "1px solid #DDD6CA", "background": "#FBF9F5"}}>
