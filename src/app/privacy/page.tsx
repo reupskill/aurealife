@@ -85,7 +85,7 @@ export default function Page() {
         <ol style={ol}>
           <Clause n="6.1">Where you accept cookies, we use analytics cookies and session recording to understand how the Website is used. All text entered into form fields is masked and is not recorded.</Clause>
           <Clause n="6.2">Where you decline cookies, we do not place analytics cookies on your device and measure visits only in aggregate, without identifying you.</Clause>
-          <Clause n="6.3">You may withdraw or change your cookie preferences at any time using the &ldquo;Cookie settings&rdquo; link in the Website footer.</Clause>
+          <Clause n="6.3">You may withdraw or change your cookie preferences at any time <a href="#" data-cookie-settings="" style={{ color: "inherit", textDecoration: "underline" }}>here</a>, or by clearing your browser&rsquo;s cookies for this Website.</Clause>
         </ol>
 
         <h2 style={h2}>7. Disclosure of Personal Data</h2>
