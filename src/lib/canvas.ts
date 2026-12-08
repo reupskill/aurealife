@@ -14,10 +14,10 @@ function utm() {
   return out;
 }
 
-/** "How did you hear about us?" answers, if given. */
+/** Name, who they are joining for and how they heard about us, if given. */
 function heard(data: FormData) {
   const out: Record<string, string> = {};
-  for (const k of ["heardAbout", "heardAboutDetail"]) {
+  for (const k of ["name", "relation", "heardAbout", "heardAboutDetail"]) {
     const v = String(data.get(k) || "").trim();
     if (v) out[k] = v.slice(0, 120);
   }
