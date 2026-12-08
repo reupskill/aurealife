@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, Sora } from "next/font/google";
 import "./globals.css";
+import { CookieConsent } from "@/components/CookieConsent";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${hanken.variable} ${sora.variable}`}>
-      <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">{children}</body>
+      <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }
