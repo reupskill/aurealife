@@ -27,6 +27,18 @@ export function Em({ children }: { children: ReactNode }) {
 }
 
 /** Posts a lead to /api/waitlist with a source tag and optional details. */
+/** Campaign tags from the page address, kept with each sign-up. */
+function utm() {
+  if (typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  const out: Record<string, string> = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const v = q.get(k);
+    if (v) out[k] = v.slice(0, 100);
+  }
+  return out;
+}
+
 export function useLead(source: string) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -43,7 +55,7 @@ export function useLead(source: string) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, details: { ...fromForm, ...details } }),
+        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, details: { ...fromForm, ...details }, ...utm() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -77,8 +89,9 @@ export function EmailGate({
   details,
   onDone,
   extra,
+  consent,
   dark = false,
-  doneText = "Thank you. You're on the list, and we'll be in touch soon.",
+  doneText = "Almost there. Check your inbox to confirm, and we'll be in touch soon.",
 }: {
   source: string;
   cta: string;
@@ -86,6 +99,8 @@ export function EmailGate({
   details?: Record<string, string>;
   onDone?: () => void;
   extra?: ReactNode;
+  /** When set, a required opt-in checkbox with this label. Sent as details.consent = "yes". */
+  consent?: string;
   dark?: boolean;
   doneText?: string;
 }) {
@@ -116,6 +131,12 @@ export function EmailGate({
           {busy ? "Sending…" : cta}
         </button>
       </div>
+      {consent ? (
+        <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 14, lineHeight: 1.5, color: dark ? "#D6E2E0" : "#3E4C4A", cursor: "pointer" }}>
+          <input type="checkbox" name="consent" value="yes" required style={{ marginTop: 3, width: 18, height: 18, accentColor: "#0B5D55", flex: "0 0 auto" }} />
+          <span>{consent}</span>
+        </label>
+      ) : null}
       {error ? (
         <p role="alert" style={{ margin: 0, fontSize: 14, color: dark ? "#F2B8A9" : "#9A3B2A" }}>
           {error}

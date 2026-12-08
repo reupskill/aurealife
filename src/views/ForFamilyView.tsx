@@ -195,7 +195,7 @@ export function ForFamilyView() {
               source="for-family"
               cta="Reserve a place"
               dark
-              doneText="Thank you. Your family place is reserved, and we'll be in touch before we open."
+              doneText="Almost there. Check your inbox to confirm your family's place, and we'll be in touch before we open."
               extra={
                 <>
                   <label htmlFor="relation" style={srOnly}>

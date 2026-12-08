@@ -331,7 +331,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>
               <strong>A questionnaire can only see so much.</strong> Get your full result by email and early access to Aurea, which reads 120+ markers to show what&apos;s really happening inside.
             </p>
-            <EmailGate source={source} cta="Email me my result" details={{ score: String(r.overall), band: b.name }} onDone={() => setSent(true)} note="No spam. One email with your result, then updates on early access." />
+            <EmailGate source={source} cta="Email me my result" consent="Yes, email me my result and occasional news from Aurea. I can unsubscribe any time." details={{ score: String(r.overall), band: b.name }} onDone={() => setSent(true)} note="No spam. One email with your result, then updates on early access." />
           </>
         )}
         <button type="button" onClick={() => { setAnswers({}); setStep(-1); setSent(false); }} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: 0, color: muted, fontSize: 14, textDecoration: "underline", cursor: "pointer" }}>
