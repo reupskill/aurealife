@@ -1,15 +1,35 @@
+import { brevoConfigured, saveLead } from "@/lib/server/brevo";
+
 /**
  * Waitlist sign-up.
  *
- * Forwards each sign-up as JSON to WAITLIST_WEBHOOK_URL (set in Vercel →
- * Settings → Environment Variables). Any endpoint that accepts a JSON POST
- * works: a Google Apps Script web app that appends to a Sheet, Zapier, Make,
- * a CRM webhook, etc.
+ * Saves each sign-up to Brevo when BREVO_API_KEY is set (see src/lib/server/brevo.ts):
+ * new people get a confirmation email and join the "Aurea Waitlist" list once they
+ * confirm. Otherwise it forwards the sign-up as JSON to WAITLIST_WEBHOOK_URL, if set.
  *
- * If the variable is not set, or the endpoint fails, this returns an error so
- * the form never tells a visitor they joined when nothing was saved.
+ * If neither is set, or saving fails, this returns an error so the form never tells
+ * a visitor they joined when nothing was saved.
  */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Optional extra fields from lead forms. Only short strings with these keys are kept;
+// anything else (e.g. individual quiz answers) is dropped.
+const DETAIL_KEYS = [
+  "name",
+  "organisation",
+  "teamSize",
+  "orgType",
+  "role",
+  "audience",
+  "score",
+  "band",
+  "relation",
+  "heardAbout",
+  "heardAboutDetail",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+];
 
 export async function POST(request: Request) {
   let email = "";
@@ -21,13 +41,16 @@ export async function POST(request: Request) {
     email = String(body.email ?? "").trim().toLowerCase();
     source = String(body.source ?? "").slice(0, 40);
     company = String(body.company ?? "");
-    // Optional extra fields from lead forms (quiz score, organisation, team size...).
-    // Only short strings with known keys are kept.
     if (body.details && typeof body.details === "object") {
-      for (const key of ["name", "organisation", "teamSize", "orgType", "role", "audience", "score", "band", "relation"]) {
+      for (const key of DETAIL_KEYS) {
         const v = (body.details as Record<string, unknown>)[key];
         if (v != null && String(v).trim()) details[key] = String(v).trim().slice(0, 120);
       }
+    }
+    // UTM tags are sent at the top level of the body.
+    for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const v = body[key];
+      if (v != null && String(v).trim()) details[key] = String(v).trim().slice(0, 120);
     }
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
@@ -40,9 +63,20 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
+  if (brevoConfigured()) {
+    try {
+      const country = request.headers.get("x-vercel-ip-country") ?? undefined;
+      const result = await saveLead({ email, source, details, country });
+      return Response.json({ ok: true, confirm: result === "confirmation_sent" });
+    } catch (err) {
+      console.error("Brevo waitlist sign-up failed:", err);
+      return Response.json({ error: "Something went wrong. Please try again." }, { status: 502 });
+    }
+  }
+
   const webhook = process.env.WAITLIST_WEBHOOK_URL;
   if (!webhook) {
-    console.error("WAITLIST_WEBHOOK_URL is not set; waitlist sign-up was not saved.");
+    console.error("Neither BREVO_API_KEY nor WAITLIST_WEBHOOK_URL is set; waitlist sign-up was not saved.");
     return Response.json({ error: "The waitlist isn't open just yet. Please try again soon." }, { status: 503 });
   }
 
