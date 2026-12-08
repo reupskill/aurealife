@@ -14,6 +14,16 @@ function utm() {
   return out;
 }
 
+/** "How did you hear about us?" answers, if given. */
+function heard(data: FormData) {
+  const out: Record<string, string> = {};
+  for (const k of ["heardAbout", "heardAboutDetail"]) {
+    const v = String(data.get(k) || "").trim();
+    if (v) out[k] = v.slice(0, 120);
+  }
+  return out;
+}
+
 /** Waitlist sign-up shared by every form on the site. Posts to /api/waitlist. */
 export function useWaitlist(source: string) {
   const [joined, setJoined] = useState(false);
@@ -27,7 +37,7 @@ export function useWaitlist(source: string) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, ...utm() }),
+        body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, details: heard(data), ...utm() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

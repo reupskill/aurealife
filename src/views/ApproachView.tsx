@@ -1,6 +1,7 @@
 "use client";
 
 import { site } from "@/lib/site";
+import { HeardAbout } from "@/components/HeardAbout";
 import { useWaitlist } from "@/lib/canvas";
 import { WhatWeMeasure, YearWithAurea } from "@/components/ApproachExtras";
 
@@ -113,12 +114,13 @@ export function ApproachView() {
       <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(35.2px, 4vw, 57.6px)", "lineHeight": "1"}}>{"Be among the "}<em>first.</em></h2>
       <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#D6ECE7", "maxWidth": "440px"}}>Join the waitlist for early access, founding-member benefits and first word when doors open.</p>
       {!joined && (<>
-        <form onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "maxWidth": "520px"}}>
+        <form id="wl-approach-0" onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "maxWidth": "520px"}}>
           <label htmlFor="join-email" style={{"position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)"}}>Email address</label>
           <input id="join-email" type="email" required placeholder="Your email address" style={{"flex": "1 1 220px", "minWidth": "0", "minHeight": "48px", "padding": "0 18px", "border": "0", "background": "transparent", "fontSize": "16px", "color": "#0E1E22", "outline": "none"}} name="email" autoComplete="email" /><input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
           <button type="submit" style={{"minHeight": "48px", "padding": "0 26px", "border": "0", "borderRadius": "999px", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "15px", "fontWeight": "500", "cursor": "pointer"}}>Join the waitlist</button>
         </form>
         <p className="au-consent">We&apos;ll only email you about Aurea. Unsubscribe any time.</p>
+        <HeardAbout form="wl-approach-0" dark={true} />
       </>)}
       {joined && (<>
         <p role="status" style={{"margin": "0", "fontSize": "18px", "color": "#FFFFFF"}}>{"Almost there. Check your inbox to confirm your place."}</p>

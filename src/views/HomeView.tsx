@@ -5,6 +5,7 @@ import { Compare } from "@/components/Compare";
 import { WhyAurea } from "@/components/WhyAurea";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
 import { site } from "@/lib/site";
+import { HeardAbout } from "@/components/HeardAbout";
 import { useWaitlist, usePricing } from "@/lib/canvas";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
@@ -39,12 +40,13 @@ export function HomeView() {
     <p style={{"margin": "0", "fontSize": "19px", "lineHeight": "1.55", "color": "#4A5856", "maxWidth": "480px"}}>Your watch counts your steps. Aurea shows you what’s going on inside, years before you’d feel a thing, and tells you exactly what to do about it.</p>
 
     {!joined && (<>
-      <form onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "maxWidth": "520px", "boxShadow": "0 10px 30px rgba(14,30,34,0.06)"}}>
+      <form id="wl-home-0" onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "maxWidth": "520px", "boxShadow": "0 10px 30px rgba(14,30,34,0.06)"}}>
         <label htmlFor="hero-email" style={{"position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)"}}>Email address</label>
         <input id="hero-email" type="email" required placeholder="Your email address" style={{"flex": "1 1 220px", "minWidth": "0", "minHeight": "48px", "padding": "0 18px", "border": "0", "background": "transparent", "fontSize": "16px", "color": "#0E1E22", "outline": "none"}} name="email" autoComplete="email" /><input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
         <button type="submit" style={{"minHeight": "48px", "padding": "0 26px", "border": "0", "borderRadius": "999px", "background": "#0B5D55", "color": "#FFFFFF", "fontSize": "15px", "fontWeight": "500", "cursor": "pointer"}}>Join the waitlist</button>
       </form>
         <p className="au-consent">We&apos;ll only email you about Aurea. Unsubscribe any time.</p>
+        <HeardAbout form="wl-home-0" dark={false} />
     </>)}
     {joined && (<>
       <div role="status" style={{"display": "flex", "alignItems": "center", "gap": "12px", "padding": "16px 20px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "maxWidth": "520px"}}>
@@ -375,12 +377,13 @@ export function HomeView() {
       <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(35.2px, 4vw, 57.6px)", "lineHeight": "1"}}>{"Your next fifty years "}<em>start today.</em></h2>
       <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#D6ECE7", "maxWidth": "440px"}}>Join the waitlist for early access, founding-member benefits and first word when doors open.</p>
       {!joined && (<>
-        <form onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "maxWidth": "520px"}}>
+        <form id="wl-home-1" onSubmit={join} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px", "padding": "8px", "borderRadius": "999px", "background": "#FFFFFF", "maxWidth": "520px"}}>
           <label htmlFor="join-email" style={{"position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)"}}>Email address</label>
           <input id="join-email" type="email" required placeholder="Your email address" style={{"flex": "1 1 220px", "minWidth": "0", "minHeight": "48px", "padding": "0 18px", "border": "0", "background": "transparent", "fontSize": "16px", "color": "#0E1E22", "outline": "none"}} name="email" autoComplete="email" /><input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
           <button type="submit" style={{"minHeight": "48px", "padding": "0 26px", "border": "0", "borderRadius": "999px", "background": "#0E1E22", "color": "#F6F2EA", "fontSize": "15px", "fontWeight": "500", "cursor": "pointer"}}>Join the waitlist</button>
         </form>
         <p className="au-consent">We&apos;ll only email you about Aurea. Unsubscribe any time.</p>
+        <HeardAbout form="wl-home-1" dark={true} />
       </>)}
       {joined && (<>
         <p role="status" style={{"margin": "0", "fontSize": "18px", "color": "#FFFFFF"}}>{"Almost there. Check your inbox to confirm your place."}</p>
