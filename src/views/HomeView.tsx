@@ -369,24 +369,24 @@ export function HomeView() {
       <div style={{"flex": "1 1 420px", "minWidth": "0", "borderRadius": "28px", "background": "#0E1E22", "color": "#F6F2EA", "padding": "clamp(36px, 4vw, 56px)", "display": "flex", "flexDirection": "column", "justifyContent": "space-between", "gap": "40px"}}>
         <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>{"RESEARCH & DEVELOPMENT"}</span>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "12px"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(80px, 9vw, 140px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
           <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
         </div>
         <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(56px, 6vw, 96px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
+          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(64px, 6.5vw, 104px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
           <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarker data points studied in our research, so every result you get is read against millions of others, not in isolation.</span>
         </div>
       </div>
       <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
-        <div style={{"display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
           <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>01</span>
           <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Technology leaders</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Engineers and data experts who turn thousands of signals into a few clear answers.</span></div>
         </div>
-        <div style={{"display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
           <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>02</span>
           <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Scientists</span><span style={{"fontFamily": "inherit", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Researchers who decide what is worth measuring, and what it really means.</span></div>
         </div>
-        <div style={{"display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
+        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
           <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "32px", "color": "#0B5D55"}}>03</span>
           <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "28px", "lineHeight": "1.1"}}>Doctors</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Clinicians who make sure every recommendation is safe, sound and right for you.</span></div>
         </div>
