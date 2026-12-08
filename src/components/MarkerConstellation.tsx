@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useRef } from "react";
 
@@ -107,13 +108,14 @@ export function MarkerConstellation() {
   }, []);
 
   return (
-    <section ref={wrap} aria-label="How your biomarkers come together" style={{ position: "relative", height: "320vh", background: "#0B1719" }}>
+    <section ref={wrap} id="biology" aria-label="How your biomarkers come together" style={{ position: "relative", height: "320vh", background: "#0B1719" }}>
       <div ref={stage} style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 50%, rgba(127,216,200,0.10), transparent 45%)" }} />
         <h2
           ref={heading}
           style={{ position: "absolute", top: "7vh", left: 0, right: 0, margin: "0 auto", maxWidth: 820, padding: "0 24px", textAlign: "center", fontFamily: "var(--font-fraunces), Georgia, serif", fontWeight: 400, fontSize: "clamp(32px, 4vw, 56px)", lineHeight: 1.05, letterSpacing: "-0.03em", color: "#F6F2EA" }}
         >
+          <span style={{ display: "block", marginBottom: 18, fontFamily: "var(--font-hanken), sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#7FD8C8" }}>NOTHING ARTIFICIAL</span>
           No single number tells <em style={{ color: "#7FD8C8" }}>your whole story.</em>
         </h2>
         <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%" }}>
@@ -161,7 +163,10 @@ export function MarkerConstellation() {
           ref={caption}
           style={{ position: "absolute", left: "50%", width: "min(560px, 88vw)", margin: 0, textAlign: "center", fontSize: "clamp(17px, 1.6vw, 21px)", lineHeight: 1.5, color: "#D6E2E0", opacity: 0 }}
         >
-          Aurea reads more than 120 biomarkers side by side, sees how they affect each other, and turns them into a few simple steps made for you.
+          Just biology, and what is already in your body. Aurea reads more than 120 biomarkers side by side, sees how they affect each other, and turns them into a few simple steps made for you.
+          <a href="/biology" style={{ display: "block", marginTop: 20, color: "#7FD8C8", fontSize: 16, fontWeight: 500, textDecoration: "none" }}>
+            Discover your biology →
+          </a>
         </p>
       </div>
     </section>

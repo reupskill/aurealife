@@ -2,7 +2,6 @@
 
 import { site } from "@/lib/site";
 import { useWaitlist } from "@/lib/canvas";
-import { MarkerConstellation } from "@/components/MarkerConstellation";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
@@ -114,8 +113,6 @@ export function BiologyView() {
 </section>
 
 
-{/* Custom scroll scene, not from the canvas: keep when regenerating. */}
-<MarkerConstellation />
 <section style={{"background": "#0E1E22", "color": "#F6F2EA"}}>
   <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "128px 40px", "display": "flex", "flexDirection": "column", "gap": "64px"}}>
     <div style={{"display": "flex", "flexDirection": "column", "gap": "16px", "maxWidth": "820px"}}>

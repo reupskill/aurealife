@@ -42,9 +42,8 @@ body {
 
 /* Fraunces is set light, with optical sizing, wherever the serif is used. */
 .font-serif {
-  font-weight: 300;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 :focus-visible {
@@ -87,3 +86,27 @@ details[open] .au-plus { transform: rotate(45deg); }
 
 /* Comparison cards: rows only need equal heights when cards sit side by side */
 @media (max-width: 960px) { .cmp-block { min-height: 0 !important; } }
+
+/* Premium motion: one easing curve everywhere, gentle and quick. */
+:root { --ease-au: cubic-bezier(.2, .7, .2, 1); }
+h1, h2, h3 { text-wrap: balance; }
+/* Instrument Serif is already narrow: keep its natural spacing wherever the serif is used. */
+[style*="--font-fraunces"] { letter-spacing: 0 !important; }
+p { text-wrap: pretty; }
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-au), transform 1s var(--ease-au); }
+.rv.rv-in { opacity: 1; transform: none; }
+a, button { transition: color .25s var(--ease-au), background-color .25s var(--ease-au), transform .3s var(--ease-au), box-shadow .3s var(--ease-au), opacity .25s; }
+a[style*="border-radius: 999px"]:hover, button[style*="border-radius: 999px"]:hover, .au-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(14, 30, 34, .45);
+}
+img { transition: transform 1.2s var(--ease-au); }
+details > p, details > div { animation: au-open .45s var(--ease-au); }
+@keyframes au-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq-item summary:hover .au-plus { background: #0E1E22; color: #F6F2EA !important; border-color: #0E1E22 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  details > p, details > div { animation: none; }
+  a, button, img { transition: none; }
+}
+@media (max-width: 640px) { .faq-item > p { padding-right: 0 !important; } #faq { padding-top: 72px !important; padding-bottom: 72px !important; } }

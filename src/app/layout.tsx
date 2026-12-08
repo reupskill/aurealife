@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Hanken_Grotesk, Sora } from "next/font/google";
+import { Figtree, Instrument_Serif, Sora } from "next/font/google";
 import "./globals.css";
+import { Reveal } from "@/components/Reveal";
 
-const fraunces = Fraunces({
+// Display serif. The variable keeps its old name so every page switches at once.
+const fraunces = Instrument_Serif({
   variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
-  axes: ["opsz"],
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
+// Body sans, the same family the member app uses.
+const hanken = Figtree({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["600"], display: "swap" });
 
@@ -32,7 +35,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${hanken.variable} ${sora.variable}`}>
-      <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">{children}</body>
+      <body className="min-h-full overflow-x-hidden bg-ivory text-ink antialiased">
+        {children}
+        <Reveal />
+      </body>
     </html>
   );
 }
