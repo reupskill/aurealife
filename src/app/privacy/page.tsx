@@ -132,7 +132,7 @@ export default function Page() {
 
         <h2 style={h2}>14. Changes to this Notice</h2>
         <ol style={ol}>
-          <Clause n="14.1">We may amend this Notice from time to time. The current version will always be published on this page with its effective date. Where we make material changes, we will notify you by email before they take effect.</Clause>
+          <Clause n="14.1">We reserve the right to amend this Notice at any time and without prior notice. Any amendment takes effect when the revised Notice is published on this page, as indicated by its effective date. Your continued use of the Website or participation in the Waitlist after publication constitutes acknowledgement of the revised Notice.</Clause>
         </ol>
       </main>
       <SiteFooter />
