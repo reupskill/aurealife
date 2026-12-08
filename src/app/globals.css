@@ -76,6 +76,10 @@ input, button { font-family: inherit; }
 input::placeholder { color: #7a8583; }
 details[open] .au-plus { transform: rotate(45deg); }
 
+/* Lead pages: restore list markers inside guides and the health check */
+.au-prose ul { list-style: disc; }
+.au-prose ol { list-style: decimal; }
+
 /* Biomarkers A–Z: compact sticky bar on phones */
 @media (max-width: 640px) {
   .bm-bar { padding: 12px 20px !important; gap: 10px !important; }
