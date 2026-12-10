@@ -96,7 +96,7 @@ export function FoundingView() {
         <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative", borderRadius: 32, overflow: "hidden", minHeight: 540, display: "flex", alignItems: "flex-end", color: "#FFFFFF" }}>
           <img src="/img/mission-laughter.jpg" alt="Two women laughing together outdoors" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 25%" }} />
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,30,34,0) 45%, rgba(14,30,34,.85) 100%)" }} />
-          <p style={{ position: "relative", margin: 0, padding: "clamp(28px, 5vw, 56px)", ...display, fontSize: "clamp(30px, 4vw, 56px)", lineHeight: 1.05, maxWidth: 820 }}>
+          <p style={{ position: "relative", padding: "clamp(28px, 5vw, 56px)", ...display, fontSize: "clamp(30px, 4vw, 56px)", lineHeight: 1.05, maxWidth: 820 }}>
             Live long. Live well. <span style={{ color: gold }}>Together.</span>
           </p>
         </div>
