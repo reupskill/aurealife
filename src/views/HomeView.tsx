@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { Compare } from "@/components/Compare";
 import { WhyAurea } from "@/components/WhyAurea";
+import { WhatEarlyChanges } from "@/components/WhatEarlyChanges";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
 import { site } from "@/lib/site";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -105,6 +106,10 @@ export function HomeView() {
 
 {/* Custom section, not from the canvas: keep when regenerating. */}
 <WhyAurea />
+
+
+{/* Custom section, not from the canvas: keep when regenerating. */}
+<WhatEarlyChanges />
 
 
 <section aria-labelledby="compare-h" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px 32px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
