@@ -38,10 +38,10 @@ const COLS: Col[] = [
   {
     key: "aurea",
     label: "Aurea",
-    sees: "100+ genes monitored now, optimised for more healthy years of life",
+    sees: "150+ markers we can track, from your heart to your genes, chosen for you",
     dots: 100,
     when: "Years ahead, and all year round",
-    get: "A clear, personal plan",
+    get: "A clear plan, and people to help you follow it",
     who: "Scientists, doctors and technology, together",
     people: ["Scientists", "Doctors", "Tech"],
     info: "Private, and yours",

@@ -3,6 +3,9 @@
 import { Fragment } from "react";
 import { Compare } from "@/components/Compare";
 import { WhyAurea } from "@/components/WhyAurea";
+import { CheckBand } from "@/components/CheckBand";
+import { TeamBehind } from "@/components/TeamBehind";
+import { WhatsIncluded } from "@/components/MembershipValue";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
 import { site } from "@/lib/site";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -35,19 +38,19 @@ export function HomeView() {
 
 <header id="top" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "24px 40px 72px", "display": "flex", "flexWrap": "wrap", "alignItems": "stretch", "gap": "40px"}}>
   <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "28px", "padding": "24px 0"}}>
-    <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>A PRIVATE HEALTH MEMBERSHIP</span>
-    <h1 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(38.4px, 4.5vw, 67.2px)", "lineHeight": "1", "letterSpacing": "-0.035em"}}>{"Live to 100. "}<em style={{"color": "#0B5D55"}}>{"Healthy all the way."}</em></h1>
-    <p style={{"margin": "0", "fontSize": "19px", "lineHeight": "1.55", "color": "#4A5856", "maxWidth": "480px"}}>Your watch counts your steps. Aurea shows you what’s going on inside, years before you’d feel a thing, and tells you exactly what to do about it.</p>
+    <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>CATCH IT EARLY. LIVE WELL.</span>
+    <h1 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(38.4px, 4.3vw, 64px)", "lineHeight": "1", "letterSpacing": "-0.035em"}}>{"Feeling fine is a good start. "}<em style={{"color": "#0B5D55"}}>{"Knowing is better."}</em></h1>
+    <p style={{"margin": "0", "fontSize": "19px", "lineHeight": "1.55", "color": "#4A5856", "maxWidth": "480px"}}>Aurea helps you catch health problems early, before they get serious, and gives you a clear plan to stay well. So you can worry less and get on with living.</p>
 
     <a href="#join" className="au-hero-cta" style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "gap": "10px", "minHeight": "56px", "padding": "0 32px", "borderRadius": "999px", "background": "#0B5D55", "color": "#FFFFFF", "textDecoration": "none", "fontSize": "16px", "fontWeight": "600"}}>{"Join the waitlist "}<span aria-hidden="true">→</span></a>
     <div style={{"display": "flex", "alignItems": "center", "gap": "12px"}}><span aria-hidden="true" style={{"display": "inline-flex"}}><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0B5D55", "border": "2px solid #F6F2EA", "marginLeft": "0px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#C98A2E", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0E1E22", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#7FCFC2", "border": "2px solid #F6F2EA", "marginLeft": "-10px"}}></span></span><span style={{"fontSize": "14px", "color": "#3E4C4A"}}>{"Join "}<strong style={{"fontWeight": "600"}}>{waitlistCount}</strong>{" people already on the list"}</span></div>
-    <span style={{"fontSize": "13px", "color": "#6B7674"}}>{"Membership from "}{price}{" a year."}</span>
+    <span style={{"fontSize": "14px", "color": "#5A6866"}}><strong style={{"color": "#0B5D55"}}>{"From about "}{perDay}{" a day."}</strong>{" "}{price}{", paid once a year. No payment now, and no commitment."}</span>
 
-    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "12px 28px", "marginTop": "12px", "paddingTop": "24px", "borderTop": "1px solid #E3DDD2"}}>
-      <span style={{"display": "inline-flex", "alignItems": "center", "gap": "8px", "fontSize": "14px", "color": "#3E4C4A"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Personal to you</span>
-      <span style={{"display": "inline-flex", "alignItems": "center", "gap": "8px", "fontSize": "14px", "color": "#3E4C4A"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"></path></svg>Grounded in science</span>
-      <span style={{"display": "inline-flex", "alignItems": "center", "gap": "8px", "fontSize": "14px", "color": "#3E4C4A"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Private by design</span>
-    </div>
+    <ul style={{"margin": "12px 0 0", "padding": "24px 0 0", "listStyle": "none", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(150px, 1fr))", "gap": "18px 24px", "borderTop": "1px solid #E3DDD2"}}>
+      {[[site.markerCount, "markers we track, with yours chosen for you"], ["Every", "result reviewed by our clinical team"], ["One", "clear plan, made around your life"]].map(([n, t]) => (
+        <li key={n} style={{"display": "flex", "flexDirection": "column", "gap": "4px"}}><strong style={{"fontSize": "26px", "fontWeight": "700", "letterSpacing": "-0.03em", "color": "#0B5D55"}}>{n}</strong><span style={{"fontSize": "14px", "lineHeight": "1.45", "color": "#3E4C4A"}}>{t}</span></li>
+      ))}
+    </ul>
   </div>
 
   <div style={{"flex": "1 1 520px", "minWidth": "0", "position": "relative", "minHeight": "640px"}}>
@@ -64,8 +67,8 @@ export function HomeView() {
   <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "stretch"}}>
     <div style={{"flex": "1 1 560px", "minWidth": "0", "padding": "clamp(64px, 9vw, 140px) clamp(32px, 6vw, 96px)", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "28px"}}>
       <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>OUR MISSION</span>
-      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(35.2px, 4vw, 60.8px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Ninety. A hundred. "}<em style={{"color": "#7FD8C8"}}>And still fully yourself.</em></p>
-      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#B9C4C2", "maxWidth": "460px"}}>Reaching 90 or 100 and still feeling like yourself isn’t luck. It starts with understanding what your body is telling you today. That’s why we built Aurea.</p>
+      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(35.2px, 4vw, 60.8px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"Fewer health scares. "}<em style={{"color": "#7FD8C8"}}>More of the life you love.</em></p>
+      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#B9C4C2", "maxWidth": "460px"}}>What if health care began while you still felt well? That question is why we built Aurea. It listens to what your body is telling you today, so small things get dealt with while they’re still small.</p>
       <p style={{"margin": "0", "fontSize": "20px", "lineHeight": "1.45", "color": "#F6F2EA", "maxWidth": "460px", "fontWeight": "500"}}>{"On a mission to help "}<span style={{"color": "#7FD8C8"}}>humanity</span>{" live more healthy years of life."}</p>
     </div>
     <div style={{"flex": "1 1 480px", "minWidth": "0", "minHeight": "620px", "position": "relative"}}>
@@ -103,7 +106,8 @@ export function HomeView() {
 </section>
 
 
-{/* Custom section, not from the canvas: keep when regenerating. */}
+{/* Custom sections, not from the canvas: keep when regenerating. */}
+<CheckBand />
 <WhyAurea />
 
 
@@ -141,51 +145,15 @@ export function HomeView() {
       </div>
       <div style={{"display": "flex", "gap": "28px", "padding": "28px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
         <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "27px", "color": "#0B5D55"}}>03</span>
-        <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontSize": "20px", "fontWeight": "500"}}>Live longer, better</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Feel the difference now, and keep feeling it for decades.</span></div>
+        <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontSize": "20px", "fontWeight": "500"}}>Stay with it</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>We follow your progress through the year, so you can see what’s working and what to do next.</span></div>
       </div>
     </div>
   </div>
 </section>
 
 
-<section aria-labelledby="team-h" style={{"borderTop": "1px solid #E3DDD2"}}>
-  <div style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "80px 40px", "display": "flex", "flexDirection": "column", "gap": "44px"}}>
-    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "40px 72px", "alignItems": "flex-end"}}>
-      <div style={{"flex": "1 1 600px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "16px"}}>
-        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>THE WORK BEHIND AUREA</span>
-        <h2 id="team-h" style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(32px, 3.7vw, 54.4px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"We did the hard work, "}<em style={{"color": "#0B5D55"}}>so it feels easy for you.</em></h2>
-      </div>
-      <p style={{"flex": "1 1 380px", "minWidth": "0", "margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856"}}>Aurea is built by world-class technology leaders, scientists and doctors. They’ve spent years getting the details right, so you never have to think about them.</p>
-    </div>
-    <div style={{"display": "flex", "flexWrap": "wrap", "gap": "48px 72px", "alignItems": "stretch"}}>
-      <div style={{"flex": "1 1 420px", "minWidth": "0", "borderRadius": "28px", "background": "#0E1E22", "color": "#F6F2EA", "padding": "clamp(36px, 4vw, 56px)", "display": "flex", "flexDirection": "column", "justifyContent": "space-between", "gap": "40px"}}>
-        <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#7FD8C8"}}>{"RESEARCH & DEVELOPMENT"}</span>
-        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(51.2px, 5.2vw, 83.2px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>17,520+</span>
-          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>hours of research and development, before a single member joins.</span>
-        </div>
-        <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "32px", "borderTop": "1px solid rgba(246,242,234,0.16)"}}>
-          <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(51.2px, 5.2vw, 83.2px)", "lineHeight": "0.85", "letterSpacing": "-0.03em"}}>24M+</span>
-          <span style={{"fontSize": "18px", "lineHeight": "1.5", "color": "#B9C4C2"}}>biomarker data points studied in our research, so every result you get is read against millions of others, not in isolation.</span>
-        </div>
-      </div>
-      <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "27px", "color": "#0B5D55"}}>01</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Technology leaders</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Engineers and data experts who turn thousands of signals into a few clear answers.</span></div>
-        </div>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "27px", "color": "#0B5D55"}}>02</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Scientists</span><span style={{"fontFamily": "inherit", "fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Researchers who decide what is worth measuring, and what it really means.</span></div>
-        </div>
-        <div style={{"flex": "1 1 auto", "alignItems": "center", "display": "flex", "gap": "28px", "padding": "30px 0", "borderTop": "1px solid #DDD6CA", "borderBottom": "1px solid #DDD6CA"}}>
-          <span style={{"flex": "none", "width": "48px", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "27px", "color": "#0B5D55"}}>03</span>
-          <div style={{"display": "flex", "flexDirection": "column", "gap": "6px"}}><span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Doctors</span><span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Clinicians who make sure every recommendation is safe, sound and right for you.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{/* Custom section, not from the canvas: keep when regenerating. */}
+<TeamBehind />
 
 
 {/* Custom scroll scene, not from the canvas: keep when regenerating. */}
@@ -280,9 +248,9 @@ export function HomeView() {
 <section aria-labelledby="value-h" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "72px 40px", "display": "flex", "flexWrap": "wrap", "gap": "48px 72px", "alignItems": "center"}}>
   <div style={{"flex": "1 1 420px", "minWidth": "0", "display": "flex", "flexDirection": "column", "justifyContent": "space-between", "gap": "40px"}}>
     <div style={{"display": "flex", "flexDirection": "column", "gap": "18px"}}>
-      <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>WHY MEMBERS JOIN</span>
-      <h2 id="value-h" style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(28.8px, 3vw, 44.8px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"The best investment "}<em style={{"color": "#0B5D55"}}>{"you'll ever make in yourself."}</em></h2>
-      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856", "maxWidth": "460px"}}>One membership, all year, for the clearest view of your health you have ever had.</p>
+      <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>WHAT YOUR YEAR INCLUDES</span>
+      <h2 id="value-h" style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(28.8px, 3vw, 44.8px)", "lineHeight": "1.02", "letterSpacing": "-0.03em"}}>{"One price. "}<em style={{"color": "#0B5D55"}}>{"Everything already in it."}</em></h2>
+      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.6", "color": "#4A5856", "maxWidth": "460px"}}>You pay once and your year is taken care of: the reading, the people and the follow-up. No bill after each visit.</p>
     </div>
     <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "paddingTop": "28px", "borderTop": "1px solid #DDD6CA"}}>
       <div role="group" aria-label="Choose your currency" style={{"display": "inline-flex", "alignSelf": "flex-start", "padding": "4px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "gap": "4px"}}>
@@ -290,34 +258,16 @@ export function HomeView() {
           <button type="button" onClick={c.pick} aria-pressed={c.pressed} style={c.style}>{c.code}</button>
         </Fragment>))}
       </div>
-      <span style={{"fontSize": "14px", "color": "#5A6866"}}>Membership from</span>
-      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(51.2px, 5.6vw, 83.2px)", "lineHeight": "0.9", "letterSpacing": "-0.03em"}}>{price}<span style={{"fontSize": "0.32em", "letterSpacing": "0", "color": "#4A5856"}}>{" a year"}</span></span>
-      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>{perDay}</span>
+      <span style={{"fontSize": "14px", "color": "#5A6866"}}>Membership from about</span>
+      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "clamp(51.2px, 5.6vw, 83.2px)", "lineHeight": "0.9", "letterSpacing": "-0.03em"}}>{perDay}<span style={{"fontSize": "0.32em", "letterSpacing": "0", "color": "#4A5856"}}>{" a day"}</span></span>
+      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>{price}{" for the whole year, paid once."}</span>
       <a href="#join" style={{"alignSelf": "flex-start", "marginTop": "12px", "display": "inline-flex", "alignItems": "center", "gap": "10px", "minHeight": "52px", "padding": "0 26px", "borderRadius": "999px", "background": "#0E1E22", "color": "#F6F2EA", "textDecoration": "none", "fontSize": "15px", "fontWeight": "500"}}>{"Join the waitlist "}<span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <ul style={{"flex": "1 1 520px", "minWidth": "0", "margin": "0", "padding": "8px 32px", "listStyle": "none", "display": "flex", "flexDirection": "column", "alignSelf": "center", "borderRadius": "28px", "background": "#FFFFFF", "border": "1px solid #E3DDD2"}}>
-    <li style={{"padding": "24px 0", "display": "grid", "gridTemplateColumns": "44px 1fr", "columnGap": "16px", "rowGap": "6px", "alignItems": "start"}}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{"gridRow": "span 2", "marginTop": "2px"}}><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
-      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>{"See what's coming"}</span>
-      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Spot early signs long before they become symptoms, while there is still time to change course.</span>
-    </li>
-    <li style={{"borderTop": "1px solid #ECE7DE", "padding": "24px 0", "display": "grid", "gridTemplateColumns": "44px 1fr", "columnGap": "16px", "rowGap": "6px", "alignItems": "start"}}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{"gridRow": "span 2", "marginTop": "2px"}}><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
-      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Know exactly what to do</span>
-      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>A personal plan for food, movement, sleep and more, that changes as you do.</span>
-    </li>
-    <li style={{"borderTop": "1px solid #ECE7DE", "padding": "24px 0", "display": "grid", "gridTemplateColumns": "44px 1fr", "columnGap": "16px", "rowGap": "6px", "alignItems": "start"}}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{"gridRow": "span 2", "marginTop": "2px"}}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
-      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Answers, any day</span>
-      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Ask about your results whenever you like, with experts there when it matters.</span>
-    </li>
-    <li style={{"borderTop": "1px solid #ECE7DE", "padding": "24px 0", "display": "grid", "gridTemplateColumns": "44px 1fr", "columnGap": "16px", "rowGap": "6px", "alignItems": "start"}}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B5D55" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{"gridRow": "span 2", "marginTop": "2px"}}><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
-      <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontSize": "24px", "lineHeight": "1.1"}}>Feel the difference</span>
-      <span style={{"fontSize": "16px", "lineHeight": "1.55", "color": "#4A5856"}}>Watch your numbers improve, and feel it in your energy, sleep and mood.</span>
-    </li>
-  </ul>
+  <div style={{"flex": "1 1 520px", "minWidth": "0", "padding": "clamp(28px, 3vw, 44px)", "borderRadius": "28px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "display": "flex", "flexDirection": "column", "gap": "28px"}}>
+    <WhatsIncluded />
+    <a href="/membership#value-h" style={{"fontSize": "16px", "fontWeight": "600", "color": "#0B5D55"}}>See how it compares with a single check-up</a>
+  </div>
 </section>
 
 
@@ -335,11 +285,11 @@ export function HomeView() {
   <div style={{"flex": "1 1 520px", "minWidth": "0", "borderBottom": "1px solid #DDD6CA"}}>
     {[
       ["I feel healthy. Is Aurea worth it for me?", <>{"That is exactly when it is worth most. The things that shorten healthy life build quietly for years before you feel them. Aurea shows you where you stand now, while there is still time to change the outcome."}</>],
-      ["How is this different from my yearly check-up or my tracker?", <>{"A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea reads more than 120 biomarkers as one picture of you, follows them over time, and tells you what to do next."}</>],
-      ["What do I get as a member?", <>{"A complete view of your health, a clear personal plan, your results in a private app that grows with you, and a team of scientists and doctors behind every reading, all year round."}</>],
-      ["How much is it?", <>{"Membership starts at "}{price}{" a year. "}{perDay}{" Founding members are invited first and hear about their founding benefits before anyone else."}</>],
+      ["How is this different from my yearly check-up or my tracker?", <>{"A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea looks at the markers that matter for you, out of more than 150 we track, reads them as one picture, and tells you what to do next."}</>],
+      ["What do I get as a member?", <>{"Your reading, a clinical review of every result, a personal plan, a session with a nutritionist, a second look if something needs checking again, and a private app for the whole year."}</>],
+      ["How much is it?", <>{"Membership starts at about "}{perDay}{" a day. That's "}{price}{" for the whole year, paid once. Founding members are invited first and hear about their founding benefits before anyone else."}</>],
       ["Can I give Aurea to my parents?", <>{"Yes. Many people join for a mother or father. Reserve a place for them, and we will look after the rest with care."}</>],
-      ["Can my company offer Aurea to our team?", <>{"Yes. We work with employers who want healthier, longer careers for their people. Write to "}<a href="mailto:hello@aurealife.co">hello@aurealife.co</a>{" and we will set up a conversation."}</>],
+      ["Can my company offer Aurea to our team?", <>{"Yes. You would only ever know who has taken part, never anyone's results. Write to "}<a href="mailto:hello@aurealife.co">hello@aurealife.co</a>{" and we will set up a conversation."}</>],
       ["Who sees my health information?", <>{"You, and only the people you choose. Your information is private, protected and handled to the highest standard."}</>],
       ["Does Aurea replace my doctor?", <>{"No. Aurea works alongside the care you already have, and gives you far clearer information to bring to it."}</>],
       ["When and where can I join?", <>{"We open to founding members first. Join the waitlist, and we will invite you personally as soon as a place opens where you live."}</>],
@@ -360,8 +310,8 @@ export function HomeView() {
     </div>
     <div style={{"flex": "1 1 520px", "minWidth": "0", "padding": "clamp(40px, 6vw, 80px)", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "24px"}}>
       <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#BFEBE2"}}>FOUNDING MEMBERS</span>
-      <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(35.2px, 4vw, 57.6px)", "lineHeight": "1"}}>{"Your next fifty years "}<em>start today.</em></h2>
-      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#D6ECE7", "maxWidth": "440px"}}>Join the waitlist for early access, founding-member benefits and first word when doors open.</p>
+      <h2 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(35.2px, 4vw, 57.6px)", "lineHeight": "1"}}>{"Know where you stand. "}<em>Feel good about what’s next.</em></h2>
+      <p style={{"margin": "0", "fontSize": "18px", "lineHeight": "1.55", "color": "#D6ECE7", "maxWidth": "440px"}}>Join the waitlist for early access and founding-member benefits. No payment now, and no commitment.</p>
       {!joined && (<>
         <WaitlistForm id="wl-home-1" onSubmit={join} dark={true} />
       </>)}
@@ -369,7 +319,7 @@ export function HomeView() {
         <p role="status" style={{"margin": "0", "fontSize": "18px", "color": "#FFFFFF"}}>{"Almost there. Check your inbox to confirm your place."}</p>
       </>)}{error ? <p role="alert" style={{ margin: 0, fontSize: 14, color: "#B3261E" }}>{error}</p> : null}
       <div style={{"display": "flex", "alignItems": "center", "gap": "12px"}}><span aria-hidden="true" style={{"display": "inline-flex"}}><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#F6F2EA", "border": "2px solid #0B5D55", "marginLeft": "0px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#C98A2E", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0E1E22", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#7FCFC2", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span></span><span style={{"fontSize": "14px", "color": "#D6ECE7"}}>{"Join "}<strong style={{"fontWeight": "600"}}>{waitlistCount}</strong>{" people already on the list"}</span></div>
-      <span style={{"fontSize": "13px", "color": "#BFEBE2"}}>{"Membership from "}{price}{" a year."}</span>
+      <span style={{"fontSize": "13px", "color": "#BFEBE2"}}>{"From about "}{perDay}{" a day. "}{price}{", paid once a year."}</span>
     </div>
   </div>
 </section>

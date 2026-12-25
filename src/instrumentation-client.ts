@@ -31,8 +31,9 @@ if (POSTHOG_TOKEN) {
       before_send: (event) => {
         if (!event) return null;
         const path = window.location.pathname;
-        // Never record replays of the health quiz.
-        if (event.event === "$snapshot" && path.startsWith("/health-check")) return null;
+        // On the health quiz, send only page views and our own named events. Replays, heatmaps and
+        // autocaptured clicks would carry the text of the answer someone picked.
+        if (path.startsWith("/health-check") && event.event.startsWith("$") && !["$pageview", "$pageleave"].includes(event.event)) return null;
         // Strip query strings that could carry an email (e.g. confirmation links).
         const props = event.properties ?? {};
         for (const key of ["$current_url", "$referrer"]) {

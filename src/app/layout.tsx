@@ -13,11 +13,11 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["600"]
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aurealife.co"),
-  title: "Aurea — Live long. Live well.",
+  title: "Aurea — Catch it early. Live well.",
   description:
-    "A private health membership for people who intend to live long, and live well. Opening soon, by invitation.",
+    "Aurea helps you catch health problems early, before they get serious, and gives you a clear plan to stay well. Opening soon, by invitation.",
   openGraph: {
-    title: "Aurea — Live long. Live well.",
+    title: "Aurea — Catch it early. Live well.",
     description: "On a mission to help humanity live more healthy years of life.",
     url: "https://aurealife.co",
     siteName: "Aurea",

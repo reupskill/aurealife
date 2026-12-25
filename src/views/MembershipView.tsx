@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { site } from "@/lib/site";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { useWaitlist, usePricing } from "@/lib/canvas";
-import { PricingFAQ, ValueCalculator } from "@/components/ValueCalculator";
+import { MembershipValue, PricingFAQ } from "@/components/MembershipValue";
 
 /* Generated from the Aurea design canvas. Edit the canvas, then regenerate. */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
@@ -30,9 +30,9 @@ export function MembershipView() {
 <header id="top" style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "24px 40px 72px", "display": "flex", "flexWrap": "wrap", "alignItems": "stretch", "gap": "40px"}}>
   <div style={{"flex": "1 1 520px", "minWidth": "0", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "28px", "padding": "24px 0"}}>
     <span style={{"fontSize": "12px", "fontWeight": "600", "letterSpacing": "0.18em", "color": "#0B5D55"}}>THE MEMBERSHIP</span>
-    <h1 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(41.6px, 4.8vw, 73.6px)", "lineHeight": "1", "letterSpacing": "-0.035em"}}>{"Attention, "}<em style={{"color": "#0B5D55"}}>not appointments.</em></h1>
+    <h1 style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(41.6px, 4.8vw, 73.6px)", "lineHeight": "1", "letterSpacing": "-0.035em"}}>{"A whole year of "}<em style={{"color": "#0B5D55"}}>someone looking out for you.</em></h1>
     <p style={{"margin": "0", "fontSize": "20px", "lineHeight": "1.55", "color": "#4A5856", "maxWidth": "500px"}}>A private membership built around one person: you. Unhurried, personal, and quietly with you all year.</p>
-    <span style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "gap": "10px", "padding": "10px 18px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "fontSize": "15px"}}><span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#12A28F"}}></span>{"From "}{price}{" a year · Founding places limited"}</span>
+    <span style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "gap": "10px", "padding": "10px 18px", "borderRadius": "999px", "background": "#FFFFFF", "border": "1px solid #E3DDD2", "fontSize": "15px"}}><span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#12A28F"}}></span>{"From about "}{perDay}{" a day · Founding places limited"}</span>
   </div>
   <div style={{"flex": "1 1 520px", "minWidth": "0", "position": "relative", "minHeight": "600px"}}>
     <img src="/img/runner-avenue.jpg" alt="A man running along a tree-lined avenue" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": "center 40%", "borderRadius": "28px"}} />
@@ -82,21 +82,21 @@ export function MembershipView() {
         </Fragment>))}
       </div>
       <div style={{"display": "flex", "alignItems": "baseline", "gap": "16px", "flexWrap": "wrap"}}>
-        <span style={{"fontSize": "20px", "color": "#B9C4C2"}}>From</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(88px, 10.4vw, 160px)", "lineHeight": "0.8", "letterSpacing": "-0.05em", "color": "#F6F2EA"}}>{price}</span>
-        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#7FD8C8"}}>a year.</span>
+        <span style={{"fontSize": "20px", "color": "#B9C4C2"}}>From about</span>
+        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(88px, 10.4vw, 160px)", "lineHeight": "0.8", "letterSpacing": "-0.05em", "color": "#F6F2EA"}}>{perDay}</span>
+        <span style={{"fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "27px", "color": "#7FD8C8"}}>a day.</span>
       </div>
     </div>
     <div style={{"flex": "0 1 420px", "display": "flex", "flexDirection": "column", "gap": "24px"}}>
-      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(20.8px, 1.9vw, 27.2px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>{perDay}{" For the clearest view of your health you've ever had."}</p>
-      <p style={{"margin": "0", "fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2"}}>Founding members hear the full details, and their benefits, first.</p>
+      <p style={{"margin": "0", "fontFamily": "var(--font-fraunces), Georgia, serif", "fontWeight": "400", "fontSize": "clamp(20.8px, 1.9vw, 27.2px)", "lineHeight": "1.2", "letterSpacing": "-0.02em"}}>{price}{" for the whole year, paid once. That covers a clinical team, a nutritionist and a plan that's yours."}</p>
+      <p style={{"margin": "0", "fontSize": "16px", "lineHeight": "1.6", "color": "#B9C4C2"}}>Joining the waitlist is free. No payment now, and no commitment.</p>
       <a href="#join" style={{"alignSelf": "flex-start", "display": "inline-flex", "alignItems": "center", "gap": "10px", "minHeight": "52px", "padding": "0 26px", "borderRadius": "999px", "background": "#F6F2EA", "color": "#0E1E22", "textDecoration": "none", "fontSize": "15px", "fontWeight": "500"}}>{"Join the waitlist "}<span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
 {/* Custom, not from the canvas: keep when regenerating. */}
-<ValueCalculator cur={code} />
+<MembershipValue cur={code} />
 
 
 <section style={{"maxWidth": "1320px", "margin": "0 auto", "padding": "0 40px 80px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
@@ -161,7 +161,7 @@ export function MembershipView() {
         <p role="status" style={{"margin": "0", "fontSize": "18px", "color": "#FFFFFF"}}>{"Almost there. Check your inbox to confirm your place."}</p>
       </>)}{error ? <p role="alert" style={{ margin: 0, fontSize: 14, color: "#B3261E" }}>{error}</p> : null}
       <div style={{"display": "flex", "alignItems": "center", "gap": "12px"}}><span aria-hidden="true" style={{"display": "inline-flex"}}><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#F6F2EA", "border": "2px solid #0B5D55", "marginLeft": "0px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#C98A2E", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#0E1E22", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span><span style={{"width": "28px", "height": "28px", "borderRadius": "999px", "background": "#7FCFC2", "border": "2px solid #0B5D55", "marginLeft": "-10px"}}></span></span><span style={{"fontSize": "14px", "color": "#D6ECE7"}}>{"Join "}<strong style={{"fontWeight": "600"}}>{waitlistCount}</strong>{" people already on the list"}</span></div>
-      <span style={{"fontSize": "13px", "color": "#BFEBE2"}}>{"Membership from "}{price}{" a year."}</span>
+      <span style={{"fontSize": "13px", "color": "#BFEBE2"}}>{"From about "}{perDay}{" a day. "}{price}{", paid once a year."}</span>
     </div>
   </div>
 </section>

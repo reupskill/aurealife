@@ -1,8 +1,9 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
-import { EmailGate, button, card, ghost, ink, muted, serif, teal } from "./lead";
+import { button, card, ghost, ink, muted, serif, teal } from "./lead";
 
 /*
  * Healthy Years Check: a short, plain-language quiz built on well-known risk
@@ -186,7 +187,6 @@ function band(n: number) {
 export function HealthCheck({ source = "health-check" }: { source?: string }) {
   const [step, setStep] = useState(-1); // -1 intro, 0..n-1 questions, n result
   const [answers, setAnswers] = useState<Answers>({});
-  const [sent, setSent] = useState(false);
   const n = QUESTIONS.length;
   const result = useMemo(() => (step >= n ? score(answers) : null), [step, n, answers]);
 
@@ -224,10 +224,10 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
           How are you <em style={{ color: teal }}>really</em> doing?
         </h3>
         <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: muted, maxWidth: 560 }}>
-          Twelve quick questions about your history and habits. You&apos;ll get a Healthy Years Score, a read on four areas of your health, and three simple things to do next.
+          Twelve quick questions about your history and habits. You&apos;ll get a Healthy Years Score, a read on four areas of your health, and simple things to do next.
         </p>
         <ul style={{ margin: 0, paddingLeft: 20, color: muted, fontSize: 15, lineHeight: 1.9 }}>
-          <li>Private: your answers stay on your device.</li>
+          <li>Private: your answers and score stay on your device.</li>
           <li>Based on well-known risk factors for heart, blood sugar and kidney health.</li>
           <li>A guide, not a diagnosis.</li>
         </ul>
@@ -326,7 +326,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: teal }}>THREE THINGS TO DO NEXT</span>
+        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: teal }}>WHAT TO DO NEXT</span>
         <ol style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: 1.55 }}>
           {r.steps.map((s) => (
             <li key={s}>{s}</li>
@@ -335,17 +335,14 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
       </div>
 
       <div style={{ borderTop: "1px solid #ECE7DE", paddingTop: 24, display: "flex", flexDirection: "column", gap: 12 }}>
-        {sent ? (
-          <p style={{ margin: 0, fontSize: 16 }}>Thank you. Your result is on its way, and you&apos;re on the list for early access.</p>
-        ) : (
-          <>
-            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>
-              <strong>A questionnaire can only see so much.</strong> Get your full result by email and early access to Aurea, which reads 120+ markers to show what&apos;s really happening inside.
-            </p>
-            <EmailGate source={source} cta="Email me my result" consent="Yes, email me my result and occasional news from Aurea. I can unsubscribe any time." details={{ score: String(r.overall), band: b.name }} onDone={() => { setSent(true); track("lead_form_submitted", { source, form: "health-check-result" }); }} note="No spam. One email with your result, then updates on early access." />
-          </>
-        )}
-        <button type="button" onClick={() => { furthest.current = -1; setAnswers({}); setStep(-1); setSent(false); }} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: 0, color: muted, fontSize: 14, textDecoration: "underline", cursor: "pointer" }}>
+        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>
+          <strong>A questionnaire can only see so much.</strong> Aurea shows you what&apos;s happening inside, and gives you a plan and people to help you follow it.
+        </p>
+        <a href="/#join" style={{ ...button, alignSelf: "flex-start", display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
+          Join the waitlist
+        </a>
+        <span style={{ fontSize: 13, color: muted }}>No payment now. No commitment. Your answers and score aren&apos;t sent to us.</span>
+        <button type="button" onClick={() => { furthest.current = -1; setAnswers({}); setStep(-1); }} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: 0, color: muted, fontSize: 14, textDecoration: "underline", cursor: "pointer" }}>
           Start again
         </button>
       </div>

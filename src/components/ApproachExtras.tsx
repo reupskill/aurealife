@@ -7,7 +7,7 @@ const serif = "var(--font-fraunces), Georgia, serif";
 
 const YEAR = [
   { when: "Day 1", title: "Welcome", text: "You tell us about your life, your family history and what you want from the years ahead. It takes about ten minutes, and it shapes everything after.", you: "A short conversation, at your pace." },
-  { when: "Week 2", title: "Your full picture", text: "More than 120 markers, read together and against millions of data points from our research. No pile of numbers: a clear story of where you are.", you: "Your results in the app, explained in plain words." },
+  { when: "Week 2", title: "Your full picture", text: "Your markers, chosen for your age, sex and history from the 150+ we track, and read together. No pile of numbers: a clear story of where you are.", you: "Your results in the app, explained in plain words." },
   { when: "Week 3", title: "Your plan", text: "The few changes that matter most for you, in food, movement, sleep and stress. Small, specific and realistic.", you: "A personal plan, and someone to ask." },
   { when: "Month 1 to 11", title: "Living it", text: "Gentle nudges, answers whenever you have a question, and your watch data brought in so your plan keeps up with your life.", you: "Progress you can see, week by week." },
   { when: "Month 6", title: "Check in", text: "A mid-year review of your progress and your plan, with a fresh look at the fastest-changing markers where your membership includes it.", you: "Proof that your effort is paying off." },

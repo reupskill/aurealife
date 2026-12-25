@@ -29,6 +29,7 @@ export const AREAS = [
   "Muscle, joints & autoimmunity",
   "Environmental exposure",
   "Genes & DNA",
+  "Body & strength",
 ] as const;
 export type Area = (typeof AREAS)[number];
 
@@ -41,7 +42,6 @@ export const BIOMARKERS: Biomarker[] = [
   { name: "Non-HDL cholesterol", area: "Heart & circulation", what: "Total cholesterol minus HDL: everything carried by the particles that can enter artery walls.", why: "A more complete picture of artery risk than LDL alone, especially when triglycerides are high." },
   { name: "Apolipoprotein B", aka: "ApoB", area: "Heart & circulation", what: "A protein found once on every particle that can lodge in artery walls, so it counts those particles directly.", why: "Many cardiologists now see ApoB as the clearest single measure of cholesterol-driven risk, because it counts particles rather than estimating them." },
   { name: "Lipoprotein(a)", aka: "Lp(a)", area: "Heart & circulation", what: "A cholesterol particle with an extra protein attached. Your level is mostly set by your genes.", why: "High Lp(a) raises heart attack and stroke risk even when everything else looks normal. Most people have never been tested, and one result usually lasts a lifetime." },
-  { name: "Apolipoprotein A1", aka: "ApoA1", area: "Heart & circulation", what: "The main protein on HDL particles.", why: "Read with ApoB, it shows the balance between particles that deposit cholesterol and those that help clear it." },
   { name: "hs-CRP", aka: "High-sensitivity C-reactive protein", area: "Heart & circulation", what: "A protein your liver releases when there is inflammation in the body, measured at very low levels.", why: "Quiet, long-running inflammation damages blood vessels and is linked to heart disease, diabetes and faster ageing." },
   { name: "Homocysteine", area: "Heart & circulation", what: "An amino acid made when your body processes protein. B vitamins help clear it.", why: "High levels are linked to blood vessel damage, stroke and memory decline, and often point to a B12 or folate shortfall that is easy to correct." },
   { name: "NT-proBNP", area: "Heart & circulation", what: "A fragment released when heart muscle is stretched or under strain.", why: "It can rise before any symptoms, giving an early signal that the heart is working harder than it should." },
@@ -96,11 +96,12 @@ export const BIOMARKERS: Biomarker[] = [
   { name: "Eosinophils", area: "Blood & immunity", what: "White cells involved in allergy and in fighting parasites.", why: "Raised levels can point to allergy, asthma or a parasite infection." },
   { name: "Basophils", area: "Blood & immunity", what: "Rare white cells that release histamine in allergic reactions.", why: "Completes the white cell picture." },
   { name: "Platelets", area: "Blood & immunity", what: "Tiny cell fragments that help your blood clot.", why: "Too few raises bleeding risk. Too many can raise clotting risk." },
-  { name: "ESR", aka: "Erythrocyte sedimentation rate", area: "Blood & immunity", what: "How quickly red cells settle in a tube, which speeds up when inflammation is present.", why: "A broad, simple marker of inflammation in the body." },
   { name: "Blood film", area: "Blood & immunity", what: "A close look at your blood cells under a microscope.", why: "Shows the shape and look of cells, which numbers alone can miss." },
   { name: "Haemoglobin genotype", aka: "Genotype (AA, AS, SS)", area: "Blood & immunity", what: "The type of haemoglobin you inherited, including sickle cell trait.", why: "Important for family planning and for reading other results, such as HbA1c, correctly." },
   { name: "Blood group", aka: "ABO and Rhesus", area: "Blood & immunity", what: "Your ABO group and Rhesus type.", why: "Good to know in an emergency and for pregnancy." },
   { name: "G6PD", area: "Blood & immunity", what: "An enzyme that protects red blood cells from damage.", why: "Low G6PD is common and usually silent, but some medicines and foods can trigger red cell damage if you have it." },
+  { name: "Duffy type", aka: "Duffy phenotype", area: "Blood & immunity", what: "An inherited feature of your red blood cells.", why: "People without it often have naturally lower white cell counts. Knowing this stops a healthy result being read as a problem." },
+  { name: "Alpha-thalassaemia", area: "Blood & immunity", what: "Inherited changes in the genes that build haemoglobin.", why: "A common, usually harmless reason for small red blood cells that can be mistaken for low iron. It also matters for family planning." },
 
   // Nutrients & minerals
   { name: "Ferritin", area: "Nutrients & minerals", what: "The protein that stores iron, reflecting your iron reserves.", why: "Low ferritin can cause fatigue long before anaemia shows. Very high levels can signal inflammation or iron overload." },
@@ -116,9 +117,7 @@ export const BIOMARKERS: Biomarker[] = [
   { name: "Calcium", aka: "Including albumin-adjusted calcium", area: "Nutrients & minerals", what: "The calcium circulating in your blood, adjusted for the protein that carries it.", why: "Kept in a tight range by hormones. Changes can point to parathyroid, vitamin D or bone issues." },
   { name: "Phosphate", area: "Nutrients & minerals", what: "A mineral that works with calcium to build bone and store energy.", why: "Helps interpret bone, kidney and parathyroid health." },
   { name: "Parathyroid hormone", aka: "PTH", area: "Nutrients & minerals", what: "The hormone that controls calcium levels in your blood.", why: "Read with calcium and vitamin D, it shows whether your bones are being protected." },
-  { name: "Zinc", area: "Nutrients & minerals", what: "A trace mineral vital for immunity, healing, taste and hormones.", why: "Low zinc can weaken immunity and slow recovery." },
   { name: "Omega-3 index", area: "Nutrients & minerals", what: "The share of EPA and DHA omega-3 fats in your red blood cell membranes.", why: "Reflects your intake over months. Higher levels are linked to better heart and brain health." },
-  { name: "Iodine", area: "Nutrients & minerals", what: "The iodine your body passes in urine, reflecting recent intake.", why: "Your thyroid needs iodine to make its hormones." },
 
   // Thyroid
   { name: "TSH", aka: "Thyroid-stimulating hormone", area: "Thyroid", what: "The signal your brain sends to tell the thyroid how hard to work.", why: "The most sensitive first check on thyroid function, which shapes energy, weight, mood and heart rate." },
@@ -129,14 +128,10 @@ export const BIOMARKERS: Biomarker[] = [
 
   // Stress & hormones
   { name: "Cortisol", area: "Stress & hormones", what: "Your main stress hormone, measured in the morning when it naturally peaks.", why: "Shapes energy, blood sugar, blood pressure and sleep. Levels that are persistently off can wear the body down." },
-  { name: "Cortisol daily rhythm", aka: "Cortisol awakening response", area: "Stress & hormones", what: "How your cortisol rises after waking and falls through the day.", why: "The shape of the curve says more about stress and sleep than any single value." },
-  { name: "Hair cortisol", area: "Stress & hormones", what: "Cortisol stored in hair as it grows, reflecting the past few months.", why: "A view of long-term stress load, rather than a single moment." },
-  { name: "DHEA-S", area: "Stress & hormones", what: "A hormone made by the adrenal glands that the body uses to make sex hormones.", why: "Falls with age. Read with cortisol, it shows how your body is balancing stress." },
   { name: "ACTH", area: "Stress & hormones", what: "The brain signal that tells the adrenal glands to make cortisol.", why: "Helps find where a cortisol problem starts." },
   { name: "Aldosterone and renin", area: "Stress & hormones", what: "Two hormones that control salt balance and blood pressure.", why: "An imbalance is a common and treatable cause of high blood pressure that often goes unrecognised." },
   { name: "Metanephrines", area: "Stress & hormones", what: "Breakdown products of adrenaline and noradrenaline.", why: "Used to rule out rare adrenal causes of high blood pressure and palpitations." },
   { name: "Prolactin", area: "Stress & hormones", what: "A pituitary hormone best known for milk production.", why: "Raised levels can affect fertility, periods and libido in both men and women." },
-  { name: "IGF-1", aka: "Insulin-like growth factor 1", area: "Stress & hormones", what: "A growth signal driven by growth hormone.", why: "Linked to muscle, bone and healthy ageing. Both very low and very high levels matter." },
 
   // Men's health
   { name: "Testosterone", aka: "Total testosterone", area: "Men's health", what: "The main male sex hormone, measured in the morning.", why: "Affects energy, mood, muscle, bone and libido. Levels fall with age, weight gain and poor sleep." },
@@ -159,12 +154,14 @@ export const BIOMARKERS: Biomarker[] = [
   // Infection screening
   { name: "Hepatitis B", aka: "HBsAg, anti-HBs, anti-HBc, HBeAg, HBV DNA", area: "Infection screening", what: "A set of markers that show current infection, past infection or vaccine protection, and how active the virus is.", why: "Hepatitis B is common and often silent. Found early, it can be monitored and treated to protect the liver." },
   { name: "Hepatitis C", aka: "Anti-HCV, HCV RNA", area: "Infection screening", what: "Antibodies to the virus, and the virus itself if it is still present.", why: "Hepatitis C can now be cured in most people, but only once it is found." },
+  { name: "Hepatitis D", aka: "Anti-HDV", area: "Infection screening", what: "Antibodies to a virus that only affects people who have hepatitis B.", why: "Having both can strain the liver faster, so it is worth knowing for anyone living with hepatitis B." },
   { name: "HIV 1 and 2", area: "Infection screening", what: "Antibodies and a viral protein that show HIV infection.", why: "Early diagnosis and treatment allow a normal, healthy life span." },
   { name: "Syphilis", area: "Infection screening", what: "Antibodies that show current or past syphilis infection.", why: "Easily treated when found, but can cause serious harm if missed." },
   { name: "H. pylori", aka: "Helicobacter pylori", area: "Infection screening", what: "A bacterium that can live in the stomach lining.", why: "A leading cause of ulcers and a risk factor for stomach cancer. Clearing it lowers that risk." },
   { name: "Stool parasites", aka: "Ova and parasites", area: "Infection screening", what: "A check for parasites and their eggs in stool.", why: "Some parasites cause long-term gut symptoms, anaemia or poor absorption." },
   { name: "Schistosoma", area: "Infection screening", what: "A check for eggs of a parasite picked up from fresh water.", why: "Long-term infection can damage the bladder, kidneys and liver." },
   { name: "TB immune test", aka: "IGRA", area: "Infection screening", what: "Shows whether your immune system has met tuberculosis.", why: "Identifies latent TB, which can be treated before it ever becomes active." },
+  { name: "Malaria", area: "Infection screening", what: "Signs of the malaria parasite.", why: "Looked at when you have symptoms, so a treatable illness is found quickly." },
 
   // Early cancer signals
   { name: "Faecal immunochemical test", aka: "FIT", area: "Early cancer signals", what: "Tiny traces of blood in stool, invisible to the eye.", why: "One of the best-studied ways to find bowel cancer and pre-cancerous polyps early." },
@@ -177,8 +174,7 @@ export const BIOMARKERS: Biomarker[] = [
 
   // Environmental exposure
   { name: "Lead", area: "Environmental exposure", what: "Lead in your blood from old paint, water pipes, cosmetics or industry.", why: "No level is safe. Lead affects blood pressure, kidneys and the brain." },
-  { name: "Mercury", area: "Environmental exposure", what: "Mercury in your blood, often from large predatory fish or some skin products.", why: "Can affect the nervous system and kidneys at higher levels." },
-  { name: "Cadmium", area: "Environmental exposure", what: "A metal from tobacco smoke, some foods and industry.", why: "Builds up in the kidneys and bones over time." },
+  { name: "Mercury", area: "Environmental exposure", what: "Mercury your body has taken in, often from large predatory fish or some skin products.", why: "Can affect the nervous system and kidneys at higher levels." },
   { name: "Arsenic", area: "Environmental exposure", what: "Arsenic passed in urine, from water, rice or the environment.", why: "Long-term exposure is linked to skin, heart and cancer risk." },
 
   // Genes & DNA
@@ -187,4 +183,13 @@ export const BIOMARKERS: Biomarker[] = [
   { name: "Carrier status", area: "Genes & DNA", what: "Whether you carry one copy of a variant for an inherited condition, such as sickle cell.", why: "Useful for family planning and for understanding your family's health." },
   { name: "Medicine response genes", aka: "Pharmacogenomics: CYP2C19, CYP2D6, CYP2C9, SLCO1B1 and more", area: "Genes & DNA", what: "Genes that shape how your body processes common medicines.", why: "Helps your doctor choose the right medicine and dose the first time, for drugs such as statins, blood thinners and painkillers." },
   { name: "APOL1", area: "Genes & DNA", what: "A gene where two common variants raise the risk of kidney disease.", why: "Knowing your status helps you protect your kidneys early, through blood pressure and blood sugar care." },
+
+  // Body & strength
+  { name: "Blood pressure", area: "Body & strength", what: "The force of blood against your artery walls, as your heart beats and as it rests.", why: "High blood pressure rarely causes symptoms, so following it over time matters more than any single reading." },
+  { name: "Resting heart rate", area: "Body & strength", what: "How many times your heart beats each minute when you are at rest.", why: "A simple sign of fitness and recovery. A steady rise can mean your body is under strain." },
+  { name: "Body mass index", aka: "BMI", area: "Body & strength", what: "Your weight in relation to your height.", why: "A rough starting point. It cannot tell muscle from fat, so we never read it alone." },
+  { name: "Waist-to-height ratio", area: "Body & strength", what: "Your waist measurement compared with your height.", why: "A better guide than weight to the fat stored around your organs. Keeping your waist under half your height is a good aim." },
+  { name: "Body composition", area: "Body & strength", what: "How your weight divides into body fat, muscle and the deeper fat around your organs.", why: "Two people can weigh the same and have very different health. This shows what is changing underneath." },
+  { name: "Grip strength", area: "Body & strength", what: "How hard you can squeeze with each hand.", why: "A surprisingly good guide to overall strength, and linked to staying independent as you get older." },
+  { name: "Cardiorespiratory fitness", aka: "VO2 max estimate", area: "Body & strength", what: "How well your heart, lungs and muscles use oxygen when you move.", why: "One of the strongest signs of long-term health, and one of the most responsive to change." },
 ];

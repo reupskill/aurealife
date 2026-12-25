@@ -52,14 +52,27 @@ export function useWaitlist(source: string) {
   return { joined, join, error };
 }
 
-const PRICES = { USD: "$250", GBP: "£195", NGN: "₦346,000" } as const;
+const PRICES = { NGN: "₦300,000", USD: "$215", GBP: "£170" } as const;
+/** The yearly price divided by 365. Always show it with the yearly price and "paid once a year" close by. */
 const PER_DAY = {
-  USD: "Less than a dollar a day.",
-  GBP: "Less than 55p a day.",
-  NGN: "Under ₦950 a day.",
+  NGN: "₦822",
+  USD: "$0.59",
+  GBP: "£0.47",
 } as const;
 export type Currency = keyof typeof PRICES;
-export const PRICE_NUM: Record<Currency, number> = { USD: 250, GBP: 195, NGN: 346000 };
+export const PRICE_NUM: Record<Currency, number> = { NGN: 300000, USD: 215, GBP: 170 };
+
+/**
+ * One-off health check packages at a large private provider in Lagos, lowest and highest 2026 list price:
+ * ₦131,000 to ₦440,500 (data room: "Pricing Benchmark vs MeCure Health Check Plans"). Never name the provider on the site.
+ */
+export const CHECKUP_RANGE: Record<Currency, [number, number]> = { NGN: [131000, 440500], USD: [94, 315], GBP: [74, 250] };
+
+/** Whole units, except small dollar and pound amounts, which keep their pence and cents. */
+export function formatPrice(cur: Currency, n: number) {
+  const digits = cur !== "NGN" && n < 10 ? 2 : 0;
+  return new Intl.NumberFormat(cur === "NGN" ? "en-NG" : cur === "GBP" ? "en-GB" : "en-US", { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+}
 
 const base: CSSProperties = {
   minHeight: 44,
@@ -71,9 +84,9 @@ const base: CSSProperties = {
   cursor: "pointer",
 };
 
-/** Membership price in the visitor's chosen currency (straight conversion of $250/yr at 5 Dec 2026 rates). */
+/** Membership price in the visitor's chosen currency (set in naira at ₦300,000 a year; dollars and pounds are rounded conversions at December 2026 rates, about ₦1,397 to $1). */
 export function usePricing(tone: "light" | "dark" = "light") {
-  const [cur, setCur] = useState<Currency>("USD");
+  const [cur, setCur] = useState<Currency>("NGN");
   const currencies = (Object.keys(PRICES) as Currency[]).map((code) => ({
     code,
     pressed: code === cur,

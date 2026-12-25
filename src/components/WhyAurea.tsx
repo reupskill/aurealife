@@ -11,7 +11,7 @@ const REASONS = [
   {
     n: "02",
     t: "Every number in context",
-    b: "We never judge a number on its own. Each one is read alongside the rest of you, and against over 24 million data points from our research.",
+    b: "We never judge a number on its own. Each one is read alongside the rest of you: your age, your history and how you live.",
   },
   {
     n: "03",

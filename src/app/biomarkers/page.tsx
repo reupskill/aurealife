@@ -3,7 +3,7 @@ import { BiomarkersView } from "@/views/BiomarkersView";
 
 export const metadata: Metadata = {
   title: "Biomarkers A–Z — Aurea",
-  description: "What each of the 120+ biomarkers Aurea reads measures, and why it matters for a long, healthy life.",
+  description: "The 150+ markers Aurea tracks, what each one tells you, and why it matters.",
 };
 
 export default function Page() {

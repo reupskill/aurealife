@@ -237,7 +237,7 @@ export function MarkerConstellation() {
           ref={caption}
           style={{ position: "absolute", left: "50%", width: "min(560px, 88vw)", margin: 0, textAlign: "center", fontSize: "clamp(17px, 1.6vw, 21px)", lineHeight: 1.5, color: "#D6E2E0", opacity: 0 }}
         >
-          There’s nothing artificial here, just your own biology. We read more than 120 biomarkers together, see how they affect each other, and turn them into a few simple steps made for you.
+          There’s nothing artificial here, just your own biology. We track more than 150 markers, choose the ones that matter for you, see how they affect each other, and turn them into a few simple steps made for you.
           <a href="/biology" style={{ display: "block", marginTop: 20, color: "#7FD8C8", fontSize: 16, fontWeight: 500, textDecoration: "none" }}>
             Discover your biology →
           </a>

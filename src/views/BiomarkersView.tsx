@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from "react";
 import { AREAS, BIOMARKERS, type Area, type Biomarker } from "@/lib/biomarkers";
+import { site } from "@/lib/site";
 
 const serif = "var(--font-fraunces), Georgia, serif";
 const LETTERS = ["0–9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
@@ -69,13 +70,13 @@ export function BiomarkersView() {
           Every number in your body, <em style={{ color: "#0B5D55" }}>in plain language.</em>
         </h1>
         <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "#4A5856", maxWidth: 680 }}>
-          Aurea reads more than 120 biomarkers across 15 areas of your body, from your heart and hormones to your genes. Here is what each one
-          measures, and why it matters for a long, healthy life.
+          Aurea tracks more than 150 markers across 16 areas of your body, from your heart and hormones to your genes. Yours are chosen for your age,
+          sex, history and membership. Here is what each one tells you, and why it matters.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 40px", paddingTop: 8 }}>
           {[
-            ["120+", "biomarkers"],
-            ["15", "areas of your body"],
+            [site.markerCount, "markers we track"],
+            ["16", "areas of your body"],
             ["1", "complete picture of you"],
           ].map(([n, l]) => (
             <div key={l} style={{ display: "flex", alignItems: "baseline", gap: 10 }}>

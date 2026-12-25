@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { BIOMARKERS } from "@/lib/biomarkers";
+import { site } from "@/lib/site";
 
 const serif = "var(--font-fraunces), Georgia, serif";
 
@@ -12,9 +13,10 @@ const CHECKUP = new Set([
   "Total cholesterol", "LDL cholesterol", "HDL cholesterol", "Triglycerides", "Fasting glucose",
   "Creatinine", "eGFR", "Urea", "Sodium", "Potassium", "ALT", "AST", "ALP", "Bilirubin (total and direct)",
   "Albumin", "Haemoglobin", "Haematocrit", "Red blood cell count", "White blood cell count", "Platelets", "TSH",
+  "Blood pressure", "Body mass index",
 ]);
 // Names that describe a method or specimen rather than a marker: left off this page.
-const HIDE = new Set(["Urinalysis", "24-hour urine sodium and potassium", "Stool parasites", "Faecal immunochemical test", "Blood film", "Hair cortisol", "Whole-genome sequencing", "Cortisol daily rhythm"]);
+const HIDE = new Set(["Urinalysis", "24-hour urine sodium and potassium", "Stool parasites", "Faecal immunochemical test", "Blood film", "Whole-genome sequencing"]);
 
 const GROUPS: { label: string; areas: string[]; note: string }[] = [
   { label: "Heart", areas: ["Heart & circulation"], note: "A check-up stops at cholesterol. The particles that actually build up in arteries, and the inherited risk most people never hear about, go unchecked." },
@@ -23,8 +25,9 @@ const GROUPS: { label: string; areas: string[]; note: string }[] = [
   { label: "Liver", areas: ["Liver & digestion"], note: "Fatty liver is common and silent. Reading every liver signal together shows it early." },
   { label: "Nutrients", areas: ["Nutrients & minerals"], note: "Usually not checked at all, yet low iron stores, vitamin D or B12 quietly drain energy, mood and bone strength." },
   { label: "Thyroid", areas: ["Thyroid"], note: "A single thyroid number can look fine while antibodies are slowly building. We look at the full picture." },
-  { label: "Hormones", areas: ["Stress & hormones", "Men's health", "Women's health"], note: "Stress, sex and growth hormones shape sleep, mood, muscle and drive. A routine check-up rarely looks at any of them." },
+  { label: "Hormones", areas: ["Stress & hormones", "Men's health", "Women's health"], note: "Stress and sex hormones shape sleep, mood, muscle and drive. A routine check-up rarely looks at any of them." },
   { label: "Genes & more", areas: ["Genes & DNA", "Environmental exposure", "Muscle, joints & autoimmunity", "Early cancer signals", "Infection screening"], note: "What you were born with, and what you've been exposed to, explains a lot. It's almost never part of a check-up." },
+  { label: "Body", areas: ["Body & strength"], note: "Weight alone says very little. Strength, fitness and where your body stores fat tell you much more about how well you'll age." },
 ];
 
 const all = BIOMARKERS.filter((b) => !HIDE.has(b.name));
@@ -60,12 +63,12 @@ export function CheckupGap() {
             <span style={{ fontSize: 15, fontWeight: 600, color: r.text }}>{r.label}</span>
             <div style={{ position: "relative", height: 36, borderRadius: 999, background: "#F3EFE7", overflow: "hidden" }}>
               <div className="gap-bar" style={{ width: `${r.pct}%`, height: "100%", borderRadius: 999, background: r.color, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 14, minWidth: 64 }}>
-                <span style={{ fontSize: 14, fontWeight: 700, color: r.color === "#0B5D55" ? "#F6F2EA" : "#0E1E22" }}>{r.label === "Aurea" ? "120+" : r.n}</span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: r.color === "#0B5D55" ? "#F6F2EA" : "#0E1E22" }}>{r.label === "Aurea" ? site.markerCount : r.n}</span>
               </div>
             </div>
           </div>
         ))}
-        <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6B7674" }}>Markers looked at in a year. A typical check-up varies by clinic and country; this is a common routine panel.</p>
+        <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6B7674" }}>Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
       </div>
 
       {/* Area explorer */}
@@ -181,7 +184,7 @@ export function OftenMissed() {
             The markers most people <em style={{ color: "#0B5D55" }}>have never had looked at.</em>
           </h2>
         </div>
-        <p style={{ margin: 0, maxWidth: 400, fontSize: 17, lineHeight: 1.6, color: "#4A5856" }}>Some of the most useful signals in your body aren&apos;t part of a routine check-up. With Aurea, they are.</p>
+        <p style={{ margin: 0, maxWidth: 400, fontSize: 17, lineHeight: 1.6, color: "#4A5856" }}>Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
         {items.map(([n, t]) => (
