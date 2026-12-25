@@ -58,8 +58,8 @@ export function CookieConsent() {
         zIndex: 60,
         maxWidth: 520,
         margin: "0 auto",
-        background: "#0E1E22",
-        color: "#F6F2EA",
+        background: "#ffffff",
+        color: "#14211f",
         borderRadius: 16,
         padding: "18px 20px",
         boxShadow: "0 12px 40px rgba(14,30,34,0.25)",
@@ -75,14 +75,14 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => choose(true)}
-          style={{ background: "#F6F2EA", color: "#0E1E22", border: 0, borderRadius: 999, padding: "9px 18px", fontWeight: 600, cursor: "pointer" }}
+          className="btn btn-ink btn-small"
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => choose(false)}
-          style={{ background: "transparent", color: "#F6F2EA", border: "1px solid rgba(246,242,234,0.4)", borderRadius: 999, padding: "9px 18px", fontWeight: 600, cursor: "pointer" }}
+          className="btn btn-small btn-line"
         >
           Decline
         </button>

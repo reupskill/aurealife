@@ -1,12 +1,11 @@
 "use client";
-/* eslint-disable @next/next/no-html-link-for-pages */
-/* Custom, not from the canvas: keep when regenerating. Your biology page: annual check-up vs Aurea. */
+ 
+/* Your biology page: annual check-up vs Aurea. */
 
 import { useState } from "react";
 import { BIOMARKERS } from "@/lib/biomarkers";
 import { site } from "@/lib/site";
-
-const serif = "var(--font-fraunces), Georgia, serif";
+import { Photo } from "./Photo";
 
 // What a typical routine check-up usually covers. Kept deliberately generic.
 const CHECKUP = new Set([
@@ -40,81 +39,41 @@ export function CheckupGap() {
   const seen = markers.filter((b) => CHECKUP.has(b.name)).length;
 
   return (
-    <section aria-labelledby="gap-h" style={{ maxWidth: 1240, margin: "0 auto", padding: "80px 40px", display: "flex", flexDirection: "column", gap: 36 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 64px" }}>
-        <div style={{ maxWidth: 640, display: "flex", flexDirection: "column", gap: 14 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#0B5D55" }}>YOUR CHECK-UP VS AUREA</span>
-          <h2 id="gap-h" style={{ margin: 0, fontFamily: serif, fontSize: "clamp(32px, 3.6vw, 52px)", lineHeight: 1.05 }}>
-            Your yearly check-up sees a little. <em style={{ color: "#0B5D55" }}>We see the rest.</em>
-          </h2>
+    <section aria-labelledby="gap-h" className="wrap sec">
+      <div className="split">
+        <div className="stack">
+          <h2 id="gap-h" className="d2">Your yearly check-up sees a little. We see the rest.</h2>
+          <p className="lede">A check-up looks at a handful of numbers, each one on its own, against an average. We look at all of you, together, and over time.</p>
         </div>
-        <p style={{ margin: 0, maxWidth: 420, fontSize: 17, lineHeight: 1.6, color: "#4A5856" }}>
-          A check-up looks at a handful of numbers, each one on its own, against an average. We look at all of you, together, and over time.
-        </p>
-      </div>
-
-      {/* The headline gap */}
-      <div style={{ display: "grid", gap: 14, background: "#FFFFFF", border: "1px solid #E3DDD2", borderRadius: 24, padding: "28px clamp(20px, 3vw, 36px)" }}>
-        {[
-          { label: "A typical check-up", n: checkupTotal, pct: (checkupTotal / all.length) * 100, color: "#C9C1B4", text: "#3E4C4A" },
-          { label: "Aurea", n: all.length, pct: 100, color: "#0B5D55", text: "#0E1E22" },
-        ].map((r) => (
-          <div key={r.label} style={{ display: "grid", gridTemplateColumns: "minmax(120px, 180px) 1fr", alignItems: "center", gap: 16 }}>
-            <span style={{ fontSize: 15, fontWeight: 600, color: r.text }}>{r.label}</span>
-            <div style={{ position: "relative", height: 36, borderRadius: 999, background: "#F3EFE7", overflow: "hidden" }}>
-              <div className="gap-bar" style={{ width: `${r.pct}%`, height: "100%", borderRadius: 999, background: r.color, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 14, minWidth: 64 }}>
-                <span style={{ fontSize: 14, fontWeight: 700, color: r.color === "#0B5D55" ? "#F6F2EA" : "#0E1E22" }}>{r.label === "Aurea" ? site.markerCount : r.n}</span>
-              </div>
+        <div style={{ display: "grid", gap: 36 }}>
+          {[
+            { label: "A typical check-up", n: String(checkupTotal), pct: (checkupTotal / all.length) * 100, color: "#9fb0ac" },
+            { label: "Aurea", n: site.markerCount, pct: 100, color: "var(--gold)" },
+          ].map((r) => (
+            <div key={r.label} style={{ display: "grid", gap: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 20 }}><h3 className="h3">{r.label}</h3><span className="d2">{r.n}</span></div>
+              <div aria-hidden="true" className="bar"><span style={{ left: 0, width: `${r.pct}%`, background: r.color }} /></div>
             </div>
-          </div>
-        ))}
-        <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6B7674" }}>Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
+          ))}
+          <p className="fine">Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
+        </div>
       </div>
 
-      {/* Area explorer */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="tablist" aria-label="Areas of the body">
+      <div role="tablist" aria-label="Areas of the body" className="tabs" style={{ marginTop: "clamp(48px, 6vw, 88px)" }}>
         {GROUPS.map((x, i) => (
-          <button
-            key={x.label}
-            type="button"
-            role="tab"
-            aria-selected={i === g}
-            onClick={() => setG(i)}
-            style={{ minHeight: 40, padding: "0 16px", borderRadius: 999, border: i === g ? "1px solid #0E1E22" : "1px solid #DDD6CA", background: i === g ? "#0E1E22" : "transparent", color: i === g ? "#F6F2EA" : "#3E4C4A", fontSize: 14, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}
-          >
-            {x.label}
-          </button>
+          <button key={x.label} id={`gap-t${i}`} type="button" role="tab" aria-selected={i === g} aria-controls="gap-panel" onClick={() => setG(i)}>{x.label}</button>
         ))}
       </div>
-
-      <div key={group.label} className="mk-card" style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-        <div style={{ flex: "1 1 280px", maxWidth: 380, display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", gap: 12 }}>
-            <div style={{ flex: 1, padding: "18px 20px", borderRadius: 18, background: "#FFFFFF", border: "1px solid #E3DDD2" }}>
-              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", color: "#6B7674" }}>CHECK-UP</div>
-              <div style={{ fontFamily: serif, fontSize: 40, lineHeight: 1.1, color: "#6B7674" }}>{seen}</div>
-            </div>
-            <div style={{ flex: 1, padding: "18px 20px", borderRadius: 18, background: "#0E1E22", color: "#F6F2EA" }}>
-              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", color: "#7FD8C8" }}>AUREA</div>
-              <div style={{ fontFamily: serif, fontSize: 40, lineHeight: 1.1 }}>{markers.length}</div>
-            </div>
-          </div>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#3E4C4A" }}>{group.note}</p>
-          <a href="/biomarkers" style={{ fontSize: 15, fontWeight: 600, textDecoration: "none" }}>See what each one means →</a>
+      <div id="gap-panel" role="tabpanel" aria-labelledby={`gap-t${g}`} className="split" style={{ paddingTop: 36 }}>
+        <div className="stack">
+          <p className="d3">{markers.length} markers with Aurea. {seen === 0 ? "None" : seen} in a check-up.</p>
+          <p className="body">{group.note}</p>
+          <a href="/biomarkers" className="link">See what each one means</a>
         </div>
-        <ul style={{ flex: "2 1 420px", listStyle: "none", margin: 0, padding: 20, borderRadius: 20, background: "#FFFFFF", border: "1px solid #E3DDD2", display: "flex", flexWrap: "wrap", gap: 8, alignContent: "flex-start" }}>
-          {markers.map((b) => {
-            const inCheckup = CHECKUP.has(b.name);
-            return (
-              <li key={b.name} style={{ padding: "7px 12px", borderRadius: 999, fontSize: 14, fontWeight: 500, background: inCheckup ? "#F3EFE7" : "#E3F1EC", color: inCheckup ? "#6B7674" : "#0B5D55", border: inCheckup ? "1px solid #E3DDD2" : "1px solid #BFE3D8" }}>
-                {b.name}
-              </li>
-            );
-          })}
-          <li style={{ width: "100%", display: "flex", flexWrap: "wrap", gap: 16, marginTop: 8, fontSize: 13, color: "#6B7674" }}>
-            <span><span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 999, background: "#C9C1B4", marginRight: 6 }} />Usually in a check-up</span>
-            <span><span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 999, background: "#0B5D55", marginRight: 6 }} />Only with Aurea</span>
-          </li>
+        <ul className="names">
+          {markers.map((b) => (
+            <li key={b.name} className={CHECKUP.has(b.name) ? "seen" : undefined}>{b.name}{CHECKUP.has(b.name) ? <span>in a check-up</span> : null}</li>
+          ))}
         </ul>
       </div>
     </section>
@@ -124,39 +83,28 @@ export function CheckupGap() {
 /** Same result, two different stories: why markers must be read together. */
 export function TwoStories() {
   const people = [
-    { name: "Person A", tone: "light", verdict: "Low risk. Keep doing what you're doing.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "Low", "ok"], ["Lp(a)", "Low", "ok"], ["hs-CRP", "Low", "ok"], ["Fasting insulin", "Healthy", "ok"]] },
-    { name: "Person B", tone: "dark", verdict: "Risk quietly building. Time to act, while it's easy.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "High", "watch"], ["Lp(a)", "High", "watch"], ["hs-CRP", "Raised", "watch"], ["Fasting insulin", "Rising", "watch"]] },
+    { name: "Person A", verdict: "Low risk. Keep doing what you're doing.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "Low", "ok"], ["Lp(a)", "Low", "ok"], ["hs-CRP", "Low", "ok"], ["Fasting insulin", "Healthy", "ok"]] },
+    { name: "Person B", verdict: "Risk quietly building. Time to act, while it's easy.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "High", "watch"], ["Lp(a)", "High", "watch"], ["hs-CRP", "Raised", "watch"], ["Fasting insulin", "Rising", "watch"]] },
   ] as const;
   return (
-    <section aria-labelledby="two-h" style={{ background: "#FBF9F5", borderTop: "1px solid #E3DDD2", borderBottom: "1px solid #E3DDD2" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "80px 40px", display: "flex", flexWrap: "wrap", gap: "36px 64px", alignItems: "center" }}>
-        <div style={{ flex: "1 1 320px", maxWidth: 440, display: "flex", flexDirection: "column", gap: 16 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#0B5D55" }}>WHY TOGETHER MATTERS</span>
-          <h2 id="two-h" style={{ margin: 0, fontFamily: serif, fontSize: "clamp(30px, 3.2vw, 46px)", lineHeight: 1.05 }}>
-            Same cholesterol. <em style={{ color: "#0B5D55" }}>Two very different futures.</em>
-          </h2>
-          <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#4A5856" }}>
-            Both of these people would walk out of a check-up told they&apos;re fine. Read their markers together and one of them has years of warning to act on.
-          </p>
+    <section aria-labelledby="two-h" className="mist">
+      <div className="wrap sec split">
+        <div className="stack">
+          <h2 id="two-h" className="d2">Same cholesterol. Two very different futures.</h2>
+          <p className="lede">Both of these people would walk out of a check-up told they&apos;re fine. Read their markers together and one of them has years of warning to act on.</p>
         </div>
-        <div style={{ flex: "1 1 520px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
-          {people.map((p) => {
-            const dark = p.tone === "dark";
-            return (
-              <div key={p.name} style={{ padding: 24, borderRadius: 22, background: dark ? "#0E1E22" : "#FFFFFF", color: dark ? "#F6F2EA" : "#0E1E22", border: dark ? "none" : "1px solid #E3DDD2", display: "flex", flexDirection: "column", gap: 14 }}>
-                <strong style={{ fontSize: 18 }}>{p.name}</strong>
-                <dl style={{ margin: 0, display: "grid", gap: 8 }}>
-                  {p.rows.map(([k, v, s], i) => (
-                    <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, paddingBottom: 8, borderBottom: dark ? "1px solid rgba(246,242,234,0.12)" : "1px solid #ECE7DE", fontSize: 15 }}>
-                      <dt style={{ color: dark ? "#C9D6D3" : "#4A5856" }}>{k}{i === 0 ? " (check-up)" : ""}</dt>
-                      <dd style={{ margin: 0, fontWeight: 600, color: s === "ok" ? (dark ? "#7FD8C8" : "#18704A") : "#F0B45C" }}>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5, color: dark ? "#E4EEEC" : "#3E4C4A" }}>{p.verdict}</p>
-              </div>
-            );
-          })}
+        <div className="pair">
+          {people.map((p) => (
+            <div key={p.name} className="stack" style={{ gap: 18, alignContent: "start" }}>
+              <h3 className="d3">{p.name}</h3>
+              <dl className="readings">
+                {p.rows.map(([k, v, s]) => (
+                  <div key={k}><dt>{k}</dt><dd className={s === "watch" ? "watch" : undefined}>{v}</dd></div>
+                ))}
+              </dl>
+              <p className="body">{p.verdict}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -176,25 +124,15 @@ export function OftenMissed() {
     ["Anti-TPO", "Spots the immune system turning on the thyroid, years before it slows down."],
   ];
   return (
-    <section aria-labelledby="miss-h" style={{ maxWidth: 1240, margin: "0 auto", padding: "80px 40px", display: "flex", flexDirection: "column", gap: 32 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 64px" }}>
-        <div style={{ maxWidth: 620, display: "flex", flexDirection: "column", gap: 14 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#0B5D55" }}>RARELY CHECKED, QUIETLY IMPORTANT</span>
-          <h2 id="miss-h" style={{ margin: 0, fontFamily: serif, fontSize: "clamp(30px, 3.2vw, 46px)", lineHeight: 1.05 }}>
-            The markers most people <em style={{ color: "#0B5D55" }}>have never had looked at.</em>
-          </h2>
-        </div>
-        <p style={{ margin: 0, maxWidth: 400, fontSize: 17, lineHeight: 1.6, color: "#4A5856" }}>Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
+    <section aria-labelledby="miss-h" className="wrap sec split">
+      <div className="stack">
+        <h2 id="miss-h" className="d2">The markers most people have never had looked at</h2>
+        <p className="lede">Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
+        <div className="tall" style={{ marginTop: 12 }}><Photo name="skin" alt="Close view of skin in soft light" sizes="(max-width: 860px) 100vw, 40vw" /></div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
-        {items.map(([n, t]) => (
-          <div key={n} className="lift-card" style={{ padding: 22, borderRadius: 20, background: "#FFFFFF", border: "1px solid #E3DDD2", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span style={{ alignSelf: "flex-start", padding: "4px 10px", borderRadius: 999, background: "#F7EBD3", color: "#8A5200", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em" }}>OFTEN MISSED</span>
-            <strong style={{ fontSize: 19, letterSpacing: "-0.01em" }}>{n}</strong>
-            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: "#4A5856" }}>{t}</p>
-          </div>
-        ))}
-      </div>
+      <ul className="rows">
+        {items.map(([n, t]) => <li key={n}><h3 className="h3">{n}</h3><p className="body">{t}</p></li>)}
+      </ul>
     </section>
   );
 }

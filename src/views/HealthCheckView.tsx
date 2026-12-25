@@ -1,27 +1,25 @@
 "use client";
 
-import { SiteNav } from "@/components/SiteNav";
-import { SiteFooter } from "@/components/SiteFooter";
 import { HealthCheck } from "@/components/HealthCheck";
-import { Em, eyebrow, h1, lede, paper, wrap } from "@/components/lead";
+import { Photo } from "@/components/Photo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNav } from "@/components/SiteNav";
 
 export function HealthCheckView() {
   return (
     <>
-      <SiteNav joinHref="/#join" />
-      <main style={{ background: paper, borderTop: "1px solid #ECE7DE" }}>
-        <div style={{ ...wrap, maxWidth: 920, paddingTop: 72, paddingBottom: 112, display: "flex", flexDirection: "column", gap: 40 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            <span style={eyebrow}>Free · 2 minutes · Private</span>
-            <h1 style={{ ...h1, fontSize: "clamp(40px, 5vw, 68px)" }}>
-              The Healthy Years <Em>Check</Em>
-            </h1>
-            <p style={lede}>Twelve questions. A score out of 100, a read on four areas of your health, and simple things to do next.</p>
+      <SiteNav />
+      <main className="mist">
+        <div className="wrap check">
+          <div className="stack check-side">
+            <h1 className="d2">The Healthy Years Check</h1>
+            <p className="lede">Twelve questions. A score out of 100, a read on four areas of your health, and simple things to do next. Free, private and about two minutes.</p>
+            <div className="check-photo"><Photo name="older-couple" alt="An older couple enjoying time together" sizes="(max-width: 860px) 100vw, 40vw" /></div>
           </div>
           <HealthCheck source="health-check" />
         </div>
       </main>
-      <SiteFooter joinHref="/#join" />
+      <SiteFooter />
     </>
   );
 }

@@ -214,14 +214,13 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
     }
   }
 
-  const shell = { ...card, padding: "clamp(24px, 4vw, 48px)", display: "flex", flexDirection: "column" as const, gap: 28, minHeight: 520 };
+  const shell = { ...card, border: 0, padding: "clamp(24px, 4vw, 48px)", display: "flex", flexDirection: "column" as const, gap: 28, minHeight: 520 };
 
   if (step < 0) {
     return (
       <div className="au-prose" style={shell}>
-        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: teal }}>HEALTHY YEARS CHECK · 2 MINUTES</span>
         <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(30px, 3.4vw, 44px)", lineHeight: 1.1, letterSpacing: "-0.03em" }}>
-          How are you <em style={{ color: teal }}>really</em> doing?
+          How are you really doing?
         </h3>
         <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: muted, maxWidth: 560 }}>
           Twelve quick questions about your history and habits. You&apos;ll get a Healthy Years Score, a read on four areas of your health, and simple things to do next.
@@ -249,7 +248,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
           <span style={{ fontSize: 13, color: muted }}>
             Question {step + 1} of {n}
           </span>
-          <div role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={step + 1} style={{ height: 4, borderRadius: 4, background: "#ECE7DE" }}>
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={step + 1} style={{ height: 4, borderRadius: 4, background: "#e1e8e5" }}>
             <div style={{ width: `${((step + 1) / n) * 100}%`, height: "100%", borderRadius: 4, background: teal, transition: "width .3s" }} />
           </div>
         </div>
@@ -265,7 +264,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
                 role={q.multi ? "checkbox" : "radio"}
                 aria-checked={on}
                 onClick={() => pick(q, i)}
-                style={{ textAlign: "left", minHeight: 56, padding: "14px 20px", borderRadius: 16, border: `1px solid ${on ? teal : "#E3DDD2"}`, background: on ? "#E7F2EF" : "#FFFFFF", color: ink, fontSize: 16, cursor: "pointer" }}
+                style={{ textAlign: "left", minHeight: 56, padding: "14px 20px", borderRadius: 14, border: `1px solid ${on ? teal : "#d9e0dd"}`, background: on ? "#fff3d6" : "#FFFFFF", color: ink, fontSize: 16, cursor: "pointer" }}
               >
                 {o.label}
               </button>
@@ -293,7 +292,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "center" }}>
         <div style={{ position: "relative", width: 160, height: 160, flex: "0 0 auto" }}>
           <svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#ECE7DE" strokeWidth="8" />
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e1e8e5" strokeWidth="8" />
             <circle cx="60" cy="60" r="52" fill="none" stroke={teal} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${(r.overall / 100) * 326.7} 326.7`} transform="rotate(-90 60 60)" />
           </svg>
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
@@ -302,7 +301,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
           </div>
         </div>
         <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: 10 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: teal }}>YOUR HEALTHY YEARS SCORE</span>
+          <span style={{ fontSize: 15, color: muted }}>Your Healthy Years Score</span>
           <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: 34, letterSpacing: "-0.02em" }}>{b.name}</h3>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: muted }}>{b.text}</p>
         </div>
@@ -317,8 +316,8 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
                 <span>{a.label}</span>
                 <span style={{ color: muted }}>{level}</span>
               </div>
-              <div style={{ height: 6, borderRadius: 6, background: "#ECE7DE" }}>
-                <div style={{ width: `${Math.max(4, a.pct)}%`, height: "100%", borderRadius: 6, background: a.pct < 25 ? teal : a.pct < 50 ? "#C9A24B" : "#B4553F" }} />
+              <div style={{ height: 6, borderRadius: 6, background: "#e1e8e5" }}>
+                <div style={{ width: `${Math.max(4, a.pct)}%`, height: "100%", borderRadius: 6, background: a.pct < 25 ? teal : a.pct < 50 ? "#ffc247" : "#B4553F" }} />
               </div>
             </div>
           );
@@ -326,7 +325,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: teal }}>WHAT TO DO NEXT</span>
+        <h4 style={{ margin: 0, fontSize: 20, fontWeight: 500 }}>What to do next</h4>
         <ol style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: 1.55 }}>
           {r.steps.map((s) => (
             <li key={s}>{s}</li>
@@ -334,7 +333,7 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
         </ol>
       </div>
 
-      <div style={{ borderTop: "1px solid #ECE7DE", paddingTop: 24, display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ borderTop: "1px solid #e1e8e5", paddingTop: 24, display: "flex", flexDirection: "column", gap: 12 }}>
         <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>
           <strong>A questionnaire can only see so much.</strong> Aurea shows you what&apos;s happening inside, and gives you a plan and people to help you follow it.
         </p>

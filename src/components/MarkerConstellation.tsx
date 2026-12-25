@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @next/next/no-html-link-for-pages */
+ 
 
 import { useEffect, useRef, useState } from "react";
 import { MARKER_NOTES } from "@/lib/markerNotes";
@@ -7,7 +7,7 @@ import { MARKER_NOTES } from "@/lib/markerNotes";
 /**
  * Scroll-driven scene for the Your biology page: biomarker names scattered
  * across the screen gather into a single ring as you scroll, and the ring
- * resolves into "One clear plan." While the markers are scattered, a card shows what
+ * resolves into "One clear plan" While the markers are scattered, a card shows what
  * each one does and where it is found: it tours the key markers on its own, and any
  * marker can be tapped.
  */
@@ -142,15 +142,14 @@ export function MarkerConstellation() {
   }, []);
 
   return (
-    <section ref={wrap} id="biology" aria-label="How your biomarkers come together" style={{ position: "relative", height: "360vh", background: "#0B1719" }}>
+    <section ref={wrap} id="biology" aria-label="How your biomarkers come together" style={{ position: "relative", height: "360vh", background: "#0D3B36" }}>
       <div ref={stage} style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 50%, rgba(127,216,200,0.10), transparent 45%)" }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.10), transparent 45%)" }} />
         <h2
           ref={heading}
-          style={{ position: "absolute", top: "7vh", left: 0, right: 0, margin: "0 auto", maxWidth: 820, padding: "0 24px", textAlign: "center", fontFamily: "var(--font-fraunces), Georgia, serif", fontWeight: 400, fontSize: "clamp(25.6px, 3.2vw, 44.8px)", lineHeight: 1.05, letterSpacing: "-0.03em", color: "#F6F2EA" }}
+          style={{ position: "absolute", top: "7vh", left: 0, right: 0, margin: "0 auto", maxWidth: 820, padding: "0 24px", textAlign: "center", fontFamily: "var(--font-fraunces), Georgia, serif", fontWeight: 400, fontSize: "clamp(30px, 4.2vw, 60px)", lineHeight: 1.05, letterSpacing: "-0.03em", color: "#F6F2EA" }}
         >
-          <span style={{ display: "block", marginBottom: 18, fontFamily: "var(--font-hanken), sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.18em", color: "#7FD8C8" }}>NOTHING ARTIFICIAL</span>
-          No single number tells <em style={{ color: "#7FD8C8" }}>your whole story.</em>
+          No single number tells your whole story
         </h2>
         <div style={{ position: "absolute", left: "50%", top: "50%" }}>
           {MARKERS.map((m, i) => {
@@ -176,16 +175,15 @@ export function MarkerConstellation() {
                   top: 0,
                   whiteSpace: "nowrap",
                   padding: hi ? "6px 14px" : "4px 10px",
-                  borderRadius: 999,
+                  borderRadius: 10,
                   fontSize: hi ? 14 : 12,
-                  fontWeight: 600,
-                  letterSpacing: "0.02em",
+                  fontWeight: 500,
                   fontFamily: "inherit",
                   cursor: "pointer",
-                  color: on ? "#0E1E22" : hi ? "#0E1E22" : "#CFE7E2",
-                  background: on ? "#F6F2EA" : hi ? "#7FD8C8" : "rgba(127,216,200,0.08)",
-                  border: on ? "1px solid #F6F2EA" : hi ? "1px solid #7FD8C8" : "1px solid rgba(127,216,200,0.28)",
-                  boxShadow: on ? "0 0 0 6px rgba(246,242,234,0.15), 0 0 40px rgba(127,216,200,0.45)" : "none",
+                  color: on ? "#0E1E22" : hi ? "#0E1E22" : "#DCE9E6",
+                  background: on ? "#F6F2EA" : hi ? "#FFC247" : "rgba(255,255,255,0.08)",
+                  border: on ? "1px solid #F6F2EA" : hi ? "1px solid #FFC247" : "1px solid rgba(255,255,255,0.28)",
+                  boxShadow: on ? "0 0 0 6px rgba(246,242,234,0.15), 0 0 40px rgba(255,255,255,0.45)" : "none",
                   zIndex: on ? 2 : 1,
                   willChange: "transform",
                 }}
@@ -199,47 +197,47 @@ export function MarkerConstellation() {
           ref={card}
           role="status"
           aria-live="polite"
-          style={{ position: "absolute", zIndex: 3, left: "50%", bottom: "4vh", transform: "translateX(-50%)", width: "min(480px, 90vw)", padding: "20px 22px", borderRadius: 20, background: "rgba(10,22,24,0.9)", border: "1px solid rgba(127,216,200,0.35)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", color: "#F6F2EA", boxShadow: "0 30px 60px -30px rgba(0,0,0,0.6)" }}
+          style={{ position: "absolute", zIndex: 3, left: "50%", bottom: "4vh", transform: "translateX(-50%)", width: "min(480px, 90vw)", padding: "20px 22px", borderRadius: 20, background: "#FFFFFF", color: "#14211F" }}
         >
           <div key={MARKERS[sel]} className="mk-card">
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-              <strong style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-0.01em" }}>{MARKER_NOTES[sel].name}</strong>
-              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#7FD8C8" }}>{MARKER_NOTES[sel].area}</span>
+              <strong style={{ fontSize: 20, fontWeight: 500, letterSpacing: "-0.02em" }}>{MARKER_NOTES[sel].name}</strong>
+              <span style={{ fontSize: 14, color: "#62706D", textAlign: "right" }}>{MARKER_NOTES[sel].area}</span>
             </div>
             <dl style={{ margin: "12px 0 0", display: "grid", gap: 10, fontSize: 14.5, lineHeight: 1.5 }}>
               <div>
-                <dt style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", color: "#9FB5B1" }}>WHAT IT DOES</dt>
-                <dd style={{ margin: "2px 0 0", color: "#E4EEEC" }}>{MARKER_NOTES[sel].does}</dd>
+                <dt style={{ fontSize: 13, color: "#62706D" }}>What it does</dt>
+                <dd style={{ margin: "2px 0 0", color: "#14211F" }}>{MARKER_NOTES[sel].does}</dd>
               </div>
               <div>
-                <dt style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", color: "#9FB5B1" }}>WHERE IT&apos;S FOUND</dt>
-                <dd style={{ margin: "2px 0 0", color: "#E4EEEC" }}>{MARKER_NOTES[sel].where}</dd>
+                <dt style={{ fontSize: 13, color: "#62706D" }}>Where it&apos;s found</dt>
+                <dd style={{ margin: "2px 0 0", color: "#14211F" }}>{MARKER_NOTES[sel].where}</dd>
               </div>
             </dl>
           </div>
-          <p style={{ margin: "14px 0 0", display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, color: "#9FB5B1" }}>
+          <p style={{ margin: "14px 0 0", display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, color: "#62706D" }}>
             <span>{picked ? "Tap another marker to compare." : "Tap any marker to learn about it."}</span>
-            <a href="/biomarkers" style={{ color: "#7FD8C8", textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>All markers →</a>
+            <a href="/biomarkers" style={{ color: "#14211F", fontWeight: 500, whiteSpace: "nowrap" }}>All markers</a>
           </p>
         </div>
         <div
           ref={ring}
           aria-hidden="true"
-          style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", borderRadius: "50%", border: "1px solid rgba(127,216,200,0.45)", boxShadow: "0 0 80px rgba(127,216,200,0.18), inset 0 0 60px rgba(127,216,200,0.08)", opacity: 0 }}
+          style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.45)", boxShadow: "0 0 80px rgba(255,255,255,0.18), inset 0 0 60px rgba(255,255,255,0.08)", opacity: 0 }}
         />
         <p
           ref={center}
           style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", margin: 0, textAlign: "center", fontFamily: "var(--font-fraunces), Georgia, serif", fontSize: "clamp(22.4px, 2.6vw, 35.2px)", letterSpacing: "-0.02em", color: "#F6F2EA", opacity: 0, whiteSpace: "nowrap" }}
         >
-          One clear <em style={{ color: "#7FD8C8" }}>plan.</em>
+          One clear plan
         </p>
         <p
           ref={caption}
           style={{ position: "absolute", left: "50%", width: "min(560px, 88vw)", margin: 0, textAlign: "center", fontSize: "clamp(17px, 1.6vw, 21px)", lineHeight: 1.5, color: "#D6E2E0", opacity: 0 }}
         >
-          There’s nothing artificial here, just your own biology. We track more than 150 markers, choose the ones that matter for you, see how they affect each other, and turn them into a few simple steps made for you.
-          <a href="/biology" style={{ display: "block", marginTop: 20, color: "#7FD8C8", fontSize: 16, fontWeight: 500, textDecoration: "none" }}>
-            Discover your biology →
+          We track more than 150 markers, choose the ones that matter for you, see how they affect each other, and turn them into a few simple steps made for you.
+          <a href="/biology" style={{ display: "block", marginTop: 20, color: "#FFC247", fontSize: 16, fontWeight: 500 }}>
+            Discover your biology
           </a>
         </p>
       </div>

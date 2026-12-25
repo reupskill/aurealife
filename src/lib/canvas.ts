@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 /** Campaign tags from the page address, kept with each sign-up. */
 function utm() {
@@ -74,28 +74,12 @@ export function formatPrice(cur: Currency, n: number) {
   return new Intl.NumberFormat(cur === "NGN" ? "en-NG" : cur === "GBP" ? "en-GB" : "en-US", { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 }
 
-const base: CSSProperties = {
-  minHeight: 44,
-  minWidth: 64,
-  padding: "0 18px",
-  border: 0,
-  borderRadius: 999,
-  fontSize: 14,
-  cursor: "pointer",
-};
-
 /** Membership price in the visitor's chosen currency (set in naira at ₦300,000 a year; dollars and pounds are rounded conversions at December 2026 rates, about ₦1,397 to $1). */
-export function usePricing(tone: "light" | "dark" = "light") {
+export function usePricing() {
   const [cur, setCur] = useState<Currency>("NGN");
   const currencies = (Object.keys(PRICES) as Currency[]).map((code) => ({
     code,
     pressed: code === cur,
-    style:
-      code === cur
-        ? tone === "dark"
-          ? { ...base, background: "#F6F2EA", color: "#0E1E22", fontWeight: 600 }
-          : { ...base, background: "#0E1E22", color: "#F6F2EA", fontWeight: 600 }
-        : { ...base, background: "transparent", color: tone === "dark" ? "#F6F2EA" : "#3E4C4A", fontWeight: 500 },
     pick: () => setCur(code),
   }));
   return { price: PRICES[cur], perDay: PER_DAY[cur], currencies, code: cur };
