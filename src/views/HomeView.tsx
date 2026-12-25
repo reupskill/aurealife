@@ -1,43 +1,20 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { Backgrounds } from "@/components/Backgrounds";
 import { CheckBand } from "@/components/CheckBand";
+import { HowItWorks } from "@/components/HowItWorks";
 import { KitBand } from "@/components/KitBand";
 import { JoinSection } from "@/components/JoinSection";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
-import { WhatsIncluded } from "@/components/MembershipValue";
+import { IncludedBand } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
-import { PriceBlock } from "@/components/PriceBlock";
 import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { TeamBehind } from "@/components/TeamBehind";
 import { usePricing } from "@/lib/canvas";
 import { site } from "@/lib/site";
-
-/* The small panels on the photos show what the app looks like. They are examples, and are labelled so. */
-const STEPS = [
-  {
-    photo: "floral-side", alt: "A woman in a floral shirt looking into the light", position: "50% 30%",
-    title: "Tell us about you", text: "Your life, your family history and what you want from the years ahead. It takes about ten minutes.",
-    chip: null,
-  },
-  {
-    photo: "young-man", alt: "A young man looking at the camera", position: "50% 20%",
-    title: "See inside", text: "The markers that matter for you, read together and explained in plain words.",
-    chip: [["Vitamin D", "Low"], ["ApoB", "In range"], ["HbA1c", "In range"]],
-  },
-  {
-    photo: "breakfast", alt: "Someone preparing a fresh breakfast at home", position: "50% 50%",
-    title: "Act early", text: "Know what to change, and what to leave alone, years before something becomes a problem.",
-    chip: [["This week", "Walk after dinner"], ["Add", "Oily fish, twice"]],
-  },
-  {
-    photo: "mother-daughter", alt: "A mother and daughter together on a beach", position: "50% 40%",
-    title: "Stay with it", text: "We follow your progress all year, so you can see what's working and what to do next.",
-    chip: null,
-  },
-];
 
 const RECORDS = [
   ["Your biomarkers", "What's going on with your heart, metabolism, hormones, organs and more."],
@@ -70,7 +47,9 @@ export function HomeView() {
       </header>
 
       <main>
-        <section className="wrap sec split" aria-labelledby="mission-h">
+        <Backgrounds />
+
+        <section className="wrap split" style={{ paddingTop: "clamp(24px, 2.4vw, 40px)" }} aria-labelledby="mission-h">
           <h2 id="mission-h" className="d2">Fewer health scares. More of the life you love.</h2>
           <div className="stack">
             <p className="d3">What if health care began while you still felt well? That question is why we built Aurea.</p>
@@ -78,28 +57,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section id="how" className="wrap" style={{ paddingBottom: "var(--gap-y)" }} aria-labelledby="how-h">
-          <div className="head">
-            <h2 id="how-h" className="d2">From guessing to knowing</h2>
-            <p className="lede">Four simple steps, and someone with you at each one. <a className="link" href="/approach">See how a year with Aurea works</a></p>
-          </div>
-          <ol className="tiles">
-            {STEPS.map((s) => (
-              <li key={s.title} className="tile">
-                <div className="tile-img">
-                  <Photo name={s.photo} alt={s.alt} position={s.position} sizes="(max-width: 960px) 76vw, 25vw" />
-                  {s.chip ? (
-                    <div className="chip">
-                      {s.chip.map(([k, v]) => <span key={k}><b>{k}</b><i>{v}</i></span>)}
-                    </div>
-                  ) : null}
-                </div>
-                <h3 className="h3">{s.title}</h3>
-                <p className="body">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <HowItWorks />
 
         <KitBand />
 
@@ -146,20 +104,7 @@ export function HomeView() {
         <CheckBand />
         <TeamBehind />
 
-        <section id="membership" className="wrap sec" aria-labelledby="value-h">
-          <div className="split">
-            <PriceBlock pricing={pricing}>
-              <a href="#join" className="btn">Join the waitlist</a>
-              <p className="fine">Joining the list is free. No card needed.</p>
-              <div className="fill"><Photo name="kit-duo" alt="The Aurea app on a phone, beside two Aurea tubes on the kit box" position="50% 62%" sizes="(max-width: 860px) 100vw, 40vw" /></div>
-            </PriceBlock>
-            <div className="stack" style={{ gap: 32 }}>
-              <h2 id="value-h" className="d3">You pay once and your year is taken care of: the reading, the people and the follow-up.</h2>
-              <WhatsIncluded />
-              <a className="link" href="/membership#compare">See how it compares with a single check-up</a>
-            </div>
-          </div>
-        </section>
+        <IncludedBand pricing={pricing} />
 
         <section className="wide-photo"><Photo name="family" alt="A family laughing together in a group hug" position="50% 30%" /></section>
 

@@ -2,24 +2,51 @@
 /* What a year of membership includes, and what it costs next to a single check-up. */
 
 import { useState, type ReactNode } from "react";
+import { Photo } from "./Photo";
+import { CurrencyPicker } from "./PriceBlock";
 import { Questions } from "./Questions";
-import { CHECKUP_RANGE, formatPrice, PRICE_NUM, type Currency } from "@/lib/canvas";
+import { CHECKUP_RANGE, formatPrice, PRICE_NUM, usePricing, type Currency } from "@/lib/canvas";
 
 const INCLUDED: [string, string][] = [
-  ["Your full reading", "Chosen for your age, your sex and your history, not a standard list."],
-  ["Every result reviewed", "Our clinical team goes through each one before it reaches you."],
-  ["A plan made for you", "The few changes that will matter most, in food, movement, sleep and stress."],
-  ["Time with a nutritionist", "A one-to-one session to turn your plan into meals and habits you'll keep."],
-  ["A second look, if you need one", "If something needs checking again, that follow-up is already covered."],
-  ["The Aurea app, all year", "Your results in plain words, your progress, and answers when you have a question."],
+  ["Your full reading", "Chosen from 150+ markers, for your age, sex and history"],
+  ["Clinical review", "Every result checked before it reaches you"],
+  ["A plan made for you", "Food, movement, sleep and stress"],
+  ["Time with a nutritionist", "One to one, to turn the plan into meals you'll keep"],
+  ["A second look", "If something needs checking again, it's covered"],
+  ["Your past results", "Old reports brought into one place"],
+  ["Your watch or ring", "Daily signals read next to your markers"],
+  ["Answers in the app", "Ask about your results whenever you like"],
+  ["Family sharing", "You choose who sees what"],
 ];
 
-/** The six things a year includes. Used on the home and membership pages. */
+/** Everything a year includes, as one quick list. Used on the home and membership pages. */
 export function WhatsIncluded() {
   return (
-    <ul className="rows">
-      {INCLUDED.map(([title, text]) => <li key={title}><h3 className="h3">{title}</h3><p className="body">{text}</p></li>)}
-    </ul>
+    <dl className="inc">
+      {INCLUDED.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
+  );
+}
+
+/** Home page: the year next to one check-up, then what is in it. */
+export function IncludedBand({ pricing }: { pricing: ReturnType<typeof usePricing> }) {
+  const { price, perDay, code, currencies } = pricing;
+  return (
+    <section id="membership" className="wrap sec" aria-labelledby="value-h">
+      <div className="mid">
+        <h2 id="value-h" className="d1">One check-up can cost {formatPrice(code, CHECKUP_RANGE[code][1])}. A whole year of Aurea is {price}.</h2>
+        <p className="lede">That&apos;s about {perDay} a day, paid once a year, with all of this in it.</p>
+        <CurrencyPicker currencies={currencies} />
+      </div>
+      <div className="inc-in">
+        <div className="inc-photo"><Photo name="kit-duo" alt="The Aurea app on a phone, beside two Aurea tubes on the kit box" position="50% 62%" sizes="(max-width: 860px) 100vw, 40vw" /></div>
+        <WhatsIncluded />
+      </div>
+      <div className="mid mid-end">
+        <a href="#join" className="btn">Join the waitlist</a>
+        <p className="fine">Joining is free. No card needed. The check-up price is the top 2026 list price for a one-off package at a large private provider in Lagos{code === "NGN" ? "" : ", converted from naira"}, and it includes scans, which Aurea does not. <a className="link" href="/membership#compare">See the comparison</a></p>
+      </div>
+    </section>
   );
 }
 
