@@ -40,33 +40,36 @@ export function BiologyView() {
         <TwoStories />
         <OftenMissed />
 
-        <section className="pine" aria-labelledby="parts-h">
-          <div className="wrap sec">
-            <div className="head">
-              <h2 id="parts-h" className="d2">Eight parts of one whole</h2>
-              <p className="lede">Every part of you is connected. So is everything we look at.</p>
-            </div>
-            <ul className="cols cols-4">
+        <section className="kit kit-flip" aria-labelledby="parts-h">
+          <div className="kit-copy">
+            <h2 id="parts-h" className="d2">Eight parts of one whole, read for you</h2>
+            <p className="lede">What&apos;s normal for someone else isn&apos;t always right for you. We read every part in the context of your life, your history and your goals.</p>
+            <ul className="parts">
               {PARTS.map(([t, d]) => <li key={t}><h3 className="h3">{t}</h3><p className="body">{d}</p></li>)}
             </ul>
-          </div>
-        </section>
-
-        <section className="wrap sec split split-even" aria-labelledby="you-h">
-          <div className="stack">
-            <h2 id="you-h" className="d2">Read for you</h2>
-            <p className="lede">What&apos;s normal for someone else isn&apos;t always right for you. Aurea reads your biology in the context of your life, your history and your goals, so what you learn is truly yours.</p>
             <a href="/approach" className="link">See how we work</a>
           </div>
-          <div className="tall"><Photo name="dappled-face" alt="A face in dappled sunlight" sizes="(max-width: 860px) 100vw, 50vw" /></div>
+          <div className="kit-img"><Photo name="dappled-face" alt="A face in dappled sunlight" sizes="(max-width: 860px) 100vw, 60vw" /></div>
         </section>
 
-        <section className="mist" aria-labelledby="private-h">
-          <div className="wrap sec split">
+        <section className="wrap sec split split-even" aria-labelledby="private-h">
+          <div className="share bn-pine" aria-hidden="true">
+            <div className="sheet">
+              <p className="h3">Who can see your results</p>
+              <ul>
+                <li><span>You<small>Everything</small></span><b className="on" /></li>
+                <li><span>My partner<small>My plan only</small></span><b className="on" /></li>
+                <li><span>My doctor<small>Ask me each time</small></span><b /></li>
+                <li><span>Anyone else<small>Never</small></span><b /></li>
+              </ul>
+            </div>
+          </div>
+          <div className="stack" style={{ gap: 28 }}>
             <h2 id="private-h" className="d2">Your biology belongs to you</h2>
             <ul className="rows">
               <li><h3 className="h3">Yours to share</h3><p className="body">Nothing is shared with anyone without your clear permission.</p></li>
               <li><h3 className="h3">Private by design</h3><p className="body">Protected with care at every step, from the day you join.</p></li>
+              <li><h3 className="h3">Easy to change</h3><p className="body">Let someone in today and take it back tomorrow. It&apos;s your call.</p></li>
             </ul>
           </div>
         </section>

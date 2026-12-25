@@ -62,12 +62,6 @@ const PER_DAY = {
 export type Currency = keyof typeof PRICES;
 export const PRICE_NUM: Record<Currency, number> = { NGN: 300000, USD: 215, GBP: 170 };
 
-/**
- * One-off health check packages at a large private provider in Lagos, lowest and highest 2026 list price:
- * ₦131,000 to ₦440,500 (data room: "Pricing Benchmark vs MeCure Health Check Plans"). Never name the provider on the site.
- */
-export const CHECKUP_RANGE: Record<Currency, [number, number]> = { NGN: [131000, 440500], USD: [94, 315], GBP: [74, 250] };
-
 /** Whole units, except small dollar and pound amounts, which keep their pence and cents. */
 export function formatPrice(cur: Currency, n: number) {
   const digits = cur !== "NGN" && n < 10 ? 2 : 0;

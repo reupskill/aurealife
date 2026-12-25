@@ -7,7 +7,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { KitBand } from "@/components/KitBand";
 import { JoinSection } from "@/components/JoinSection";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
-import { IncludedBand } from "@/components/MembershipValue";
+import { YearBand } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
 import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -104,15 +104,15 @@ export function HomeView() {
         <CheckBand />
         <TeamBehind />
 
-        <IncludedBand pricing={pricing} />
+        <YearBand pricing={pricing} />
 
         <section className="wide-photo"><Photo name="family" alt="A family laughing together in a group hug" position="50% 30%" /></section>
 
         <Questions
           id="faq"
           title="The questions people ask first"
-          photo="hug"
-          alt="Two people hugging"
+          photo="consultation"
+          alt="A doctor talking with someone across a desk"
           items={[
             ["I feel healthy. Is Aurea worth it for me?", "That's when it's worth most. The things that shorten healthy life build quietly for years before you feel them. Aurea shows you where you stand now, while there's still time to change the outcome."],
             ["How is this different from my yearly check-up or my tracker?", "A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea looks at the markers that matter for you, out of more than 150 we track, reads them as one picture, and tells you what to do next."],

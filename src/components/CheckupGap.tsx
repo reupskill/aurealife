@@ -40,41 +40,35 @@ export function CheckupGap() {
 
   return (
     <section aria-labelledby="gap-h" className="wrap sec">
-      <div className="split">
-        <div className="stack">
-          <h2 id="gap-h" className="d2">Your yearly check-up sees a little. We see the rest.</h2>
-          <p className="lede">A check-up looks at a handful of numbers, each one on its own, against an average. We look at all of you, together, and over time.</p>
-        </div>
-        <div style={{ display: "grid", gap: 36 }}>
-          {[
-            { label: "A typical check-up", n: String(checkupTotal), pct: (checkupTotal / all.length) * 100, color: "#9fb0ac" },
-            { label: "Aurea", n: site.markerCount, pct: 100, color: "var(--gold)" },
-          ].map((r) => (
-            <div key={r.label} style={{ display: "grid", gap: 12 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 20 }}><h3 className="h3">{r.label}</h3><span className="d2">{r.n}</span></div>
-              <div aria-hidden="true" className="bar"><span style={{ left: 0, width: `${r.pct}%`, background: r.color }} /></div>
-            </div>
-          ))}
-          <p className="fine">Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
-        </div>
+      <div className="mid">
+        <h2 id="gap-h" className="d2">Your yearly check-up sees a little. We see the rest.</h2>
+        <p className="lede">A check-up looks at a handful of numbers, each one on its own. We look at all of you, together, and over time.</p>
       </div>
-
-      <div role="tablist" aria-label="Areas of the body" className="tabs" style={{ marginTop: "clamp(48px, 6vw, 88px)" }}>
-        {GROUPS.map((x, i) => (
-          <button key={x.label} id={`gap-t${i}`} type="button" role="tab" aria-selected={i === g} aria-controls="gap-panel" onClick={() => setG(i)}>{x.label}</button>
+      <div className="fields">
+        {[{ label: "A typical check-up", n: String(checkupTotal), on: checkupTotal, cls: "bn-mist" }, { label: "Aurea", n: site.markerCount, on: 150, cls: "bn-pine" }].map((f) => (
+          <div key={f.label} className={f.cls}>
+            <p className="ui-row"><span className="d3">{f.label}</span><span className="d3">{f.n} markers</span></p>
+            <div className="dots" aria-hidden="true">{Array.from({ length: 150 }, (_, i) => <i key={i} className={(i * 67) % 150 < f.on ? "on" : undefined} />)}</div>
+          </div>
         ))}
       </div>
-      <div id="gap-panel" role="tabpanel" aria-labelledby={`gap-t${g}`} className="split" style={{ paddingTop: 36 }}>
-        <div className="stack">
+      <p className="fine" style={{ margin: "14px auto 0", textAlign: "center", maxWidth: 720 }}>Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
+
+      <div className="explore">
+        <div role="tablist" aria-label="Areas of the body" aria-orientation="vertical">
+          {GROUPS.map((x, i) => (
+            <button key={x.label} id={`gap-t${i}`} type="button" role="tab" aria-selected={i === g} aria-controls="gap-panel" onClick={() => setG(i)}>{x.label}</button>
+          ))}
+        </div>
+        <div id="gap-panel" role="tabpanel" aria-labelledby={`gap-t${g}`}>
           <p className="d3">{markers.length} markers with Aurea. {seen === 0 ? "None" : seen} in a check-up.</p>
           <p className="body">{group.note}</p>
+          <ul className="chips">
+            {markers.map((b) => <li key={b.name} className={CHECKUP.has(b.name) ? undefined : "on"}>{b.name}</li>)}
+          </ul>
+          <p className="fine explore-key"><i /> In a typical check-up <i className="on" /> Added by Aurea</p>
           <a href="/biomarkers" className="link">See what each one means</a>
         </div>
-        <ul className="names">
-          {markers.map((b) => (
-            <li key={b.name} className={CHECKUP.has(b.name) ? "seen" : undefined}>{b.name}{CHECKUP.has(b.name) ? <span>in a check-up</span> : null}</li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -83,26 +77,28 @@ export function CheckupGap() {
 /** Same result, two different stories: why markers must be read together. */
 export function TwoStories() {
   const people = [
-    { name: "Person A", verdict: "Low risk. Keep doing what you're doing.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "Low", "ok"], ["Lp(a)", "Low", "ok"], ["hs-CRP", "Low", "ok"], ["Fasting insulin", "Healthy", "ok"]] },
-    { name: "Person B", verdict: "Risk quietly building. Time to act, while it's easy.", rows: [["Cholesterol", "Normal", "ok"], ["ApoB", "High", "watch"], ["Lp(a)", "High", "watch"], ["hs-CRP", "Raised", "watch"], ["Fasting insulin", "Rising", "watch"]] },
+    { name: "Person A", cls: "bn-mint", verdict: "Low risk. Keep doing what you're doing.", rows: [["Cholesterol", "Normal", 30], ["ApoB", "Low", 22], ["Lp(a)", "Low", 14], ["hs-CRP", "Low", 18], ["Fasting insulin", "Healthy", 28]] },
+    { name: "Person B", cls: "bn-gold", verdict: "Risk quietly building. Time to act, while it's easy.", rows: [["Cholesterol", "Normal", 30], ["ApoB", "High", 82], ["Lp(a)", "High", 90], ["hs-CRP", "Raised", 72], ["Fasting insulin", "Rising", 66]] },
   ] as const;
   return (
     <section aria-labelledby="two-h" className="mist">
-      <div className="wrap sec split">
-        <div className="stack">
+      <div className="wrap sec">
+        <div className="mid">
           <h2 id="two-h" className="d2">Same cholesterol. Two very different futures.</h2>
-          <p className="lede">Both of these people would walk out of a check-up told they&apos;re fine. Read their markers together and one of them has years of warning to act on.</p>
+          <p className="lede">Both of these people would walk out of a check-up told they&apos;re fine. Read their markers together, and one of them has years of warning to act on.</p>
         </div>
-        <div className="pair">
+        <div className="people">
           {people.map((p) => (
-            <div key={p.name} className="stack" style={{ gap: 18, alignContent: "start" }}>
-              <h3 className="d3">{p.name}</h3>
-              <dl className="readings">
-                {p.rows.map(([k, v, s]) => (
-                  <div key={k}><dt>{k}</dt><dd className={s === "watch" ? "watch" : undefined}>{v}</dd></div>
-                ))}
-              </dl>
-              <p className="body">{p.verdict}</p>
+            <div key={p.name} className={p.cls}>
+              <div className="sheet">
+                <h3 className="h3">{p.name}</h3>
+                <dl>
+                  {p.rows.map(([k, v, at]) => (
+                    <div key={k} className={at > 50 ? "watch" : undefined}><dt>{k}</dt><dd>{v}</dd><span aria-hidden="true"><i style={{ left: `${at}%` }} /></span></div>
+                  ))}
+                </dl>
+              </div>
+              <p className="d3">{p.verdict}</p>
             </div>
           ))}
         </div>
@@ -124,15 +120,17 @@ export function OftenMissed() {
     ["Anti-TPO", "Spots the immune system turning on the thyroid, years before it slows down."],
   ];
   return (
-    <section aria-labelledby="miss-h" className="wrap sec split">
-      <div className="stack">
-        <h2 id="miss-h" className="d2">The markers most people have never had looked at</h2>
-        <p className="lede">Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
-        <div className="tall" style={{ marginTop: 12 }}><Photo name="skin" alt="Close view of skin in soft light" sizes="(max-width: 860px) 100vw, 40vw" /></div>
+    <section aria-labelledby="miss-h" className="over-photo">
+      <Photo name="skin" alt="" />
+      <div className="wrap sec">
+        <div className="head">
+          <h2 id="miss-h" className="d2">The markers most people have never had looked at</h2>
+          <p className="lede">Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
+        </div>
+        <ul className="cols cols-4">
+          {items.map(([n, t]) => <li key={n}><h3 className="d3">{n}</h3><p className="body">{t}</p></li>)}
+        </ul>
       </div>
-      <ul className="rows">
-        {items.map(([n, t]) => <li key={n}><h3 className="h3">{n}</h3><p className="body">{t}</p></li>)}
-      </ul>
     </section>
   );
 }
