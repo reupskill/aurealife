@@ -85,5 +85,5 @@ export function PricingFAQ({ price, perDay }: { price: string; perDay: string })
     ["Can my company pay for it?", <>{"Yes. Employers would only ever know who has taken part, never anyone's results. Write to "}<a href="mailto:hello@aurealife.co">hello@aurealife.co</a>{"."}</>],
     ["What if I change my mind?", <>{"Talk to us. Membership is yearly, and we'll always be clear about your options before you commit."}</>],
   ];
-  return <Questions id="pricing-faq" title="Straight answers about the price" items={qa} />;
+  return <Questions id="pricing-faq" title="Straight answers about the price" items={qa} photo="mother-daughter" alt="A mother and daughter holding each other on a beach" />;
 }

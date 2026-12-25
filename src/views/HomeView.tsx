@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { CheckBand } from "@/components/CheckBand";
+import { KitBand } from "@/components/KitBand";
 import { JoinSection } from "@/components/JoinSection";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
 import { WhatsIncluded } from "@/components/MembershipValue";
@@ -80,6 +81,7 @@ export function HomeView() {
         <section id="how" className="wrap" style={{ paddingBottom: "var(--gap-y)" }} aria-labelledby="how-h">
           <div className="head">
             <h2 id="how-h" className="d2">From guessing to knowing</h2>
+            <p className="lede">Four simple steps, and someone with you at each one. <a className="link" href="/approach">See how a year with Aurea works</a></p>
           </div>
           <ol className="tiles">
             {STEPS.map((s) => (
@@ -89,7 +91,6 @@ export function HomeView() {
                   {s.chip ? (
                     <div className="chip">
                       {s.chip.map(([k, v]) => <span key={k}><b>{k}</b><i>{v}</i></span>)}
-                      <span className="chip-note">Example</span>
                     </div>
                   ) : null}
                 </div>
@@ -98,8 +99,9 @@ export function HomeView() {
               </li>
             ))}
           </ol>
-          <p style={{ margin: "36px 0 0" }}><a className="link" href="/approach">See how a year with Aurea works</a></p>
         </section>
+
+        <KitBand />
 
         <section className="mist" aria-labelledby="quiet-h">
           <div className="wrap sec split split-even">
@@ -149,6 +151,7 @@ export function HomeView() {
             <PriceBlock pricing={pricing}>
               <a href="#join" className="btn">Join the waitlist</a>
               <p className="fine">Joining the list is free. No card needed.</p>
+              <div className="fill"><Photo name="kit-duo" alt="The Aurea app on a phone, beside two Aurea tubes on the kit box" position="50% 62%" sizes="(max-width: 860px) 100vw, 40vw" /></div>
             </PriceBlock>
             <div className="stack" style={{ gap: 32 }}>
               <h2 id="value-h" className="d3">You pay once and your year is taken care of: the reading, the people and the follow-up.</h2>
@@ -163,6 +166,8 @@ export function HomeView() {
         <Questions
           id="faq"
           title="The questions people ask first"
+          photo="hug"
+          alt="Two people hugging"
           items={[
             ["I feel healthy. Is Aurea worth it for me?", "That's when it's worth most. The things that shorten healthy life build quietly for years before you feel them. Aurea shows you where you stand now, while there's still time to change the outcome."],
             ["How is this different from my yearly check-up or my tracker?", "A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea looks at the markers that matter for you, out of more than 150 we track, reads them as one picture, and tells you what to do next."],

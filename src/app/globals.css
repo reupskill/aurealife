@@ -92,9 +92,6 @@ details > p, details > div { animation: au-open .45s var(--ease-au); }
   details > p, details > div { animation: none; }
   a, button, img { transition: none; }
 }
-.mk-pill:hover { filter: brightness(1.15); }
-.mk-card { animation: au-open .45s var(--ease-au); }
-@media (prefers-reduced-motion: reduce) { .mk-card { animation: none; } }
 .au-consent { margin: -6px 0 0; font-size: 12px; line-height: 1.5; color: #62706d; }
 
 /* Waitlist form: two even columns on wide screens, one column on phones */

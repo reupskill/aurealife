@@ -35,6 +35,7 @@ export function MembershipView() {
         <section className="wrap sec split" aria-labelledby="value-h">
           <PriceBlock pricing={pricing}>
             <p className="fine">Joining the waitlist is free. No payment now, and no commitment.</p>
+            <div className="fill"><Photo name="kit-duo" alt="The Aurea app on a phone, beside two Aurea tubes on the kit box" position="50% 62%" sizes="(max-width: 860px) 100vw, 40vw" /></div>
           </PriceBlock>
           <div className="stack" style={{ gap: 32 }}>
             <h2 id="value-h" className="d3">One price, with everything already in it. No separate bills for the review, the plan or the follow-up.</h2>

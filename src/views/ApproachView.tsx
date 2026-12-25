@@ -1,6 +1,7 @@
 import { WhatWeMeasure, YearWithAurea } from "@/components/ApproachExtras";
 import { Compare } from "@/components/Compare";
 import { JoinSection } from "@/components/JoinSection";
+import { KitBand } from "@/components/KitBand";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -46,6 +47,7 @@ export function ApproachView() {
           <Compare />
         </section>
 
+        <KitBand />
         <WhatWeMeasure />
 
         <section className="wrap sec split split-even" aria-labelledby="promise-h">
