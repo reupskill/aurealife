@@ -7,7 +7,9 @@ const PLACES = [
   "National Physical Laboratory",
   "NYU Langone Health",
   "University of Cambridge",
+  "University of Guelph",
   "University of Oxford",
+  "University of Port Harcourt",
 ];
 
 export function Backgrounds() {
