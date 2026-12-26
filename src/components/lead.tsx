@@ -5,12 +5,12 @@ import { useState, type CSSProperties, type FormEvent, type ReactNode } from "re
 
 /* Shared look and helpers for the lead pages (for-you, for-family, for-employers, health-check). */
 
-export const ink = "#0E1E22";
+export const ink = "#14211f";
 export const teal = "#0B5D55";
-export const muted = "#4A5856";
-export const cream = "#F6F2EA";
-export const paper = "#FBF9F5";
-export const line = "#DDD6CA";
+export const muted = "#51605d";
+export const cream = "#ffffff";
+export const paper = "#edf2f1";
+export const line = "#d9e0dd";
 export const serif = "var(--font-fraunces), Georgia, serif";
 
 export const wrap: CSSProperties = { maxWidth: 1320, margin: "0 auto", padding: "0 40px" };
@@ -18,13 +18,13 @@ export const eyebrow: CSSProperties = { fontSize: 12, fontWeight: 600, letterSpa
 export const h1: CSSProperties = { margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(44px, 6vw, 84px)", lineHeight: 1.02, letterSpacing: "-0.035em", color: ink };
 export const h2: CSSProperties = { margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.03em" };
 export const lede: CSSProperties = { margin: 0, fontSize: 19, lineHeight: 1.6, color: muted, maxWidth: 620 };
-export const card: CSSProperties = { background: "#FFFFFF", border: "1px solid #ECE7DE", borderRadius: 24, padding: 32 };
-export const input: CSSProperties = { flex: "1 1 240px", minWidth: 0, minHeight: 52, padding: "0 22px", borderRadius: 999, border: "1px solid #E3DDD2", background: "#FFFFFF", fontSize: 16, color: ink, outline: "none" };
-export const button: CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 26px", borderRadius: 999, border: 0, background: ink, color: cream, fontSize: 15, fontWeight: 500, cursor: "pointer", textDecoration: "none" };
+export const card: CSSProperties = { background: "#FFFFFF", border: "1px solid #d9e0dd", borderRadius: 24, padding: 32 };
+export const input: CSSProperties = { flex: "1 1 240px", minWidth: 0, minHeight: 52, padding: "0 22px", borderRadius: 14, border: "1px solid #d9e0dd", background: "#FFFFFF", fontSize: 16, color: ink, outline: "none" };
+export const button: CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 26px", borderRadius: 14, border: 0, background: ink, color: "#ffffff", fontSize: 16, fontWeight: 500, cursor: "pointer", textDecoration: "none" };
 export const ghost: CSSProperties = { ...button, background: "transparent", color: ink, border: `1px solid ${ink}` };
 
 export function Em({ children }: { children: ReactNode }) {
-  return <em style={{ fontStyle: "italic", color: teal }}>{children}</em>;
+  return <em style={{ fontStyle: "normal" }}>{children}</em>;
 }
 
 /** Posts a lead to /api/waitlist with a source tag and optional details. */

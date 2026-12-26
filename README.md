@@ -27,21 +27,17 @@ Until it is set, the form shows "The waitlist isn't open just yet" instead of a 
 
 ```
 src/
-  lib/site.ts               Waitlist count, price line, domain (shown in several places — keep them true)
-  app/
-    layout.tsx              Fonts (Instrument Serif, Inter, Sora), metadata
-    page.tsx                Section order
-    globals.css             Design tokens (@theme)
-    api/waitlist/route.ts   Waitlist endpoint
-  components/
-    WaitlistForm.tsx        Email form + social proof + price line (client component)
-    ui/                     Logo, Eyebrow, Heading
-    sections/               Hero, Problem, Approach, Biology, MemberApp, Membership, Purpose, Faq, Join
-public/images/              Photography
+  lib/site.ts          Waitlist count, price line, marker count (shown in several places, keep them true)
+  lib/canvas.ts        Prices, currency picker and waitlist sign-up hooks
+  app/site.css         The design: type scale, colours, layouts, heroes, tiles, forms
+  app/layout.tsx       Font (Host Grotesk; Sora for the wordmark only) and metadata
+  views/               One file per page
+  components/          Shared pieces: SiteNav, SiteFooter, Photo, JoinSection, Questions, PriceBlock
+public/photos/         Photography, each at 900 and 2000 pixels wide. Use it through <Photo name="..." />
 ```
 
 ## Notes
 
 - **Photography** is stock from Pexels (free commercial licence, no attribution required). The people shown are models, not Aurea members.
-- **App dashboard** values in `MemberApp.tsx` are illustrative sample data and are labelled "Sample".
+- App screens and the small panels on photos show sample data and are labelled as examples.
 - The page deliberately says little about how Aurea works. Keep operational detail (panel contents, cadence, logistics) off the site.
