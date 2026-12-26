@@ -20,7 +20,7 @@ export function MembershipView() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="d1">A whole year with a team looking out for you</h1>
-            <p className="lede">We check what&apos;s happening inside your body, explain it and help you act on it, all year. From about {perDay} a day: {price}, paid once a year.</p>
+            <p className="lede">About {perDay} a day. {price}, paid once a year.</p>
             <a href="#join" className="btn">Request your place</a>
           </div>
         </div>

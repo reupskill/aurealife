@@ -13,7 +13,7 @@ export function JoinSection({ source, title = "Start before you need to", cta, r
       <div className="wrap join-in">
         <div className="stack">
           <h2 id="join-h" className="d2">{title}</h2>
-          <p className="lede" style={{ color: "rgba(255,255,255,.9)" }}>We welcome new members on a rolling basis, so our team has real time for each person. Tell us who it&apos;s for, and we&apos;ll write as soon as there&apos;s room. {site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have already asked.</p>
+          <p className="lede" style={{ color: "rgba(255,255,255,.9)" }}>We open places as our team has room, so nobody gets rushed. {site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have asked for one.</p>
         </div>
         <div className="join-card">
           {joined ? (

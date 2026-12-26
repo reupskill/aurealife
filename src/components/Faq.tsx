@@ -10,7 +10,7 @@ export function Faq({ start = "The basics", title = "Good questions, straight an
       <div className="wrap sec">
         <div className="head">
           <h2 id="faq-h" className="d2">{title}</h2>
-          <p className="lede">Something else on your mind? Write to <a className="link" href="mailto:hello@aurealife.co">hello@aurealife.co</a> and a person will reply.</p>
+          <p className="lede">Or ask a person: <a className="link" href="mailto:hello@aurealife.co">hello@aurealife.co</a></p>
         </div>
         <div role="group" aria-label="Choose a topic" className="picks-row">
           {FAQ.map(([name]) => <button key={name} type="button" aria-pressed={name === group} onClick={() => setGroup(name)}>{name}</button>)}
@@ -19,8 +19,8 @@ export function Faq({ start = "The basics", title = "Good questions, straight an
           <div key={name} className="faq-cards" hidden={name !== group}>
             {[0, 1].map((side) => (
               <div key={side}>
-                {items.filter((_, i) => i % 2 === side).map(([q, a], i) => (
-                  <details key={q} open={i === 0}>
+                {items.filter((_, i) => i % 2 === side).map(([q, a]) => (
+                  <details key={q}>
                     <summary>{q}</summary>
                     <div>{typeof a === "string" ? a.split("\n").map((p) => <p key={p}>{p}</p>) : a}</div>
                   </details>
