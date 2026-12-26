@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 /* Where Aurea's own team has studied or worked, in alphabetical order and never tied to one person.
-   These are parts of people's history, not partners of Aurea: keep the line that says so next to the logos.
+   These are parts of people's history, not partners of Aurea: keep the heading saying exactly that.
    Add or remove one only with the agreement of the person it comes from.
    `h` is the drawn height in pixels, set by eye so that every logo carries the same weight.
    Without a `file`, the name is set in type: add the official logo to public/logos and name it here. */
@@ -19,10 +19,7 @@ const PLACES: { name: string; file?: string; w?: number; h?: number }[] = [
 export function Backgrounds() {
   return (
     <section className="bg wrap" aria-labelledby="bg-h">
-      <div className="bg-say">
-        <h2 id="bg-h" className="h3">Where our team has studied and worked</h2>
-        <p className="fine">Part of our people&apos;s own history. These organisations don&apos;t endorse Aurea.</p>
-      </div>
+      <h2 id="bg-h" className="h3">Where our team has studied and worked</h2>
       <ul>
         {PLACES.map(({ name, file, w = 1, h = 28 }) => (
           <li key={name} style={{ "--h": `${h}px` } as React.CSSProperties}>

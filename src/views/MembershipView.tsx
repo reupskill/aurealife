@@ -1,10 +1,11 @@
 "use client";
 
 import { JoinSection } from "@/components/JoinSection";
-import { PriceBand, PricingFAQ, WhatsIncluded } from "@/components/MembershipValue";
+import { PriceBand, PricingFAQ, VisitCompare, WhatsIncluded } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
+import { TeamBehind } from "@/components/TeamBehind";
 import { usePricing } from "@/lib/canvas";
 
 export function MembershipView() {
@@ -17,7 +18,7 @@ export function MembershipView() {
         <SiteNav over joinHref="#join" />
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <h1 className="d1">A whole year of someone looking out for you</h1>
+            <h1 className="d1">A whole year with a team looking out for you</h1>
             <p className="lede">We check what&apos;s happening inside your body, explain it and help you act on it, all year. From about {perDay} a day: {price}, paid once a year.</p>
             <a href="#join" className="btn">Join the waitlist</a>
           </div>
@@ -26,6 +27,8 @@ export function MembershipView() {
       <main>
         <PriceBand pricing={pricing} />
         <WhatsIncluded />
+        <TeamBehind />
+        <VisitCompare pricing={pricing} />
 
         <section className="over-photo over-tall" aria-labelledby="founding-h">
           <Photo name="friends-beach" alt="" position="50% 55%" />
@@ -42,7 +45,7 @@ export function MembershipView() {
           </div>
         </section>
 
-        <PricingFAQ price={price} perDay={perDay} />
+        <PricingFAQ />
         <JoinSection source="membership" title="Save your place" />
       </main>
       <SiteFooter joinHref="#join" />

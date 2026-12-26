@@ -44,13 +44,13 @@ export function HealthCheckView() {
             photo="older-couple"
             alt="An older couple enjoying time together"
             items={[
-              ["Is this a diagnosis?", "No. It shows how your habits, history and numbers compare with what research links to staying well. Only a doctor, with proper tests, can diagnose anything."],
+              ["Is this a diagnosis?", "No. It shows how your habits, history and numbers compare with what research links to staying well. Only a doctor, with proper tests, can diagnose anything.\nThink of it as a good first conversation: it tells you which parts of your health are helping you, which are working against you, and what's worth checking properly."],
               ["Who sees my answers?", "Only you. They stay on this page while it's open. They aren't saved, and they aren't sent to us."],
               ["What if I don't know my numbers?", "Leave them empty. You'll get a score from the parts you know, and we'll show you the range your full score could fall in. We won't guess for you."],
               ["Why does my BMI count?", "The published score includes it, so we do too. It can't tell muscle from fat, which is why we ask for your waist as well."],
               ["What if my score is low?", "Try not to worry. Start with the change that moves it most, and take the list of checks to a doctor. You can print the whole page to bring with you."],
               ["Who is it for?", "Adults who aren't pregnant and haven't given birth in the last six months. If you already have a condition, follow your doctor's plan first and use this as something to talk about."],
-              ["How is this different from an Aurea membership?", "The check only knows what you tell it. A membership measures what's happening inside you, has every result reviewed, and gives you a plan for the year."],
+              ["How is this different from an Aurea membership?", "The check only knows what you tell it. It can point to a likely problem, but it can't see one.\nA membership measures what's happening inside you. A full team of doctors, scientists and specialists reads the results together, gives you a plan, and helps you follow it for the year."],
             ]}
           />
         </div>

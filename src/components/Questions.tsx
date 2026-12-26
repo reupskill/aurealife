@@ -13,7 +13,7 @@ export function Questions({ id, title, items, photo, alt }: { id: string; title:
         {items.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>
-            <p>{a}</p>
+            <div>{typeof a === "string" ? a.split("\n").map((p) => <p key={p}>{p}</p>) : a}</div>
           </details>
         ))}
       </div>

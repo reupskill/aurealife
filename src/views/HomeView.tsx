@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { CheckupAnswer, FeelHealthy, GiftAnswer, MemberGets, WhatIsAurea, WorkAnswer, WorthIt } from "@/components/answers";
 import { Backgrounds } from "@/components/Backgrounds";
 import { CheckBand } from "@/components/CheckBand";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -89,16 +90,16 @@ export function HomeView() {
           photo="consultation"
           alt="A doctor talking with someone across a desk"
           items={[
-            ["What exactly is Aurea?", "A yearly health membership. We check the markers that matter for you, our clinical team reviews every result, and you get a plan in plain words, with help to follow it through the year."],
-            ["I feel healthy. Is Aurea worth it for me?", "That's when it's worth most. The things that shorten healthy life build quietly for years before you feel them. Aurea shows you where you stand now, while there's still time to change the outcome."],
-            ["How is this different from my yearly check-up or my tracker?", "A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea looks at the markers that matter for you, out of more than 150 we track, reads them as one picture, and tells you what to do next."],
-            ["What do I get as a member?", "Your reading, a clinical review of every result, a personal plan, a session with a nutritionist, a second look if something needs checking again, and a private app for the whole year."],
-            ["How much is it?", `Membership starts at about ${perDay} a day. That's ${price} for the whole year, paid once. Founding members are invited first and hear about their founding benefits before anyone else.`],
-            ["Can I give Aurea to my parents?", "Yes. Many people join for a mother or father. Reserve a place for them, and we'll look after the rest with care."],
-            ["Can my company offer Aurea to our team?", <>Yes. You&apos;d only ever know who has taken part, never anyone&apos;s results. Write to <a href="mailto:hello@aurealife.co">hello@aurealife.co</a> and we&apos;ll set up a conversation.</>],
-            ["Who sees my health information?", "You, and only the people you choose. Your information is private, protected and handled with care."],
-            ["Does Aurea replace my doctor?", "No. Aurea works alongside the care you already have, and gives you far clearer information to bring to it."],
-            ["When and where can I join?", "We open to founding members first. Join the waitlist, and we'll invite you personally as soon as a place opens where you live."],
+            ["What exactly is Aurea?", WhatIsAurea],
+            ["I feel healthy. Is Aurea worth it for me?", FeelHealthy],
+            ["How is this different from my yearly check-up or my tracker?", CheckupAnswer],
+            ["What do I get as a member?", MemberGets],
+            ["How much is it, and why is it worth it?", WorthIt],
+            ["Can I give Aurea as a gift?", GiftAnswer],
+            ["Can my company offer Aurea as part of pay and perks?", WorkAnswer],
+            ["Who sees my health information?", "You, the clinical team looking after you, and anyone you choose to let in. That could be a partner who sees only your plan, or a doctor who has to ask each time.\nYour family won't see your results unless you share them, and neither will your employer, even if they paid. You can change your mind at any time."],
+            ["Does Aurea replace my doctor?", "No. Your doctor treats you when something is wrong. Aurea watches for what's coming, and gives you both something better to work with.\nIf we find something that needs a doctor, we'll tell you plainly, explain how soon to go, and give you a clear summary to take with you. If you ever feel seriously unwell, go to a hospital first. Don't wait for us."],
+            ["When and where can I join?", "We're opening in stages, so that everyone who joins gets our full attention. People on the waitlist are invited first, in the order places open where they live.\nIt's free to join the list, and you'll see the price and everything it covers before you decide."],
           ]}
         />
         <JoinSection source="home" title="Start while you still feel well" />

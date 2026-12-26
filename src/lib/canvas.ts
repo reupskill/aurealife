@@ -59,6 +59,11 @@ const PER_DAY = {
   USD: "$0.59",
   GBP: "£0.47",
 } as const;
+/** One private consultation, before tests. General consultations at three leading Lagos hospitals were reported at
+ *  ₦20,000 to ₦25,000 in late 2025; dollars and pounds use the same rates as the membership price. */
+const VISIT = { NGN: "₦25,000", USD: "$18", GBP: "£14" } as const;
+/** For answers that always speak in naira. */
+export const NAIRA = { price: PRICES.NGN, perDay: PER_DAY.NGN, visit: VISIT.NGN } as const;
 export type Currency = keyof typeof PRICES;
 export const PRICE_NUM: Record<Currency, number> = { NGN: 300000, USD: 215, GBP: 170 };
 
@@ -76,5 +81,5 @@ export function usePricing() {
     pressed: code === cur,
     pick: () => setCur(code),
   }));
-  return { price: PRICES[cur], perDay: PER_DAY[cur], currencies, code: cur };
+  return { price: PRICES[cur], perDay: PER_DAY[cur], visit: VISIT[cur], currencies, code: cur };
 }
