@@ -29,7 +29,7 @@ export function ApproachView() {
         <section className="wrap sec" aria-labelledby="believe-h">
           <div className="beliefs">
             <div className="belief-photo">
-              <Photo name="face-close" alt="An older man looking straight ahead" position="50% 30%" sizes="(max-width: 860px) 100vw, 50vw" />
+              <Photo name="teal-smile" alt="A woman in an orange blouse, smiling" position="50% 25%" sizes="(max-width: 860px) 100vw, 50vw" />
               <h2 id="believe-h" className="d2">Health is the one luxury you can&apos;t buy back</h2>
             </div>
             <ul>
@@ -43,9 +43,9 @@ export function ApproachView() {
 
         <section className="pine" aria-labelledby="compare-h">
           <div className="wrap sec">
-            <div className="mid">
+            <div className="head">
               <h2 id="compare-h" className="d2">Your tracker sees today. Aurea sees the years ahead.</h2>
-              <p className="lede">Keep your watch. We&apos;ll bring its data in and fill in everything it can&apos;t see.</p>
+              <p className="lede">Keep your watch. We&apos;ll read it next to everything it can&apos;t see.</p>
             </div>
             <Compare />
           </div>
@@ -60,7 +60,7 @@ export function ApproachView() {
               <li><p className="d3">We&apos;ll never tell you something we can&apos;t stand behind.</p></li>
               <li><p className="d3">We&apos;ll never use fear to make you act.</p></li>
             </ul>
-            <a href="#join" className="btn btn-ink">Join the waitlist</a>
+            <a href="#join" className="btn btn-ink">Request your place</a>
           </div>
         </section>
         <JoinSection source="approach" />

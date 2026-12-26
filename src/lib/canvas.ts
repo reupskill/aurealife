@@ -61,6 +61,7 @@ const PER_DAY = {
 } as const;
 /** One private consultation, before tests. General consultations at three leading Lagos hospitals were reported at
  *  ₦20,000 to ₦25,000 in late 2025; dollars and pounds use the same rates as the membership price. */
+export const VISIT_NUM: Record<"NGN" | "USD" | "GBP", number> = { NGN: 25000, USD: 18, GBP: 14 };
 const VISIT = { NGN: "₦25,000", USD: "$18", GBP: "£14" } as const;
 /** For answers that always speak in naira. */
 export const NAIRA = { price: PRICES.NGN, perDay: PER_DAY.NGN, visit: VISIT.NGN } as const;

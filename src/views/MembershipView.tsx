@@ -1,7 +1,8 @@
 "use client";
 
+import { Faq } from "@/components/Faq";
 import { JoinSection } from "@/components/JoinSection";
-import { PriceBand, PricingFAQ, VisitCompare, WhatsIncluded } from "@/components/MembershipValue";
+import { PriceBand, Rolling, WhatsIncluded, YearBand } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -20,7 +21,7 @@ export function MembershipView() {
           <div className="hero-copy">
             <h1 className="d1">A whole year with a team looking out for you</h1>
             <p className="lede">We check what&apos;s happening inside your body, explain it and help you act on it, all year. From about {perDay} a day: {price}, paid once a year.</p>
-            <a href="#join" className="btn">Join the waitlist</a>
+            <a href="#join" className="btn">Request your place</a>
           </div>
         </div>
       </header>
@@ -28,25 +29,11 @@ export function MembershipView() {
         <PriceBand pricing={pricing} />
         <WhatsIncluded />
         <TeamBehind />
-        <VisitCompare pricing={pricing} />
+        <Rolling />
+        <YearBand pricing={pricing} />
 
-        <section className="over-photo over-tall" aria-labelledby="founding-h">
-          <Photo name="friends-beach" alt="" position="50% 55%" />
-          <div className="wrap sec">
-            <div className="head">
-              <h2 id="founding-h" className="d2">Come in at the beginning</h2>
-              <p className="lede">For those who join us first, and help us build what comes next.</p>
-            </div>
-            <ul className="cols">
-              <li><h3 className="d3">First invitation</h3><p className="body">Waitlist members are invited before anyone else, as places open.</p></li>
-              <li><h3 className="d3">Founding benefits</h3><p className="body">Benefits reserved for those who join us at the very beginning.</p></li>
-              <li><h3 className="d3">A voice in what we build</h3><p className="body">Help shape Aurea, with a direct line to the founding team.</p></li>
-            </ul>
-          </div>
-        </section>
-
-        <PricingFAQ />
-        <JoinSection source="membership" title="Save your place" />
+        <JoinSection source="membership" title="Ask for your place" />
+        <Faq start="Price" />
       </main>
       <SiteFooter joinHref="#join" />
     </>

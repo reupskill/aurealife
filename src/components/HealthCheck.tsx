@@ -469,7 +469,7 @@ function Result({ a, again, edit, complete }: { a: Answers; again: () => void; e
       </section>
 
       <div className="hc-nav hc-noprint">
-        <a href="#join" className="btn">Join the waitlist</a>
+        <a href="#join" className="btn">Request your place</a>
         <button type="button" className="btn btn-line" onClick={() => window.print()}>Print or save for my doctor</button>
       </div>
       <p className="body hc-noprint">Aurea measures what this check can&apos;t see, has every result reviewed by our clinical team, and stays with you while you act on it.</p>

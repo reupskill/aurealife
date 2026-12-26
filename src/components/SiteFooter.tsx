@@ -13,13 +13,14 @@ export function SiteFooter({ joinHref = "/#join" }: { joinHref?: string }) {
         <ul>
           <li><a href="/approach">How it works</a></li>
           <li><a href="/biology">Your biology</a></li>
-          <li><a href="/biomarkers">What we track</a></li>
+          <li><a href="/biomarkers">Biomarkers</a></li>
           <li><a href="/membership">Membership</a></li>
+          <li><a href="/loved-ones">For loved ones</a></li>
         </ul>
         <ul>
           <li><a href="/health-check">Healthy Years Check</a></li>
           <li><a href="/#faq">Questions</a></li>
-          <li><a href={joinHref}>Join the waitlist</a></li>
+          <li><a href={joinHref}>Request your place</a></li>
           <li><a href="mailto:hello@aurealife.co">hello@aurealife.co</a></li>
         </ul>
         <ul>

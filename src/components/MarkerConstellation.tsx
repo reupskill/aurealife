@@ -6,7 +6,6 @@ import { MARKER_NOTES } from "@/lib/markerNotes";
 /**
  * Scroll scene. Marker names float across a dark screen, with a card explaining one at a time.
  * As you scroll they shrink to points of light and gather into a ring around "One clear plan".
- * The ring then becomes the circle of the Aurea mark, and the view moves in on it.
  */
 
 const MARKERS = MARKER_NOTES.map((m) => m.name);
@@ -37,7 +36,6 @@ export function MarkerConstellation() {
   const heading = useRef<HTMLHeadingElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLParagraphElement>(null);
-  const mark = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [sel, setSel] = useState(MARKERS.indexOf(TOUR[0]));
@@ -63,16 +61,16 @@ export function MarkerConstellation() {
       if (!el || !st) return;
       const rect = el.getBoundingClientRect();
       const total = el.offsetHeight - st.offsetHeight;
-      const p = total > 0 ? clamp(-rect.top / total) : 0;
+      // The stage sticks part-way down tall screens, so count from where it sticks. Finish a little early to let the ring rest.
+      const stick = parseFloat(getComputedStyle(st).top) || 0;
+      const p = total > 0 ? clamp((stick - rect.top) / (total * 0.9)) : 0;
       const w = st.clientWidth;
       const h = st.clientHeight;
       const t = still ? 0 : performance.now() / 1000;
       const narrow = w < 640;
       const R = Math.min(w * 0.32, h * 0.21);
-      const gather = ease(span(p, 0.2, 0.5));
-      const spin = span(p, 0.2, 0.72) * Math.PI * 0.7;
-      const zoom = ease(span(p, 0.72, 0.92));
-      const dots = 1 - span(p, 0.7, 0.78);
+      const gather = ease(span(p, 0.12, 0.62));
+      const spin = span(p, 0.12, 1) * Math.PI * 0.7;
 
       // Spread out on a loose grid, so no two names overlap. Phones show fewer names.
       const count = narrow ? 24 : n;
@@ -95,34 +93,25 @@ export function MarkerConstellation() {
           : -h * 0.29 + rand(i, 2) * h * 0.44;
         const a = (((i * 29) % n) / n) * Math.PI * 2 + spin;
         // Points settle from a loose band onto one clean circle.
-        const rr = R * (1 + (rand(i, 3) - 0.5) * 0.36 * (1 - span(p, 0.46, 0.6)));
+        const rr = R * (1 + (rand(i, 3) - 0.5) * 0.36 * (1 - span(p, 0.55, 0.75)));
         const x = sx + (Math.cos(a) * rr - sx) * gather;
         const y = sy + (Math.sin(a) * rr - sy) * gather;
         node.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
         const [text, dot] = node.children as unknown as HTMLElement[];
         text.style.opacity = String(named ? label * (r < TOUR.length || node.ariaPressed === "true" ? 1 : 0.62 + 0.38 * rand(i, 4)) : 0);
         text.style.transform = `scale(${(0.35 + 0.65 * label).toFixed(3)})`;
-        dot.style.opacity = String((named ? 1 - label : 0.7) * dots);
+        dot.style.opacity = String(named ? 1 - label : 0.7);
         node.style.pointerEvents = named && gather < 0.15 ? "auto" : "none";
-        node.style.visibility = dots > 0 && (named || !narrow || gather > 0) ? "visible" : "hidden";
+        node.style.visibility = named || !narrow || gather > 0 ? "visible" : "hidden";
       });
 
-      const early = 1 - span(p, 0.16, 0.28);
+      const early = 1 - span(p, 0.1, 0.24);
       fade(heading.current, early);
       fade(card.current, early);
-      fade(ring.current, ease(span(p, 0.5, 0.6)) * (1 - span(p, 0.7, 0.76)));
-      fade(words.current, ease(span(p, 0.52, 0.6)) * (1 - span(p, 0.66, 0.71)));
-      fade(mark.current, span(p, 0.7, 0.77));
-      fade(caption.current, span(p, 0.88, 0.96));
+      fade(ring.current, ease(span(p, 0.6, 0.76)));
+      fade(words.current, ease(span(p, 0.62, 0.76)));
+      fade(caption.current, span(p, 0.7, 0.84));
       if (ring.current) ring.current.style.width = ring.current.style.height = `${R * 2}px`;
-      if (mark.current) {
-        // The mark's own circle has a radius of 44 in a 120 box, centred 4 below the middle.
-        const size = (R * 2 * 120) / 88;
-        const grow = Math.min(0.42, (w * 0.98) / size - 1);
-        const lift = -h * 0.09 * zoom;
-        mark.current.style.width = mark.current.style.height = `${size}px`;
-        mark.current.style.transform = `translate(-50%, calc(-50% + ${(lift - (size * 4) / 120).toFixed(1)}px)) scale(${(1 + zoom * grow).toFixed(3)})`;
-      }
       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
       if (!still && visible && gather < 1) frame = requestAnimationFrame(render);
     };
@@ -163,14 +152,9 @@ export function MarkerConstellation() {
         </div>
         <div ref={ring} className="mk-ring" style={hide} />
         <p ref={words} className="mk-words" style={hide}>One clear plan</p>
-        <svg ref={mark} className="mk-mark" viewBox="0 0 120 120" role="img" aria-label="Aurea" style={hide}>
-          <path d="M75.05 22.65 A44 44 0 1 1 44.95 22.65" fill="none" stroke="#F2F7F6" strokeWidth="7" strokeLinecap="round" />
-          <path d="M34 92 L60 36 L86 92" fill="none" stroke="#F2F7F6" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="60" cy="20" r="6.5" fill="#4FE3CB" />
-        </svg>
         <div ref={caption} className="mk-caption" style={hide}>
-          <p>We read more than 150 markers side by side, see how they affect each other, and turn them into a few simple steps made for you.</p>
-          <a className="link" href="/biomarkers">See what we track</a>
+          <p>We read more than 150 biomarkers side by side, see how they affect each other, and turn them into a few simple steps made for you.</p>
+          <a className="link" href="/biomarkers">See every biomarker</a>
         </div>
         <div ref={card} className="mk-note" aria-live={picked ? "polite" : "off"}>
           <div className="mk-top"><strong>{note.name}</strong><span>{note.area}</span></div>

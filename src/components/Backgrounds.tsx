@@ -16,10 +16,11 @@ const PLACES: { name: string; file?: string; w?: number; h?: number }[] = [
   { name: "University of Oxford", file: "oxford.webp", w: 299 / 300, h: 48 },
 ];
 
+/** Sits at the foot of the team section. */
 export function Backgrounds() {
   return (
-    <section className="bg wrap" aria-labelledby="bg-h">
-      <h2 id="bg-h" className="h3">Where our team has studied and worked</h2>
+    <div className="bg">
+      <h3 className="h3">Where our team has studied and worked</h3>
       <ul>
         {PLACES.map(({ name, file, w = 1, h = 28 }) => (
           <li key={name} style={{ "--h": `${h}px` } as React.CSSProperties}>
@@ -27,6 +28,6 @@ export function Backgrounds() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

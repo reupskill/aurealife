@@ -4,8 +4,9 @@ import { Logo } from "./Logo";
 const LINKS = [
   ["/approach", "How it works"],
   ["/biology", "Your biology"],
-  ["/biomarkers", "What we track"],
+  ["/biomarkers", "Biomarkers"],
   ["/membership", "Membership"],
+  ["/loved-ones", "For loved ones"],
 ];
 
 /** The one navigation used on every page. `over` lays it in white across a photo hero. */
@@ -18,7 +19,7 @@ export function SiteNav({ joinHref = "/#join", over = false }: { joinHref?: stri
       <nav aria-label="Main" className="wrap nav">
         <a href="/" aria-label="Aurea home" className="logo"><Logo /></a>
         <div className="nav-links">{links}</div>
-        <a href={joinHref} className="btn btn-small">Join the waitlist</a>
+        <a href={joinHref} className="btn btn-small">Request your place</a>
         <details className="nav-menu">
           <summary>Menu</summary>
           <div>{links}</div>

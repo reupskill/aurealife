@@ -40,19 +40,18 @@ export function CheckupGap() {
 
   return (
     <section aria-labelledby="gap-h" className="wrap sec">
-      <div className="mid">
+      <div className="head">
         <h2 id="gap-h" className="d2">Your yearly check-up sees a little. We see the rest.</h2>
         <p className="lede">A check-up looks at a handful of numbers, each one on its own. We look at all of you, together, and over time.</p>
       </div>
       <div className="fields">
         {[{ label: "A typical check-up", n: String(checkupTotal), on: checkupTotal, cls: "bn-mist" }, { label: "Aurea", n: site.markerCount, on: 150, cls: "bn-pine" }].map((f) => (
           <div key={f.label} className={f.cls}>
-            <p className="ui-row"><span className="d3">{f.label}</span><span className="d3">{f.n} markers</span></p>
+            <p className="ui-row"><span className="d3">{f.label}</span><span className="d3">{f.n} biomarkers</span></p>
             <div className="dots" aria-hidden="true">{Array.from({ length: 150 }, (_, i) => <i key={i} className={(i * 67) % 150 < f.on ? "on" : undefined} />)}</div>
           </div>
         ))}
       </div>
-      <p className="fine" style={{ margin: "14px auto 0", textAlign: "center", maxWidth: 720 }}>Markers each one can draw on. Yours are chosen for your age, sex, history and membership. A typical check-up varies by clinic and country; this is a common routine panel.</p>
 
       <div className="explore">
         <div role="tablist" aria-label="Areas of the body" aria-orientation="vertical">
@@ -61,7 +60,7 @@ export function CheckupGap() {
           ))}
         </div>
         <div id="gap-panel" role="tabpanel" aria-labelledby={`gap-t${g}`}>
-          <p className="d3">{markers.length} markers with Aurea. {seen === 0 ? "None" : seen} in a check-up.</p>
+          <p className="d3">{markers.length} biomarkers with Aurea. {seen === 0 ? "None" : seen} in a check-up.</p>
           <p className="body">{group.note}</p>
           <ul className="chips">
             {markers.map((b) => <li key={b.name} className={CHECKUP.has(b.name) ? undefined : "on"}>{b.name}</li>)}
@@ -83,7 +82,7 @@ export function TwoStories() {
   return (
     <section aria-labelledby="two-h" className="mist">
       <div className="wrap sec">
-        <div className="mid">
+        <div className="head">
           <h2 id="two-h" className="d2">Same cholesterol. Two very different futures.</h2>
           <p className="lede">Both of these people would walk out of a check-up told they&apos;re fine. Read their markers together, and one of them has years of warning to act on.</p>
         </div>
@@ -107,30 +106,31 @@ export function TwoStories() {
   );
 }
 
-/** Markers most check-ups leave out, and why they matter. */
+/** Biomarkers most check-ups leave out, each behind the question it helps answer. */
 export function OftenMissed() {
   const items = [
-    ["ApoB", "Counts every particle that can clog an artery. A better guide to heart risk than cholesterol alone."],
-    ["Lp(a)", "An inherited heart risk carried by about 1 in 5 people. You only need to know it once, but you do need to know it."],
-    ["Fasting insulin", "Starts rising up to a decade before blood sugar does. The earliest warning for diabetes."],
-    ["hs-CRP", "Picks up quiet inflammation that drives heart disease and ageing, long before you feel unwell."],
-    ["Cystatin C & uACR", "Show kidney strain early, while it can still be turned around."],
-    ["Vitamin D & ferritin", "Low levels drain energy, mood, immunity and bone strength, and they're easy to fix."],
-    ["Omega-3 index", "How much of the fats your heart and brain rely on you actually have."],
-    ["Anti-TPO", "Spots the immune system turning on the thyroid, years before it slows down."],
+    ["Is my cholesterol result the whole story?", "ApoB", "bn-gold"],
+    ["Did I inherit a heart risk nobody told me about?", "Lp(a)", "bn-pine"],
+    ["Is my blood sugar starting to drift?", "Fasting insulin", "bn-mint"],
+    ["Is there quiet inflammation I can't feel?", "hs-CRP", "bn-mist"],
+    ["Are my kidneys under strain?", "Cystatin C and uACR", "bn-mint"],
+    ["Why am I so tired?", "Ferritin and vitamin D", "bn-mist"],
+    ["Am I eating enough of the right fats?", "Omega-3 index", "bn-gold"],
+    ["Is my immune system troubling my thyroid?", "Anti-TPO", "bn-pine"],
   ];
   return (
-    <section aria-labelledby="miss-h" className="over-photo">
-      <Photo name="skin" alt="" />
-      <div className="wrap sec">
-        <div className="head">
-          <h2 id="miss-h" className="d2">The markers most people have never had looked at</h2>
-          <p className="lede">Some of the most useful signals in your body aren&apos;t part of a routine check-up. We track them, and look at the ones that matter for you.</p>
-        </div>
-        <ul className="cols cols-4">
-          {items.map(([n, t]) => <li key={n}><h3 className="d3">{n}</h3><p className="body">{t}</p></li>)}
+    <section aria-labelledby="miss-h" className="wrap sec">
+      <div className="head">
+        <h2 id="miss-h" className="d2">Questions a routine check-up can&apos;t answer</h2>
+        <p className="lede">Each of these has a biomarker behind it. Most people have never had one looked at.</p>
+      </div>
+      <div className="asks">
+        <div className="asks-photo"><Photo name="dappled-face" alt="A face in dappled sunlight" sizes="(max-width: 860px) 100vw, 34vw" /></div>
+        <ul>
+          {items.map(([q, n, cls]) => <li key={n} className={cls}><h3 className="d3">{q}</h3><p className="body">{n}</p></li>)}
         </ul>
       </div>
+      <p className="mid-link"><a href="/biomarkers" className="link">See every biomarker, and why it matters</a></p>
     </section>
   );
 }

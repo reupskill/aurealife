@@ -1,27 +1,13 @@
-/* Fitness tracker, routine check-up and Aurea side by side. */
-const HEAD = ["Your fitness tracker", "A routine check-up", "Aurea"];
-const ROWS = [
-  ["What it sees", "Movement, sleep and heart rate", "A handful of numbers", "150+ markers we can track, from your heart to your genes, chosen for you"],
-  ["When it helps", "Today", "When something already feels wrong", "Years ahead, and all year round"],
-  ["What you get", "Scores and streaks", "A printout, and a few minutes to talk about it", "A clear plan, and people to help you follow it"],
-  ["Who's behind it", "An algorithm", "A busy doctor", "Scientists, doctors and technology, together"],
-  ["Your information", "In one app", "Scattered on paper", "Private, and yours"],
-];
+/* How far each one lets you see: a tracker, a routine check-up and Aurea on the same stretch of time. */
+import { site } from "@/lib/site";
 
 export function Compare() {
   return (
-    <table className="cmp">
-      <thead>
-        <tr><td />{HEAD.map((h, i) => <th key={h} scope="col" className={i === 2 ? "me" : undefined}>{h}</th>)}</tr>
-      </thead>
-      <tbody>
-        {ROWS.map(([label, ...cells]) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
-            {cells.map((c, i) => <td key={HEAD[i]} data-l={HEAD[i]} className={i === 2 ? "me" : undefined}>{c}</td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="lanes">
+      <div className="lane lane-top" aria-hidden="true"><span>Today</span><span>This year</span><span>The years ahead</span></div>
+      <div className="lane"><h3 className="h3">Your fitness tracker</h3><p style={{ gridColumn: "2 / 3" }}><strong>Today</strong>Steps, sleep and heart rate.</p></div>
+      <div className="lane"><h3 className="h3">A routine check-up</h3><p style={{ gridColumn: "3 / 4" }}><strong>One day in the year</strong>A short list of numbers, and a printout.</p></div>
+      <div className="lane lane-us"><h3 className="h3">Aurea</h3><p style={{ gridColumn: "2 / 5" }}><strong>Where you are, and where you&apos;re heading</strong>{site.markerCount} biomarkers to choose from, your family history and your tracker, read together by one team, with a plan that moves with you.</p></div>
+    </div>
   );
 }

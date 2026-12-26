@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aurealife.co"),
   title: "Aurea — Catch it early. Live well.",
   description:
-    "Aurea helps you catch health problems early, before they get serious, and gives you a clear plan to stay well. Opening soon, by invitation.",
+    "Aurea helps you catch health problems early, before they get serious, and gives you a clear plan to stay well. New members join on a rolling basis.",
   openGraph: {
     title: "Aurea — Catch it early. Live well.",
     description: "On a mission to help humanity live more healthy years of life.",

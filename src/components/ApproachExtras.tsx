@@ -6,9 +6,9 @@ import { Photo } from "./Photo";
 
 const YEAR: { when: string; photo?: string; alt?: string; position?: string; ui?: ReactNode; title: string; text: string }[] = [
   { when: "Day 1", photo: "kit-box", alt: "The dark green Aurea kit box beside one labelled tube", position: "42% 50%", title: "Welcome", text: "You tell us about your life, your family history and what you want from the years ahead. It takes about ten minutes, and it shapes everything after." },
-  { when: "Week 2", ui: Reading, title: "Your full picture", text: "Your markers, chosen from the 150+ we track and read together. A clear story of where you are, in plain words." },
+  { when: "Week 2", ui: Reading, title: "Your full picture", text: "Your biomarkers, chosen from the 150+ we track and read together. A clear story of where you are, in plain words." },
   { when: "Week 3", photo: "floral", alt: "A woman with her eyes closed, her face in the sun", position: "50% 12%", ui: Plan, title: "Your plan", text: "The few changes that matter most for you, in food, movement, sleep and stress. Small, specific and realistic." },
-  { when: "Month 1 to 11", photo: "young-man", alt: "A young man resting in soft light", position: "50% 20%", ui: Chat, title: "Living it", text: "Gentle nudges, answers whenever you have a question, and your watch data brought in so the plan keeps up with your life." },
+  { when: "Month 1 to 11", photo: "young-man", alt: "A young man resting in soft light", position: "50% 20%", ui: Chat, title: "Living it", text: "Gentle nudges, someone to ask whenever you have a question, and a plan that keeps up with your life." },
   { when: "Month 6", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "38% 30%", ui: HalfYear, title: "Check in", text: "A mid-year review of your progress, with a fresh look at the fastest-changing markers where your membership includes it." },
   { when: "Month 12", photo: "mother-daughter", alt: "A mother and daughter holding each other on a beach", position: "50% 45%", ui: Review, title: "Your year in review", text: "Everything again, side by side with last year. What improved, what to focus on next, and a new plan for the year ahead." },
 ];
@@ -46,7 +46,7 @@ export function WhatWeMeasure() {
   return (
     <section aria-labelledby="measure-h" className="wrap sec split split-even">
       <div className="stack">
-        <h2 id="measure-h" className="d2">Every marker has to earn its place</h2>
+        <h2 id="measure-h" className="d2">Every biomarker has to earn its place</h2>
         <ul className="rows">
           <li><h3 className="h3">The evidence is strong</h3><p className="body">Solid research links it to how long, and how well, people live.</p></li>
           <li><h3 className="h3">You can act on it</h3><p className="body">If knowing a number wouldn&apos;t change what you do, we leave it out.</p></li>

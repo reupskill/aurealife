@@ -10,7 +10,7 @@ type Draft = Omit<Note, "id" | "text"> & { id?: string; text: string };
 
 const KEY = "aurea-review-notes";
 const NONE: Note[] = [];
-const PAGES: Record<string, string> = { "/": "Home", "/approach": "Approach", "/biology": "Your biology", "/biomarkers": "Biomarkers", "/membership": "Membership", "/health-check": "Healthy Years Check", "/privacy": "Privacy" };
+const PAGES: Record<string, string> = { "/": "Home", "/approach": "Approach", "/biology": "Your biology", "/biomarkers": "Biomarkers", "/membership": "Membership", "/loved-ones": "For loved ones", "/health-check": "Healthy Years Check", "/privacy": "Privacy" };
 const pageName = (path: string) => PAGES[path] ?? path;
 
 let cache: { raw: string | null; notes: Note[] } = { raw: null, notes: NONE };
