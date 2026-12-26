@@ -4,35 +4,29 @@
 import { useState, type ReactNode } from "react";
 import { Chat, Plan, Reading } from "./AppPanels";
 import { Photo } from "./Photo";
+import { Scene } from "./Scene";
 import { CurrencyPicker } from "./CurrencyPicker";
 import { formatPrice, PRICE_NUM, usePricing, VISIT_NUM } from "@/lib/canvas";
-import { site } from "@/lib/site";
 
 type Pricing = ReturnType<typeof usePricing>;
 
-const EXPERTS = ["Doctor", "Heart specialist", "Kidney specialist", "Hormone specialist"];
+const EXPERTS = ["Doctor", "Heart", "Kidneys", "Hormones"];
 const VISITS = 3;
-const COVERS = [`Your reading, from ${site.markerCount} biomarkers`, "Doctors and specialists reading it together", "One plan, and one-to-one time to make it work", "A second look if something needs checking", "Support all year"];
 
-/** Two bills for a year: seeing specialists one by one, and Aurea. The visit price is one private consultation
- *  (see VISIT_NUM). Keep the source line with it. */
+/** A year of separate visits as a wall of tickets, beside one yearly price. The visit price is one private
+ *  consultation (see VISIT_NUM). Keep the source line with it. */
 function Bills({ pricing: { price, perDay, visit, code } }: { pricing: Pricing }) {
-  const line = VISIT_NUM[code] * VISITS;
   return (
     <div className="bills">
       <div className="bill">
-        <h3 className="h3">Seeing them one by one</h3>
-        <p className="fine">Four specialists, three visits each, at about {visit} a visit</p>
-        <ul>{EXPERTS.map((e) => <li key={e}><span>{e}</span><span>{formatPrice(code, line)}</span></li>)}</ul>
-        <p className="bill-sum"><span>Visits alone</span><strong>{formatPrice(code, line * EXPERTS.length)}</strong></p>
-        <p className="body">Tests are extra. So is the time spent carrying one doctor&apos;s advice to the next.</p>
+        <ul aria-label={`Four specialists, three visits each, at about ${visit} a visit`}>
+          {EXPERTS.flatMap((e) => Array.from({ length: VISITS }, (_, i) => <li key={e + i}><span>{e}</span><strong>{visit}</strong></li>))}
+        </ul>
+        <p className="bill-sum"><strong>{formatPrice(code, VISIT_NUM[code] * VISITS * EXPERTS.length)}</strong><span>12 visits. Tests are extra.</span></p>
       </div>
       <div className="bill bill-us">
-        <h3 className="h3">A year of Aurea</h3>
-        <p className="fine">Everything below, in one yearly price</p>
-        <ul>{COVERS.map((c) => <li key={c}><span>{c}</span><span>Included</span></li>)}</ul>
-        <p className="bill-sum"><span>The whole year</span><strong>{price}</strong></p>
-        <p className="body">That&apos;s about {perDay} a day, paid once a year.</p>
+        <Photo name="hug" alt="A daughter hugging her smiling mother" sizes="(max-width: 860px) 100vw, 50vw" position="50% 20%" />
+        <p className="bill-sum"><strong>{price}</strong><span>The whole team, your reading and your plan, all year. About {perDay} a day.</span></p>
       </div>
     </div>
   );
@@ -51,7 +45,7 @@ export function YearBand({ pricing, more = false }: { pricing: Pricing; more?: b
           </div>
         </div>
         <Bills pricing={pricing} />
-        <p className="fine bills-src">Visit price: what a private consultation costs at leading hospitals in Lagos, reported in late 2025.</p>
+        <p className="fine bills-src">Visit price: a private consultation at leading Lagos hospitals, reported in late 2025.</p>
       </div>
     </section>
   );
@@ -78,10 +72,9 @@ export function PriceBand({ pricing }: { pricing: Pricing }) {
           {SPANS.map((x, i) => <button key={x.label} type="button" aria-pressed={i === s} onClick={() => setS(i)}>{x.label}</button>)}
         </div>
         <p aria-live="polite" className="price">{span.parts > 1 ? formatPrice(code, PRICE_NUM[code] / span.parts) : price} <small>{span.per}</small></p>
-        <p className="lede">Membership is {price}, paid once a year. It covers your reading, our whole team of experts, your plan and the follow-up, with no separate bills.</p>
+        <p className="lede">Everything included. {price}, paid once a year.</p>
         <CurrencyPicker currencies={currencies} />
         <a href="#join" className="btn">Request your place</a>
-        <p className="fine">Asking for a place is free, and you don&apos;t pay anything until one opens for you.</p>
       </div>
     </section>
   );
@@ -101,15 +94,15 @@ const Again = (
 );
 
 const TILES: { t: string; d: string; cls: string; photo?: string; alt?: string; position?: string; ui?: ReactNode }[] = [
-  { t: "A full team of experts", d: "Doctors, scientists and specialists behind every result, talking to each other about you.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
-  { t: "Your full reading", d: "Biomarkers chosen from 150+, for your age, sex and history.", cls: "bn-tall bn-gold", ui: Reading },
-  { t: "A plan made for you", d: "Food, movement, sleep and stress.", cls: "bn-mist", ui: Plan },
-  { t: "Time one to one", d: "Sit down with a nutritionist and find meals you'll keep.", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
-  { t: "A second look", d: "If something needs checking again, it's covered.", cls: "bn-mist", ui: Again },
-  { t: "Someone to ask, all year", d: "Send a question whenever one comes to mind.", cls: "bn-wide bn-gold", ui: Chat },
-  { t: "Your past results", d: "Old reports, brought into one place.", cls: "bn-mint", ui: Papers },
-  { t: "Your watch or ring", d: "Daily signals, read next to your biomarkers.", cls: "bn-wide bn-pine", ui: Wave },
-  { t: "Your family, too", d: "Bring the people you love along. You each choose who sees what.", cls: "bn-wide bn-photo", photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 30%" },
+  { t: "A full team of experts", d: "Behind every result.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
+  { t: "Your full reading", d: "", cls: "bn-tall bn-gold", ui: Reading },
+  { t: "A plan made for you", d: "", cls: "bn-mist", ui: Plan },
+  { t: "Time one to one", d: "With a nutritionist.", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
+  { t: "A second look", d: "", cls: "bn-mist", ui: Again },
+  { t: "Someone to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
+  { t: "Your past results", d: "", cls: "bn-mint", ui: Papers },
+  { t: "Your watch or ring", d: "", cls: "bn-wide bn-pine", ui: Wave },
+  { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 30%" },
 ];
 
 /** Everything a year includes, each part with its own picture. */
@@ -117,14 +110,13 @@ export function WhatsIncluded() {
   return (
     <section className="wrap sec" aria-labelledby="inc-h">
       <div className="head">
-        <h2 id="inc-h" className="d2">What it feels like to be looked after for a year</h2>
-        <p className="lede">People first, with everything they need to do it well.</p>
+        <h2 id="inc-h" className="d2">What a year of being looked after feels like</h2>
       </div>
       <ul className="bento">
         {TILES.map((x) => (
           <li key={x.t} className={x.cls}>
             {x.photo ? <Photo name={x.photo} alt={x.alt ?? ""} position={x.position} sizes="(max-width: 860px) 100vw, 50vw" /> : null}
-            <div className="bn-copy"><h3 className="h3">{x.t}</h3><p className="body">{x.d}</p></div>
+            <div className="bn-copy"><h3 className="h3">{x.t}</h3>{x.d ? <p className="body">{x.d}</p> : null}</div>
             {x.ui ?? null}
           </li>
         ))}
@@ -136,19 +128,8 @@ export function WhatsIncluded() {
 /** Why places are limited: said once, plainly. */
 export function Rolling() {
   return (
-    <section className="over-photo over-tall" aria-labelledby="rolling-h">
-      <Photo name="friends-beach" alt="" position="50% 55%" />
-      <div className="wrap sec">
-        <div className="head">
-          <h2 id="rolling-h" className="d2">We only take on as many people as we can look after properly</h2>
-          <p className="lede">Good care needs time. So we welcome members on a rolling basis, in small groups, and open the next places when our team has room to give each person real attention.</p>
-        </div>
-        <ul className="cols">
-          <li><h3 className="d3">Ask for a place</h3><p className="body">It takes a minute, it&apos;s free, and there&apos;s no commitment.</p></li>
-          <li><h3 className="d3">We write to you</h3><p className="body">As soon as our team has room, with the price and everything it covers.</p></li>
-          <li><h3 className="d3">Your year begins</h3><p className="body">With a conversation about you, and a team that has the time to listen.</p></li>
-        </ul>
-      </div>
-    </section>
+    <Scene id="rolling-h" photo="morning-light" alt="A woman with her eyes closed, enjoying warm morning light" position="24% 40%" side="right" title="We only take on as many people as we can look after properly">
+      <p className="lede">Places open on a rolling basis, whenever our team has room.</p>
+    </Scene>
   );
 }

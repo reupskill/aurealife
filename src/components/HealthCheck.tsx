@@ -231,12 +231,8 @@ export function HealthCheck({ source = "health-check" }: { source?: string }) {
   if (step < 0) {
     return (
       <div className="hc" ref={top} tabIndex={-1}>
-        <h2 className="d3">What you&apos;ll need</h2>
-        <ul className="rows">
-          <li><h3 className="h3">Your height and weight</h3><p className="body">And a tape measure for your waist, if there&apos;s one nearby.</p></li>
-          <li><h3 className="h3">Recent numbers, if you have them</h3><p className="body">Blood pressure, cholesterol and blood sugar. You can leave any of them out, and we&apos;ll show you what&apos;s missing.</p></li>
-          <li><h3 className="h3">About four minutes</h3><p className="body">Five short steps. Nothing you enter is saved or sent to us.</p></li>
-        </ul>
+        <h2 className="d3">Four minutes. Five short steps.</h2>
+        <p className="body">Have your height and weight ready, and any recent blood pressure, cholesterol or blood sugar numbers. Don&apos;t have them? You can still start. Nothing you enter is saved or sent to us.</p>
         <div className="hc-nav"><button type="button" className="btn" onClick={() => go(0)}>Start the check</button></div>
         <p className="fine">For adults. It&apos;s a guide, not a diagnosis, and it isn&apos;t suited to pregnancy.</p>
       </div>
