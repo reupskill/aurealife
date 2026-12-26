@@ -21,7 +21,7 @@ export function ApproachView() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="d1">Health, seen whole</h1>
-            <p className="lede">Most care looks at one part of you, once something has already gone wrong. We begin with all of you, long before it does.</p>
+            <p className="lede">Aurea is a yearly health membership. We check what&apos;s happening inside you, explain it plainly and help you act on it, long before something goes wrong.</p>
           </div>
         </div>
       </header>

@@ -13,16 +13,9 @@ import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { TeamBehind } from "@/components/TeamBehind";
+import { WhatAureaDoes } from "@/components/WhatAureaDoes";
 import { usePricing } from "@/lib/canvas";
 import { site } from "@/lib/site";
-
-const RECORDS = [
-  ["Your biomarkers", "What's going on with your heart, metabolism, hormones, organs and more."],
-  ["Your genes", "What you were born with, and what it means for the years ahead. Included with selected memberships."],
-  ["Your daily signals", "Sleep, heart rate, activity and recovery, from the devices you already wear."],
-  ["Your habits", "The food you eat, how you feel and how you live, in a few quick taps."],
-  ["Your history", "Past results and family history, so nothing is seen out of context."],
-];
 
 export function HomeView() {
   const pricing = usePricing();
@@ -35,7 +28,7 @@ export function HomeView() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="d1">Feeling fine is a good start. Knowing is better.</h1>
-            <p className="lede">Aurea helps you catch health problems early, before they get serious, and gives you a clear plan to stay well.</p>
+            <p className="lede">Aurea is a yearly health membership. We check what&apos;s happening inside your body, explain it in plain words, and give you a plan, so problems are caught early.</p>
             <a href="#join" className="btn">Join the waitlist</a>
           </div>
           <ul className="facts">
@@ -48,14 +41,7 @@ export function HomeView() {
 
       <main>
         <Backgrounds />
-
-        <section className="wrap split" style={{ paddingTop: "clamp(24px, 2.4vw, 40px)" }} aria-labelledby="mission-h">
-          <h2 id="mission-h" className="d2">Fewer health scares. More of the life you love.</h2>
-          <div className="stack">
-            <p className="d3">What if health care began while you still felt well? That question is why we built Aurea.</p>
-            <p className="lede">It listens to what your body is telling you today, so small things get dealt with while they&apos;re still small. We&apos;re on a mission to help humanity live more healthy years of life.</p>
-          </div>
-        </section>
+        <WhatAureaDoes />
 
         <HowItWorks />
 
@@ -64,12 +50,13 @@ export function HomeView() {
         <section className="mist" aria-labelledby="quiet-h">
           <div className="wrap sec split split-even">
             <div className="tall"><Photo name="face-close" alt="An older man looking straight ahead" sizes="(max-width: 860px) 100vw, 50vw" /></div>
-            <div className="stack" style={{ gap: 36 }}>
+            <div className="stack">
               <h2 id="quiet-h" className="d2">Your body whispers for years before it shouts</h2>
+              <p className="lede">A reading can put a reason to something you&apos;ve been living with, or show you something you&apos;d never have felt.</p>
               <ul className="rows">
-                <li><h3 className="h3">Your tracker sees the surface</h3><p className="body">Steps, sleep and heart rate are useful. They can&apos;t see your blood, your hormones or your genes, where most problems begin.</p></li>
-                <li><h3 className="h3">Problems build in silence</h3><p className="body">What shortens lives often grows quietly for years. By the time you feel it, it&apos;s had a long head start.</p></li>
-                <li><h3 className="h3">Check-ups arrive late</h3><p className="body">Most care begins when something hurts. By then, the simplest fixes are often gone.</p></li>
+                <li><h3 className="h3">Tired most afternoons</h3><p className="body">Low iron, a slow thyroid and poor sleep can all feel the same. Each one needs something different.</p></li>
+                <li><h3 className="h3">Weight that won&apos;t move</h3><p className="body">Hormones and the way your body handles sugar can work against you, however hard you try.</p></li>
+                <li><h3 className="h3">Feeling completely fine</h3><p className="body">Blood pressure, cholesterol and kidney changes usually have no symptoms at first. This is the best time to look.</p></li>
               </ul>
             </div>
           </div>
@@ -77,21 +64,11 @@ export function HomeView() {
 
         <MarkerConstellation />
 
-        <section className="wrap sec split" aria-labelledby="data-h">
-          <div className="stack">
-            <h2 id="data-h" className="d2">Your body has been keeping records. Now you can read them.</h2>
-            <p className="lede">Right now your health is probably spread across old results, forgotten apps and a bit of guesswork. Aurea brings it into one place, and it belongs to you.</p>
-          </div>
-          <ul className="rows">
-            {RECORDS.map(([t, d]) => <li key={t}><h3 className="h3">{t}</h3><p className="body">{d}</p></li>)}
-          </ul>
-        </section>
-
-        <section className="wrap" aria-labelledby="app-h">
+        <section className="wrap sec" aria-labelledby="app-h">
           <div className="app">
             <div className="stack">
               <h2 id="app-h" className="d2">Your health, in one quiet place</h2>
-              <p className="lede">Everything your body&apos;s telling you, on one calm screen. Clear answers, gentle nudges and progress you can actually see.</p>
+              <p className="lede">Your results, your plan, your daily signals and your old reports, on one calm screen. It belongs to you, and you choose who sees it.</p>
               <a href="#join" className="btn btn-ink">Request early access</a>
             </div>
             <div className="app-shots" role="img" aria-label="The Aurea app, by day and by night. Sample data.">
@@ -106,14 +83,13 @@ export function HomeView() {
 
         <YearBand pricing={pricing} />
 
-        <section className="wide-photo"><Photo name="family" alt="A family laughing together in a group hug" position="50% 30%" /></section>
-
         <Questions
           id="faq"
           title="The questions people ask first"
           photo="consultation"
           alt="A doctor talking with someone across a desk"
           items={[
+            ["What exactly is Aurea?", "A yearly health membership. We check the markers that matter for you, our clinical team reviews every result, and you get a plan in plain words, with help to follow it through the year."],
             ["I feel healthy. Is Aurea worth it for me?", "That's when it's worth most. The things that shorten healthy life build quietly for years before you feel them. Aurea shows you where you stand now, while there's still time to change the outcome."],
             ["How is this different from my yearly check-up or my tracker?", "A check-up looks for what has already gone wrong. A tracker counts steps and sleep. Aurea looks at the markers that matter for you, out of more than 150 we track, reads them as one picture, and tells you what to do next."],
             ["What do I get as a member?", "Your reading, a clinical review of every result, a personal plan, a session with a nutritionist, a second look if something needs checking again, and a private app for the whole year."],

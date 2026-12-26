@@ -45,7 +45,7 @@ const CHOSEN = new Set(["ApoB", "Vitamin D", "Lp(a)", "Ferritin", "HbA1c", "TSH"
 export function WhatWeMeasure() {
   return (
     <section aria-labelledby="measure-h" className="wrap sec split split-even">
-      <div className="stack" style={{ gap: 32 }}>
+      <div className="stack">
         <h2 id="measure-h" className="d2">Every marker has to earn its place</h2>
         <ul className="rows">
           <li><h3 className="h3">The evidence is strong</h3><p className="body">Solid research links it to how long, and how well, people live.</p></li>

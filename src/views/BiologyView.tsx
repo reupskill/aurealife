@@ -26,7 +26,7 @@ export function BiologyView() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="d1">It all starts inside you</h1>
-            <p className="lede">Everything Aurea tells you begins in your own body. No guesswork, no borrowed averages, no noise.</p>
+            <p className="lede">We check the signals that show how your heart, hormones, organs and energy are doing, so you can act while a change is still small.</p>
           </div>
           <ul className="facts">
             <li><strong>{site.markerCount} markers</strong>we track</li>
@@ -64,7 +64,7 @@ export function BiologyView() {
               </ul>
             </div>
           </div>
-          <div className="stack" style={{ gap: 28 }}>
+          <div className="stack">
             <h2 id="private-h" className="d2">Your biology belongs to you</h2>
             <ul className="rows">
               <li><h3 className="h3">Yours to share</h3><p className="body">Nothing is shared with anyone without your clear permission.</p></li>

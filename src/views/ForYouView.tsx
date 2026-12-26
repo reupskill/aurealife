@@ -53,12 +53,12 @@ export function ForYouView() {
       <section id="check" style={{ background: paper, borderTop: "1px solid #ECE7DE", borderBottom: "1px solid #ECE7DE", scrollMarginTop: 0 }}>
         <div style={{ ...wrap, paddingTop: 96, paddingBottom: 96, display: "flex", flexWrap: "wrap", gap: 56 }}>
           <div style={{ flex: "1 1 340px", display: "flex", flexDirection: "column", gap: 20 }}>
-            <span style={eyebrow}>Free · 2 minutes</span>
+            <span style={eyebrow}>Free · 4 minutes</span>
             <h2 style={h2}>
               The Healthy Years <Em>Check</Em>
             </h2>
             <p style={{ ...lede, fontSize: 17 }}>
-              Twelve questions about your history and habits, scored across your heart, blood sugar, kidneys and recovery. You&apos;ll leave with a score and three things worth doing this month.
+              A score out of 100 worked out the way published medical research does it, with every point explained and the changes that would move it most.
             </p>
           </div>
           <div style={{ flex: "1 1 560px", minWidth: 0 }}>
