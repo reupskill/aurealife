@@ -606,3 +606,41 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
   .lib-areas button { min-height: 44px; border: 1px solid #b9c7c3; }
   .lib-now li button { min-height: 44px; }
 }
+
+/* Early place deposit */
+.pri { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; background: var(--mist); }
+.pri-photo { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 24px var(--pad) clamp(32px, 4vw, 56px); color: #fff; background: var(--ink); }
+.pri-photo .photo { position: absolute; inset: 0; }
+.pri-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 20, .45) 0%, rgba(14, 22, 20, .05) 35%, rgba(14, 22, 20, .72) 100%); }
+.pri-photo > .logo, .pri-photo > .d1 { position: relative; z-index: 1; }
+.pri-photo > .logo { align-self: flex-start; }
+.pri-photo > .d1 { max-width: 440px; }
+.pri-side { display: grid; align-content: center; justify-items: center; gap: 14px; padding: clamp(28px, 4vw, 56px) var(--pad); }
+.pri-card { width: 100%; max-width: 480px; display: grid; gap: 18px; padding: clamp(20px, 2.2vw, 30px); border-radius: 16px; background: #fff; }
+.pri-card:focus { outline: 0; }
+.pri-card .btn { width: 100%; }
+.pri-pick { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; min-width: 0; }
+.pri-pick legend { padding: 0; margin-bottom: 16px; }
+.pri-pick label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 15px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 14.5px; line-height: 1.4; cursor: pointer; }
+.pri-pick label:has(:checked) { border-color: var(--teal); background: var(--mist); box-shadow: inset 0 0 0 1px var(--teal); }
+.pri-pick label:has(:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pri-pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.pri-pick strong, .pri-pick b { font-weight: 500; }
+.pri-pick label > span { display: grid; }
+.pri-pick label > span > span { color: var(--text); font-size: 13.5px; }
+.pri-split { display: grid; grid-template-columns: minmax(104px, 1fr) minmax(0, 3fr); gap: 3px; font-size: 14.5px; }
+.pri-split > div { display: grid; gap: 2px; padding: 13px 14px; background: var(--mist); border-radius: 4px 12px 12px 4px; }
+.pri-split > div:first-child { background: var(--gold); border-radius: 12px 4px 4px 12px; }
+.pri-split strong { font-weight: 500; }
+.pri-split span { font-size: 13px; color: var(--text); }
+.pri-split > div:first-child span { color: var(--ink); }
+.pri-terms { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.pri-terms mark { background: #ffe9b8; color: var(--ink); border-radius: 4px; padding: 1px 4px; }
+.pri-back { justify-self: center; min-height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.pri-note { text-align: center; }
+@media (max-width: 860px) {
+  .pri { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .pri-photo { min-height: 300px; padding-block: 18px 44px; }
+  .pri-side { align-content: start; padding: 0 var(--pad) 32px; }
+  .pri-card { position: relative; z-index: 2; margin-top: -24px; }
+}
