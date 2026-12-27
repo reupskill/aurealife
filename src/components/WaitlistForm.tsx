@@ -20,7 +20,7 @@ const NEEDS_DETAIL = new Set(["A podcast", "A creator I follow", "An event", "Ot
 export function WaitlistForm({
   id,
   onSubmit,
-  cta = "Request your place",
+  cta = "Join the waitlist",
   relation = "",
 }: {
   id: string;

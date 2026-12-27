@@ -48,7 +48,7 @@ export function ApproachView() {
         </section>
 
         <Scene id="promise-h" photo="older-couple" alt="An older couple sitting together by a lake" position="50% 30%" title="Never rushed. Never scared. Never left guessing.">
-          <a href="#join" className="btn">Request your place</a>
+          <a href="#join" className="btn">Join the waitlist</a>
         </Scene>
         <JoinSection source="approach" />
       </main>

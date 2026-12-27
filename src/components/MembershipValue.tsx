@@ -74,7 +74,7 @@ export function PriceBand({ pricing }: { pricing: Pricing }) {
         <p aria-live="polite" className="price">{span.parts > 1 ? formatPrice(code, PRICE_NUM[code] / span.parts) : price} <small>{span.per}</small></p>
         <p className="lede">Everything included. {price}, paid once a year.</p>
         <CurrencyPicker currencies={currencies} />
-        <a href="#join" className="btn">Request your place</a>
+        <a href="#join" className="btn">Join the waitlist</a>
       </div>
     </section>
   );

@@ -72,7 +72,7 @@ export const FAQ: [string, [string, ReactNode][]][] = [
     ["Can I pay monthly?", `It's one payment for the year. We show the daily cost, about ${perDay}, so it's easy to weigh up.`],
     ["Does it cover treatment, medicines or hospital care?", "No. If you need treatment, that's with your own doctor or hospital, and we'll help you arrive prepared."],
     ["Do I still need health insurance?", "Yes, keep it. Insurance helps when you need treatment. Aurea works on the years before that."],
-    ["Does it cost anything to ask for a place?", "No. It's free, we don't ask for a card, and you'll see everything it covers before you decide."],
+    ["Does it cost anything to join the waitlist?", "No. It's free, we don't ask for a card, and you'll see everything it covers before you decide."],
     ["What if I change my mind?", "Talk to us. We'll go through your options clearly before you pay for anything."],
   ]],
   ["Family and work", [
@@ -84,7 +84,7 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ["Joining", [
     ["Why can't I just sign up today?", "We only take on as many people as our team can look after properly, so new members join on a rolling basis."],
     ["How long will I wait?", "It depends on how many places our team can open, and where you live. We'll write as soon as there's room."],
-    ["What happens after I ask for a place?", "You'll get an email to confirm your address. After that, we only write when there's something useful to say."],
+    ["What happens after I join the waitlist?", "You'll get an email to confirm your address. After that, we only write when there's something useful to say."],
     ["What will I need to do in the first few weeks?", "Very little. A ten-minute conversation, and a kit with a short guide in plain words."],
   ]],
 ];

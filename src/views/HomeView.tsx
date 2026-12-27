@@ -27,7 +27,7 @@ export function HomeView() {
           <div className="hero-copy">
             <h1 className="d1">Feeling fine is a good start. Knowing is better.</h1>
             <p className="lede">We find what&apos;s changing in your body early. Then a team of doctors and specialists helps you turn it around, all year long.</p>
-            <a href="#join" className="btn">Request your place</a>
+            <a href="#join" className="btn">Join the waitlist</a>
           </div>
         </div>
       </header>

@@ -21,7 +21,7 @@ export function MembershipView() {
           <div className="hero-copy">
             <h1 className="d1">A whole year with a team looking out for you</h1>
             <p className="lede">About {perDay} a day. {price}, paid once a year.</p>
-            <a href="#join" className="btn">Request your place</a>
+            <a href="#join" className="btn">Join the waitlist</a>
           </div>
         </div>
       </header>
@@ -32,7 +32,7 @@ export function MembershipView() {
         <Rolling />
         <YearBand pricing={pricing} />
 
-        <JoinSection source="membership" title="Ask for your place" />
+        <JoinSection source="membership" title="Join the waitlist" />
         <Faq start="Price" />
       </main>
       <SiteFooter joinHref="#join" />
