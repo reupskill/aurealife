@@ -12,7 +12,7 @@ const FeelHealthy = "Yes, and it's the best time. High blood pressure, blood sug
 
 const EarlyPlace = (
   <>
-    <p>Yes. After you join, you can hold an early place with ₦50,000 and start in {site.earlyWait}. It comes off your {price} membership, so it isn&apos;t an extra cost.</p>
+    <p>Yes. After you join, our concierge can hold an early place for you with ₦50,000, so you start in {site.earlyWait}. It comes off your {price} membership, so it isn&apos;t an extra cost.</p>
     <p>If we don&apos;t open your place in time, you get it all back. <a className="link" href="/priority">See how it works</a></p>
   </>
 );

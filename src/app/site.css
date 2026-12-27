@@ -639,7 +639,13 @@ label:has(:checked) .pri-wait .on { background: var(--teal); }
 .pri-split strong { font-weight: 500; }
 .pri-split span { font-size: 13px; color: var(--text); }
 .pri-split > div:first-child span { color: var(--ink); }
-.pri-terms { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.pri-chat { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.5; }
+.pri-chat li { justify-self: start; max-width: 86%; padding: 11px 14px; border-radius: 14px 14px 14px 4px; background: var(--mist); }
+.pri-chat .me { justify-self: end; border-radius: 14px 14px 4px 14px; background: var(--pine); color: #fff; }
+.pri-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pri-ways > :first-child { grid-column: 1 / -1; }
+.pri-ways .btn { flex-wrap: wrap; gap: 0 8px; padding: 6px 12px; }
+.pri-ways mark { background: none; color: inherit; font-size: 12.5px; font-weight: 400; opacity: .75; }
 .pri-back { justify-self: center; min-height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 .pri-note { text-align: center; }
 @media (max-width: 860px) {
