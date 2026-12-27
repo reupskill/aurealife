@@ -10,6 +10,13 @@ const WhatIsAurea = "A yearly health membership that finds problems early and he
 
 const FeelHealthy = "Yes, and it's the best time. High blood pressure, blood sugar and early kidney trouble usually have no symptoms.\nIf something is drifting, you catch it early. If all is well, you have your own healthy numbers to compare with later.";
 
+const EarlyPlace = (
+  <>
+    <p>Yes. After you join, you can hold an early place with ₦50,000 and start in {site.earlyWait}. It comes off your {price} membership, so it isn&apos;t an extra cost.</p>
+    <p>If we don&apos;t open your place in time, you get it all back. <a className="link" href="/priority">See how it works</a></p>
+  </>
+);
+
 const CheckupAnswer = (
   <ul>
     <li><strong>A check-up</strong> asks if something is wrong today.</li>
@@ -83,7 +90,8 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ]],
   ["Joining", [
     ["Why can't I just sign up today?", "We only take on as many people as our team can look after properly, so new members join on a rolling basis."],
-    ["How long will I wait?", "It depends on how many places our team can open, and where you live. We'll write as soon as there's room."],
+    ["How long will I wait?", `Expect ${site.freeWait}. ${site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have joined, and we only open a place when a full team is free to look after you.`],
+    ...(site.earlyPlace ? [["Can I start sooner?", EarlyPlace] as [string, ReactNode]] : []),
     ["What happens after I join the waitlist?", "You'll get an email to confirm your address. After that, we only write when there's something useful to say."],
     ["What will I need to do in the first few weeks?", "Very little. A ten-minute conversation, and a kit with a short guide in plain words."],
   ]],

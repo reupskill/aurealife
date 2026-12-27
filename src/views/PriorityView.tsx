@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
+import { site } from "@/lib/site";
 import { NAIRA, PRICE_NUM, formatPrice } from "@/lib/canvas";
 
 const DEPOSIT = 50000;
@@ -20,6 +21,15 @@ function Split({ paid = false }: { paid?: boolean }) {
       <div><strong>{deposit}</strong><span>{paid ? "Paid" : "Today"}</span></div>
       <div><strong>{balance}</strong><span>When your place opens</span></div>
     </div>
+  );
+}
+
+/** Six months drawn as six blocks, with the months someone would wait filled in. */
+function Wait({ months }: { months: number }) {
+  return (
+    <span className="pri-wait" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, i) => <i key={i} className={i < months ? "on" : undefined} />)}
+    </span>
   );
 }
 
@@ -45,7 +55,10 @@ export function PriorityView() {
       <div className="pri-photo">
         <Photo name="morning-light" alt="A woman with her eyes closed, enjoying warm morning light" position="24% 40%" priority sizes="(max-width: 860px) 100vw, 50vw" />
         <a href="/" aria-label="Aurea home" className="logo"><Logo /></a>
-        <h1 className="d1">You&apos;re on the waitlist. Want to start sooner?</h1>
+        <div>
+          <h1 className="d1">You&apos;re on the waitlist. Want to start sooner?</h1>
+          <p className="lede">Every member gets a full team, so we open places a few at a time.</p>
+        </div>
       </div>
       <div className="pri-side">
         <div className="pri-card" ref={card} tabIndex={-1} aria-live="polite">
@@ -55,24 +68,26 @@ export function PriorityView() {
                 <legend className="d2">Choose how you&apos;d like to wait</legend>
                 <label>
                   <input type="radio" name="wait" checked={early} onChange={() => setEarly(true)} />
-                  <span><strong>Hold an early place</strong><span>You&apos;re invited before the free list.</span></span>
+                  <span><strong>Hold an early place</strong><span>Start in {site.earlyWait}</span></span>
                   <b>{deposit}</b>
+                  <Wait months={3} />
                 </label>
                 <label>
                   <input type="radio" name="wait" checked={!early} onChange={() => setEarly(false)} />
-                  <span><strong>Stay on the free list</strong><span>We&apos;ll write when there&apos;s room.</span></span>
+                  <span><strong>Stay on the free list</strong><span>Start in {site.freeWait}</span></span>
                   <b>Free</b>
+                  <Wait months={6} />
                 </label>
               </fieldset>
               {early ? (
                 <>
                   <Split />
-                  <p className="body">It comes off your {NAIRA.price} membership. Change your mind before you pay the rest, and you get all of it back.</p>
+                  <p className="body">Your {deposit} tells us you&apos;re ready, so we set your team&apos;s time aside now. It isn&apos;t an extra cost: it comes off your {NAIRA.price} membership.</p>
                 </>
               ) : (
                 <p className="body">Nothing to pay. We keep places in every group for people on the free list.</p>
               )}
-              <button type="button" className="btn" onClick={() => go(early ? "review" : "free")}>{early ? "Hold my early place" : "Stay on the free list"}</button>
+              <button type="button" className="btn" onClick={() => go(early ? "review" : "free")}>{early ? "Start sooner" : "Stay on the free list"}</button>
               <p className="fine">Paying never changes medical care. If you feel unwell, please see a doctor now.</p>
             </>
           ) : null}
@@ -82,10 +97,9 @@ export function PriorityView() {
               <h2 className="d2">Before you pay {deposit}</h2>
               <Split />
               <ul className="pri-terms">
-                <li>We expect to open your place in <mark>[month to confirm]</mark>.</li>
+                <li>We open your place within 3 months. If we don&apos;t, you get all {deposit} back automatically, unless you ask to keep waiting.</li>
                 <li>This is part of your {NAIRA.price} yearly membership. You pay the other {balance} when your place opens.</li>
                 <li>Change your mind before then? Email <a href="mailto:hello@aurealife.co" className="link">hello@aurealife.co</a> and we&apos;ll send back the full {deposit} within two working days, and your bank may take up to ten to show it.</li>
-                <li>No place within 90 days? We refund you automatically, unless you ask to keep waiting.</li>
               </ul>
               <button type="button" className="btn" onClick={() => go("held")}>Pay {deposit}</button>
               <p className="fine">By card or bank transfer. A deposit doesn&apos;t give medical priority.</p>
@@ -97,7 +111,7 @@ export function PriorityView() {
             <>
               <h2 className="d2">Your early place is held</h2>
               <Split paid />
-              <p className="body">Your receipt and refund terms are in your inbox. We&apos;ll write as soon as your place opens.</p>
+              <p className="body">Your receipt and refund terms are in your inbox. Expect to hear from us in {site.earlyWait}.</p>
               <a href="/" className="btn">Back to Aurea</a>
               <button type="button" className="link pri-back" onClick={() => go("refunded")}>Changed your mind? Get your {deposit} back</button>
             </>
@@ -114,7 +128,7 @@ export function PriorityView() {
           {step === "free" ? (
             <>
               <h2 className="d2">You&apos;re all set</h2>
-              <p className="body">Your free place on the waitlist is safe. We&apos;ll write when there&apos;s room.</p>
+              <p className="body">Your free place on the waitlist is safe. Expect to hear from us in {site.freeWait}.</p>
               <a href="/" className="btn">Back to Aurea</a>
               <button type="button" className="link pri-back" onClick={() => go("choose")}>See my options again</button>
             </>

@@ -13,11 +13,11 @@ export function JoinSection({ source, title = "Start before you need to", cta, r
       <div className="wrap join-in">
         <div className="stack">
           <h2 id="join-h" className="d2">{title}</h2>
-          <p className="lede" style={{ color: "rgba(255,255,255,.9)" }}>We open places as our team has room, so nobody gets rushed. {site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people are already on the waitlist.</p>
+          <p className="lede" style={{ color: "rgba(255,255,255,.9)" }}>{site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people are already on the waitlist, so expect to wait {site.freeWait}.{site.earlyPlace ? " Once you've joined, you can choose to start sooner." : ""}</p>
         </div>
         <div className="join-card">
           {joined ? (
-            <p role="status" className="d3">Almost there. Check your inbox to confirm your place on the waitlist.</p>
+            <p role="status" className="d3">Almost there. Check your inbox to confirm your place on the waitlist.{site.earlyPlace ? " Then you can choose to start sooner." : ""}</p>
           ) : (
             <WaitlistForm id={`wl-${source}`} onSubmit={join} cta={cta} relation={relation} />
           )}
