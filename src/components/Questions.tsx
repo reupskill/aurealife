@@ -6,7 +6,7 @@ export function Questions({ id, title, items, photo, alt }: { id: string; title:
     <section id={id} className="wrap sec split" aria-labelledby={`${id}-h`}>
       <div className="stack sticky">
         <h2 id={`${id}-h`} className="d2">{title}</h2>
-        <p className="lede">Something else? Write to <a className="link" href="mailto:hello@aurealife.co">hello@aurealife.co</a> and a person will reply.</p>
+        <p className="lede">Or ask a person: <a className="link" href="mailto:hello@aurealife.co">hello@aurealife.co</a></p>
         <div className="fill faq-photo"><Photo name={photo} alt={alt} sizes="40vw" /></div>
       </div>
       <div className="faq">

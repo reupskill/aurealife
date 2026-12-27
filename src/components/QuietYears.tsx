@@ -1,30 +1,31 @@
-/* What Aurea is for, in one picture: problems build quietly for years, and that's when we look.
-   The curve is a drawing of the idea, not data, so it carries no numbers. */
+"use client";
+/* The idea behind Aurea, to play with: drag through the years and watch how someone feels drift apart from
+   what's going on inside. It's a story, not data, so it names no condition and shows no numbers but the age. */
+import { useState } from "react";
+import { Scene } from "./Scene";
+
+const FROM = 30;
+const TO = 55;
+const between = (age: number, a: number, b: number, x: number, y: number) => x + (y - x) * Math.min(1, Math.max(0, (age - a) / (b - a)));
+
 export function QuietYears() {
+  const [age, setAge] = useState(38);
+  const late = age >= 47;
+  const early = age >= 35 && !late;
+  const feel = age < 47 ? "Fine" : age < 51 ? "A bit tired" : "Not fine";
+  const inside = age < 35 ? "Steady" : age < 41 ? "First small changes" : late ? "Hard to ignore" : "Quietly building";
+  const change = age < 41 ? between(age, 33, 41, 6, 36) : between(age, 41, 53, 36, 94);
   return (
-    <section className="quiet" aria-labelledby="quiet-years-h">
-      <div className="wrap sec">
-        <div className="head">
-          <h2 id="quiet-years-h" className="d2">Serious illness often starts quietly. That&apos;s where Aurea looks.</h2>
-          <p className="lede">Your body changes long before you feel it. We check for those early changes, tell you what they mean, and help you turn them around while there&apos;s still plenty of time.</p>
-        </div>
-        <div className="quiet-fig">
-          <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 246 C420 240 640 214 800 150 S1080 20 1200 8 L1200 260 L0 260 Z" fill="#0d3b36" opacity=".09" />
-            <clipPath id="quiet-clip"><rect x="360" width="528" height="260" /></clipPath>
-            <path clipPath="url(#quiet-clip)" d="M0 246 C420 240 640 214 800 150 S1080 20 1200 8 L1200 260 L0 260 Z" fill="#0d3b36" opacity=".14" />
-            <path d="M0 246 C420 240 640 214 800 150 S1080 20 1200 8" fill="none" stroke="#0d3b36" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <div className="quiet-at quiet-us"><p><strong>Aurea looks here</strong>You feel fine. Small changes still go a long way.</p><i /></div>
-          <div className="quiet-at quiet-late"><p><strong>Most people find out here</strong>Something finally hurts, or a scan finds it.</p><i /></div>
-          <p className="quiet-gap">The years you get to use</p>
-        </div>
-        <ul className="quiet-you">
-          <li><strong>You see</strong> how your heart, hormones, kidneys, liver and nutrition are really doing.</li>
-          <li><strong>You understand</strong> what&apos;s fine, what&apos;s drifting and what needs a doctor soon.</li>
-          <li><strong>You act</strong> on one clear plan, with a team beside you all year.</li>
-        </ul>
+    <Scene id="quiet-years-h" photo="man-window" alt="A man with his eyes closed beside a window" position="30% 22%" side="right" title="You feel fine. But what’s changing inside?">
+      <div className="years">
+        <div className="years-row"><span>How you feel</span><strong>{feel}</strong><b><i style={{ width: `${between(age, 46, 54, 92, 24)}%` }} /></b></div>
+        <div className="years-row years-in"><span>What&apos;s changing inside</span><strong>{inside}</strong><b><i style={{ width: `${change}%` }} /></b></div>
+        <label className="years-age">
+          <span>Drag through the years</span><strong>Age {age}</strong>
+          <input type="range" min={FROM} max={TO} value={age} onChange={(e) => setAge(Number(e.target.value))} aria-valuetext={`Age ${age}. Feels: ${feel}. Inside: ${inside}.`} />
+        </label>
+        <p className={early ? "years-say on" : "years-say"}>{early ? "This is where Aurea looks." : late ? "This is when people often find out." : "The best time to learn your normal."}</p>
       </div>
-    </section>
+    </Scene>
   );
 }

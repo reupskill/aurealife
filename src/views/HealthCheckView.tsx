@@ -19,7 +19,7 @@ export function HealthCheckView() {
         <SiteNav over joinHref="#join" />
         <div className="wrap">
           <h1 className="d1">The Healthy Years Check</h1>
-          <p className="lede">A score out of 100 for how well you&apos;re set up for the years ahead, worked out the way published medical research does it. You&apos;ll see every point behind it, and what would move it.</p>
+          <p className="lede">Your score out of 100, built on published medical research.</p>
         </div>
       </header>
       <main>
@@ -28,13 +28,12 @@ export function HealthCheckView() {
         <section className="wrap sec split hc-method" aria-labelledby="method-h">
           <div className="stack">
             <h2 id="method-h" className="d2">How it&apos;s worked out</h2>
-            <p className="lede">We didn&apos;t make up the points. They come from studies you can read for yourself.</p>
-            <p className="fine">Aurea isn&apos;t connected with or endorsed by the American Heart Association or the authors of these studies.</p>
+            <p className="lede">A good score is never a reason to skip a check or ignore a symptom.</p>
           </div>
-          <ul className="rows">
-            {SOURCES.map(([t, d, c, href]) => <li key={t}><h3 className="h3">{t}</h3><p className="body">{d} <a className="link" href={href} target="_blank" rel="noreferrer">{c}</a></p></li>)}
-            <li><h3 className="h3">What it can&apos;t do</h3><p className="body">These scores were developed mainly in the US and Finland, so they can read high or low for other groups. They can also <a className="link" href="https://doi.org/10.3389/fpubh.2022.941086" target="_blank" rel="noreferrer">miss raised blood sugar in people who aren&apos;t overweight</a>. A good score is never a reason to skip a check or ignore a symptom.</p></li>
-          </ul>
+          <div className="faq">
+            {SOURCES.map(([t, d, c, href]) => <details key={t}><summary>{t}</summary><div><p>{d} <a className="link" href={href} target="_blank" rel="noreferrer">{c}</a></p></div></details>)}
+            <details><summary>What it can&apos;t do</summary><div><p>These scores were developed mainly in the US and Finland, so they can read high or low for other groups. They can also <a className="link" href="https://doi.org/10.3389/fpubh.2022.941086" target="_blank" rel="noreferrer">miss raised blood sugar in people who aren&apos;t overweight</a>.</p><p>Aurea isn&apos;t connected with or endorsed by the American Heart Association or the authors of these studies.</p></div></details>
+          </div>
         </section>
 
         <div className="mist">

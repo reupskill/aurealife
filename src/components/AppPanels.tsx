@@ -53,7 +53,7 @@ export const HalfYear = trend("Month 6");
 export const Chat = (
   <div className="ui ui-chat">
     <p className="me">Can I have coffee before my next reading?</p>
-    <p>Black coffee can nudge a few markers, so keep it to water that morning. Coffee after is fine.</p>
+    <p>Just water that morning. Coffee after is fine.</p>
   </div>
 );
 

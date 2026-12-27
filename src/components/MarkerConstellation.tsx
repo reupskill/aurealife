@@ -153,13 +153,11 @@ export function MarkerConstellation() {
         <div ref={ring} className="mk-ring" style={hide} />
         <p ref={words} className="mk-words" style={hide}>One clear plan</p>
         <div ref={caption} className="mk-caption" style={hide}>
-          <p>We read more than 150 biomarkers side by side, see how they affect each other, and turn them into a few simple steps made for you.</p>
           <a className="link" href="/biomarkers">See every biomarker</a>
         </div>
         <div ref={card} className="mk-note" aria-live={picked ? "polite" : "off"}>
           <div className="mk-top"><strong>{note.name}</strong><span>{note.area}</span></div>
           <p>{note.does}</p>
-          <p className="fine">{note.where}</p>
         </div>
       </div>
     </section>

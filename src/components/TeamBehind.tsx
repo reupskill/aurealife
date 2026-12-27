@@ -9,33 +9,18 @@ import { Photo } from "./Photo";
 const CASES: { ask: string; notes: [string, string][]; plan: string }[] = [
   {
     ask: "I'm always tired",
-    notes: [
-      ["Doctor", "How long has it been, and what else has changed? Let's rule out anything urgent."],
-      ["Hormone specialist", "A slow thyroid can feel exactly like this. So can poor sleep."],
-      ["Nutrition expert", "Iron, B12 and vitamin D first. All three are common, and all three can be put right."],
-      ["Movement and sleep expert", "What does a normal week look like? The answer is often in there."],
-    ],
-    plan: "One plan that starts with the likeliest cause, and a date to check it worked.",
+    notes: [["Doctor", "How long has it been?"], ["Hormone specialist", "It could be a slow thyroid."], ["Nutrition expert", "I'd look at iron and vitamin D."]],
+    plan: "One plan, starting with the likeliest cause.",
   },
   {
     ask: "Heart trouble runs in my family",
-    notes: [
-      ["Heart specialist", "Cholesterol alone won't settle it. We'll look at the particles that build up in arteries."],
-      ["Genetics expert", "Some heart risk is inherited. It's worth knowing once, and early."],
-      ["Kidney specialist", "The heart and kidneys share the same pressure. We read them together."],
-      ["Nutrition expert", "We'll keep the food you love, and change the few things that count."],
-    ],
-    plan: "A clear picture of your own risk, not just your family's, and what to do about it.",
+    notes: [["Heart specialist", "Cholesterol alone won't settle it."], ["Genetics expert", "Some of it is inherited. Let's find out."], ["Kidney specialist", "I'll read your blood pressure with this."]],
+    plan: "Your own risk, not just your family's.",
   },
   {
     ask: "I feel completely fine",
-    notes: [
-      ["Doctor", "Good. This is the best time to learn what your normal looks like."],
-      ["Healthy ageing researcher", "Your numbers today are what we'll compare with in five years."],
-      ["Data scientist", "One result is a dot. A few years of them is a direction."],
-      ["Measurement scientist", "We check that every number can be trusted before you see it."],
-    ],
-    plan: "Your own healthy baseline, and an early warning if anything starts to drift.",
+    notes: [["Doctor", "The best time to learn your normal."], ["Healthy ageing researcher", "We'll compare with this in five years."], ["Data scientist", "One result is a dot. A few make a direction."]],
+    plan: "An early warning if anything drifts.",
   },
 ];
 
@@ -50,7 +35,6 @@ export function TeamBehind() {
             <Photo name="team-talk" alt="Four colleagues talking over printed results" sizes="(max-width: 860px) 100vw, 50vw" position="50% 40%" />
             <div>
               <h2 id="team-h" className="d2">A world-class team, all looking at one person: you</h2>
-              <p className="lede">Doctors, scientists and specialists, reading the same results and talking to each other.</p>
             </div>
           </div>
           <div className="team-talk">

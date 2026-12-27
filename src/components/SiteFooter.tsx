@@ -20,7 +20,7 @@ export function SiteFooter({ joinHref = "/#join" }: { joinHref?: string }) {
         <ul>
           <li><a href="/health-check">Healthy Years Check</a></li>
           <li><a href="/#faq">Questions</a></li>
-          <li><a href={joinHref}>Request your place</a></li>
+          <li><a href={joinHref}>Join the waitlist</a></li>
           <li><a href="mailto:hello@aurealife.co">hello@aurealife.co</a></li>
         </ul>
         <ul>

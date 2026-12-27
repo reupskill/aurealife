@@ -19,7 +19,7 @@ export function SiteNav({ joinHref = "/#join", over = false }: { joinHref?: stri
       <nav aria-label="Main" className="wrap nav">
         <a href="/" aria-label="Aurea home" className="logo"><Logo /></a>
         <div className="nav-links">{links}</div>
-        <a href={joinHref} className="btn btn-small">Request your place</a>
+        <a href={joinHref} className="btn btn-small">Join the waitlist</a>
         <details className="nav-menu">
           <summary>Menu</summary>
           <div>{links}</div>
