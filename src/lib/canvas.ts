@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 /** Campaign tags from the page address, kept with each sign-up. */
-function utm() {
+export function utm() {
   if (typeof window === "undefined") return {};
   const q = new URLSearchParams(window.location.search);
   const out: Record<string, string> = {};

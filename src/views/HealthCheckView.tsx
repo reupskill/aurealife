@@ -6,12 +6,6 @@ import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 
-const SOURCES: [string, string, string, string][] = [
-  ["Your score out of 100", "Life's Essential 8, the way the American Heart Association scores heart and whole-body health in adults. We use its cut-offs for seven of the eight parts. For food, we use five questions of our own in place of its longer survey.", "Circulation, 2022", "https://doi.org/10.1161/CIR.0000000000001078"],
-  ["Blood sugar", "The Finnish Diabetes Risk Score, which estimates the chance of type 2 diabetes in the next ten years.", "Diabetes Care, 2003", "https://doi.org/10.2337/diacare.26.3.725"],
-  ["Kidneys", "SCORED, a short checklist that shows who should ask for a kidney test. It's made to miss very few people, so it also flags many who turn out to be fine.", "Archives of Internal Medicine, 2007", "https://doi.org/10.1001/archinte.167.4.374"],
-];
-
 export function HealthCheckView() {
   return (
     <>
@@ -19,41 +13,26 @@ export function HealthCheckView() {
         <SiteNav over joinHref="#join" />
         <div className="wrap">
           <h1 className="d1">The Healthy Years Check</h1>
-          <p className="lede">Your score out of 100, built on published medical research.</p>
+          <p className="lede">Not a form. More like a conversation about how you live.</p>
         </div>
       </header>
       <main>
         <div className="hc-stage"><HealthCheck source="health-check" /></div>
-
-        <section className="wrap sec split hc-method" aria-labelledby="method-h">
-          <div className="stack">
-            <h2 id="method-h" className="d2">How it&apos;s worked out</h2>
-            <p className="lede">A good score is never a reason to skip a check or ignore a symptom.</p>
-          </div>
-          <div className="faq">
-            {SOURCES.map(([t, d, c, href]) => <details key={t}><summary>{t}</summary><div><p>{d} <a className="link" href={href} target="_blank" rel="noreferrer">{c}</a></p></div></details>)}
-            <details><summary>What it can&apos;t do</summary><div><p>These scores were developed mainly in the US and Finland, so they can read high or low for other groups. They can also <a className="link" href="https://doi.org/10.3389/fpubh.2022.941086" target="_blank" rel="noreferrer">miss raised blood sugar in people who aren&apos;t overweight</a>.</p><p>Aurea isn&apos;t connected with or endorsed by the American Heart Association or the authors of these studies.</p></div></details>
-          </div>
-        </section>
-
-        <div className="mist">
-          <Questions
-            id="check-faq"
-            title="Before you start"
-            photo="older-couple"
-            alt="An older couple enjoying time together"
-            items={[
-              ["Is this a diagnosis?", "No. It shows how your habits, history and numbers compare with what research links to staying well. Only a doctor, with proper tests, can diagnose anything.\nThink of it as a good first conversation: it tells you which parts of your health are helping you, which are working against you, and what's worth checking properly."],
-              ["Who sees my answers?", "Only you. They stay on this page while it's open. They aren't saved, and they aren't sent to us."],
-              ["What if I don't know my numbers?", "Leave them empty. You'll get a score from the parts you know, and we'll show you the range your full score could fall in. We won't guess for you."],
-              ["Why does my BMI count?", "The published score includes it, so we do too. It can't tell muscle from fat, which is why we ask for your waist as well."],
-              ["What if my score is low?", "Try not to worry. Start with the change that moves it most, and take the list of checks to a doctor. You can print the whole page to bring with you."],
-              ["Who is it for?", "Adults who aren't pregnant and haven't given birth in the last six months. If you already have a condition, follow your doctor's plan first and use this as something to talk about."],
-              ["How is this different from an Aurea membership?", "The check only knows what you tell it. It can point to a likely problem, but it can't see one.\nA membership measures what's happening inside you. A full team of doctors, scientists and specialists reads the results together, gives you a plan, and helps you follow it for the year."],
-            ]}
-          />
-        </div>
-        <JoinSection source="health-check" title="Find out what a quiz can't tell you" />
+        <Questions
+          id="check-faq"
+          title="Good to know"
+          photo="older-couple"
+          alt="An older couple enjoying time together"
+          items={[
+            ["Is this a diagnosis?", "No. It reads the pattern in how you live and turns it into an estimate. Only a doctor, with proper tests, can diagnose anything."],
+            ["Why do some questions seem unrelated?", "On purpose. Ask people how healthy they are and most say “fine”. Ask what happens on the third floor and you learn a lot more.\nAnswer with the first thing that's true, not the thing you wish were true."],
+            ["Why do you need my email and phone number?", "Your result opens once you've joined our waitlist, and that's how we reach you about your place. You can leave at any time."],
+            ["Who sees my answers?", "Only you. They stay on this page and disappear when you close it. We get your name, email and phone number, and your score only if you tick the box to send it."],
+            ["What if my result is older than I am?", "Try not to worry. Most of what's behind it can move. Start with one change, and take the list of checks to a doctor."],
+            ["How is this different from an Aurea membership?", "This works from what you tell it. A membership measures what's happening inside you, has a full team read the results together, and stays with you for the year."],
+          ]}
+        />
+        <JoinSection source="health-check-page" title="Find out what a quiz can't tell you" />
       </main>
       <SiteFooter joinHref="#join" />
     </>

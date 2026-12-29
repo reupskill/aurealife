@@ -1,5 +1,6 @@
 import { brevoConfigured, saveLead } from "@/lib/server/brevo";
 import { captureServerEvent } from "@/lib/server/analytics";
+import { toPhone } from "@/lib/phone";
 
 /**
  * Waitlist sign-up.
@@ -17,6 +18,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // anything else (e.g. individual quiz answers) is dropped.
 const DETAIL_KEYS = [
   "name",
+  "phone",
   "organisation",
   "teamSize",
   "orgType",
@@ -64,6 +66,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
+  // Asked for by the Healthy Years Check only. Other forms don't send one.
+  if (details.phone || source === "health-check") {
+    details.phone = toPhone(details.phone ?? "");
+    if (!details.phone) return Response.json({ error: "Please check your phone number." }, { status: 400 });
+  }
+
   if (brevoConfigured()) {
     try {
       const country = request.headers.get("x-vercel-ip-country") ?? undefined;
@@ -98,7 +106,7 @@ export async function POST(request: Request) {
   return Response.json({ ok: true });
 }
 
-// Analytics: who signed up from where. No email, name, organisation or quiz answers.
+// Analytics: who signed up from where. No email, phone, name, organisation or quiz answers.
 function signupEvent(request: Request, source: string, details: Record<string, string>, country?: string) {
   captureServerEvent(request, "waitlist_signup", {
     source: source || "unknown",

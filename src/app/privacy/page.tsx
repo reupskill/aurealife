@@ -51,11 +51,11 @@ export default function Page() {
           <div className="wrap legal-top">
             <div className="stack" style={{ gap: 12 }}>
               <h1 className="d1">Privacy Notice</h1>
-              <p className="fine">Effective date: 8 December 2026 · Version 1.0</p>
+              <p className="fine">Effective date: 29 December 2026 · Version 1.1</p>
             </div>
             <ul className="cols" aria-label="In short">
               <li><h2 className="h3">What this covers</h2><p className="body">This website and the waitlist. Members will get a separate notice before any health data is collected.</p></li>
-              <li><h2 className="h3">What we don&apos;t collect here</h2><p className="body">Health, financial or other sensitive data.</p></li>
+              <li><h2 className="h3">What we don&apos;t collect here</h2><p className="body">Financial data, or your answers to the Healthy Years Check. Your score reaches us only if you choose to send it.</p></li>
               <li><h2 className="h3">Your choice</h2><p className="body">Unsubscribe from any email, or write to <a className="link" href="mailto:hello@aurealife.co?subject=Data%20Protection">hello@aurealife.co</a> about your data.</p></li>
             </ul>
           </div>
@@ -85,10 +85,10 @@ export default function Page() {
 
         <h2 id="s4" style={h2}>4. Personal Data we collect</h2>
         <ol style={ol}>
-          <Clause n="4.1"><strong>Information you provide.</strong> When you join the Waitlist, we collect your first name, email address, the person or organisation on whose behalf you are registering, and, where you elect to provide it, how you heard about us.</Clause>
+          <Clause n="4.1"><strong>Information you provide.</strong> When you join the Waitlist, we collect your first name, email address, the person or organisation on whose behalf you are registering, and, where you elect to provide it, how you heard about us. When you join through the Healthy Years Check, we also collect your phone number.</Clause>
           <Clause n="4.2"><strong>Information collected automatically.</strong> We record the Website page from which you registered; the date and time of registration and of email confirmation; your country of access, derived from your internet connection (your IP address is not stored with your Waitlist record); and any campaign parameters contained in the link by which you reached the Website.</Clause>
           <Clause n="4.3"><strong>Website usage data.</strong> Subject to clause 6, we collect information about your use of the Website, including pages visited, interactions, device and browser type, and referring source.</Clause>
-          <Clause n="4.4">We do not collect health data, financial data or other sensitive Personal Data through the Website or the Waitlist.</Clause>
+          <Clause n="4.4">Your answers to the Healthy Years Check are processed only in your browser and are not transmitted to us. Where you expressly choose to send us your result, we receive your score and score band only, which we treat as health data. We do not otherwise collect health data, financial data or other sensitive Personal Data through the Website or the Waitlist.</Clause>
         </ol>
 
         <h2 id="s5" style={h2}>5. Purposes and lawful bases of Processing</h2>
@@ -100,6 +100,8 @@ export default function Page() {
             <tbody>
               <tr><td style={td}>Verifying your email address and administering your place on the Waitlist</td><td style={td}>Name, email address, registration details</td><td style={td}>Consent (NDPA s.25(1)(a); UK/EU GDPR Art. 6(1)(a))</td></tr>
               <tr><td style={td}>Sending updates about Aurea, early access and founding-member offers</td><td style={td}>Name, email address</td><td style={td}>Consent</td></tr>
+              <tr><td style={td}>Contacting you by phone or message about your place on the Waitlist and Aurea membership</td><td style={td}>Name, phone number</td><td style={td}>Consent, given at registration</td></tr>
+              <tr><td style={td}>Discussing your Healthy Years Check result with you</td><td style={td}>Score and score band</td><td style={td}>Explicit consent, given by ticking the box on the form</td></tr>
               <tr><td style={td}>Understanding demand and the effectiveness of our marketing channels</td><td style={td}>Registration details, country, campaign parameters, how you heard about us</td><td style={td}>Consent, given at registration</td></tr>
               <tr><td style={td}>Website analytics using cookies</td><td style={td}>Website usage data</td><td style={td}>Consent, through our cookie banner</td></tr>
               <tr><td style={td}>Aggregate, cookieless measurement of visits and keeping the Website secure and operational</td><td style={td}>Non-identifying usage data, technical logs</td><td style={td}>Legitimate interests (NDPA s.25(1)(e); UK/EU GDPR Art. 6(1)(f))</td></tr>
