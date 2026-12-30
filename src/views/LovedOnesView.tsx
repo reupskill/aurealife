@@ -1,11 +1,10 @@
 "use client";
 /* Aurea as a gift. Written for the person who pays, about the person they love. */
-import { useState } from "react";
 import { Shared } from "@/components/AppPanels";
 import { CurrencyPicker } from "@/components/CurrencyPicker";
 import { JoinSection } from "@/components/JoinSection";
-import { Logo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
+import { Pledge } from "@/components/Pledge";
 import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -25,56 +24,6 @@ const LASTS: [string, string, number][] = [
   ["Perfume", "A few months", 34],
   ["A year of Aurea", "All year, and long after", 100],
 ];
-
-const NOTES: Record<string, string> = {
-  "For a parent": "You've spent years looking after me. Now it's my turn. I want you here, and well, for everything that's coming.",
-  "For a partner": "I want all the years with you, and I want them to be good ones. Let's start here.",
-  "For a child": "You're far from home, but never far from my mind. Let someone look after you for me.",
-  "For a birthday": "Happy birthday. I could have bought you something for today. I wanted to give you something for all the years after it.",
-  "For a friend": "You're always the one looking out for the rest of us. This year, someone's looking out for you.",
-};
-
-function NoteCard() {
-  const [kind, setKind] = useState("For a parent");
-  const [to, setTo] = useState("");
-  const [from, setFrom] = useState("");
-  const [text, setText] = useState(NOTES["For a parent"]);
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText([to && `Dear ${to},`, text, from && `With love, ${from}`].filter(Boolean).join("\n\n"));
-      setCopied(true);
-    } catch {}
-  };
-  return (
-    <section className="wrap sec gift-note" aria-labelledby="note-h">
-      <div className="stack">
-        <h2 id="note-h" className="d2">Say why you chose it</h2>
-        <div role="group" aria-label="Who is it for?" className="picks-row">
-          {Object.keys(NOTES).map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => { setKind(k); setText(NOTES[k]); setCopied(false); }}>{k}</button>)}
-        </div>
-        <div className="gift-names">
-          <label>Their name<input className="field" value={to} maxLength={40} onChange={(e) => { setTo(e.target.value); setCopied(false); }} /></label>
-          <label>Your name<input className="field" value={from} maxLength={40} onChange={(e) => { setFrom(e.target.value); setCopied(false); }} /></label>
-        </div>
-        <label className="gift-words">Your message<textarea className="field" rows={4} maxLength={280} value={text} onChange={(e) => { setText(e.target.value); setCopied(false); }} /></label>
-        <div className="acts">
-          <button type="button" className="btn btn-ink" onClick={copy}>{copied ? "Copied" : "Copy the message"}</button>
-          <span className="fine">It stays on this page. We don&apos;t save it.</span>
-        </div>
-      </div>
-      <div className="gift-card" aria-label="How your message looks">
-        <span className="logo"><Logo /></span>
-        <div>
-          {to ? <p>Dear {to},</p> : null}
-          <p className="d3">{text}</p>
-          {from ? <p>With love, {from}</p> : null}
-        </div>
-        <p className="gift-line">More healthy years.</p>
-      </div>
-    </section>
-  );
-}
 
 export function LovedOnesView() {
   const { price, perDay, currencies } = usePricing();
@@ -142,15 +91,15 @@ export function LovedOnesView() {
           </div>
         </section>
 
-        <NoteCard />
+        <Pledge />
 
         <JoinSection source="loved-ones" relation="someone I love" />
 
         <Questions
           id="gift-faq"
           title="Before you give it"
-          photo="hug"
-          alt="A daughter hugging her smiling mother at a family gathering"
+          photo="garden-family"
+          alt="A family of four taking a photo together in a garden"
           items={[
             ["I live abroad. Can I buy it for someone at home?", "Yes. The price is shown in naira, dollars and pounds, so you'll know what to expect. We'll confirm that we can look after them where they live before you pay."],
             ["What if they don't like doctors, or don't want to know?", "That's very common, and it's usually worry rather than stubbornness. It helps to give Aurea as something for the years ahead, not because you think something is wrong.\nWe'll take it at their pace, explain everything in plain words, and never use fear to push them."],

@@ -436,16 +436,13 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .lasts span { text-align: right; }
 .lasts i { display: block; height: 12px; border-radius: 6px; background: #d9a944; }
 .lasts li:last-child i { background: var(--pine); }
-.gift-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 4.4vw, 72px); align-items: center; }
+.pledge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 28px clamp(28px, 4.4vw, 72px); align-items: center; }
+.pledge-pic { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: var(--pine); }
+.pledge-pic img { display: block; width: 100%; height: auto; }
 .gift-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
-.gift-names label, .gift-words { display: grid; gap: 6px; width: 100%; font-size: 14px; }
-.gift-words textarea { padding: 11px 13px; line-height: 1.5; resize: vertical; }
-.gift-card { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 380px; padding: clamp(24px, 3vw, 44px); border-radius: 16px; background: var(--pine); color: #fff; overflow-wrap: anywhere; }
-.gift-card > div { display: grid; gap: 14px; max-width: 520px; }
-.gift-card p { margin: 0; font-size: 15px; }
-.gift-card .d3 { font-size: 19px; line-height: 1.5; }
-.gift-card .gift-line { color: var(--gold); }
-@media (max-width: 860px) { .gift-note { grid-template-columns: minmax(0, 1fr); } }
+.gift-one { grid-template-columns: minmax(0, 1fr); max-width: 340px; }
+.gift-names label { display: grid; gap: 6px; width: 100%; font-size: 14px; }
+@media (max-width: 860px) { .pledge { grid-template-columns: minmax(0, 1fr); } }
 
 /* A photograph with one thought on it */
 .scene { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(440px, 38vw, 600px); color: #fff; background: var(--ink); }
