@@ -114,7 +114,6 @@ export function LovedOnesView() {
           <div className="kit-copy">
             <h2 id="see-h" className="d2">See what&apos;s happening in your parents&apos; health, before it becomes a problem</h2>
             <p className="lede">Follow their results and their plan from wherever you are. When something starts to change, you can act early, with our team beside you.</p>
-            <p className="body">They say yes to sharing first.</p>
           </div>
         </section>
 
