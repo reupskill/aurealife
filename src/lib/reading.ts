@@ -1,4 +1,4 @@
-import { AREAS, ageFrom, and, chestTight, list, yearsAt, type Answers, type Area, type AreaKey, type Report } from "@/lib/check";
+import { ageFrom, and, chestTight, list, yearsAt, type Answers, type Area, type AreaKey, type Report } from "@/lib/check";
 
 /**
  * The long form of the report, used in the emailed PDF: what each area means, what we'd track, where to start, and
@@ -206,8 +206,6 @@ export function ageStory(r: Report): AgeStory {
     : "Not about the number. It's only an estimate, and it doesn't say how long you'll live. What matters more is what you told us, and some of it deserves a doctor's time. Start there.";
   return { title, intro, up, down, sum, next, worry };
 }
-/** The widest swing an area can cause, for drawing the bars to one scale. */
-export const WIDEST = Math.max(...Object.values(AREAS).map((x) => x.worst));
 
 /** The gap between answers and measurements. */
 export const unseen = (a: Answers) =>

@@ -125,7 +125,7 @@ export function Pledge() {
   }
 
   return (
-    <section className="wrap sec pledge" aria-labelledby="pledge-h">
+    <section id="promise" className="wrap sec pledge" aria-labelledby="pledge-h">
       <div className="stack">
         <h2 id="pledge-h" className="d2">Make a promise for more healthy years</h2>
         <p className="lede">Put your name to it, then share it with them, or with everyone.</p>
