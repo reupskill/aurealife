@@ -1,21 +1,15 @@
 import type { ReactNode } from "react";
-import { Circle, Ellipse, G, Line, Path, Rect, Svg, Text, View } from "@react-pdf/renderer";
-import { chestTight, list, type Answers, type AreaKey, type Label, type Report } from "@/lib/check";
+import { Circle, Defs, G, Line, Path, RadialGradient, Stop, Svg, Text, View } from "@react-pdf/renderer";
+import body from "@/assets/report/body.json";
+import { list, type Answers, type AreaKey, type Label, type Report } from "@/lib/check";
 
-/* The drawings in the emailed report. Each one is drawn from the person's own answers, so no two reports look the same.
-   They show what was said and well known background, never a measurement. All are W by H points. */
+/* The drawings in the emailed report: fine lines laid over a photograph, each one drawn from the person's own answers.
+   They show what was said and well known background, never a measurement. Gold is always the person; white is what is
+   usual or good. The photographs are cropped so their quiet side is on the right, where most drawings sit. */
 
-export const W = 214, H = 208;
+export const PAGE_W = 595.28, PIC_H = 440;
 export const COLOUR: Record<Label, string> = { well: "#12A28F", eye: "#F6DFA4", look: "#FFC247" };
-
-/** The colours of one band of a page. `hot` is the person, `cool` is what's good or usual. */
-export type Tone = { bg: string; ink: string; soft: string; line: string; faint: string; hot: string; cool: string; dark: boolean };
-export const TONES = {
-  pine: { bg: "#0d3b36", ink: "#ffffff", soft: "#c9dad6", line: "#5d8580", faint: "#1c5049", hot: "#FFC247", cool: "#4FE3CB", dark: true },
-  teal: { bg: "#0b5d55", ink: "#ffffff", soft: "#d3e6e2", line: "#6ba29b", faint: "#177168", hot: "#FFC247", cool: "#7FEFDC", dark: true },
-  mist: { bg: "#edf2f1", ink: "#14211f", soft: "#46544f", line: "#a9bab5", faint: "#d8e2df", hot: "#E0940A", cool: "#12A28F", dark: false },
-  mint: { bg: "#d3ece6", ink: "#14211f", soft: "#3c4f4a", line: "#8fb9b0", faint: "#bcdfd7", hot: "#D98A00", cool: "#0F8F7E", dark: false },
-} satisfies Record<string, Tone>;
+const GOLD = "#FFC247", WHITE = "#ffffff", THIN = "#9fc0ba", MINT = "#7FEFDC";
 
 const f = (n: number) => n.toFixed(1);
 export const polar = (cx: number, cy: number, deg: number, q: number): [number, number] => [cx + q * Math.sin((deg * Math.PI) / 180), cy - q * Math.cos((deg * Math.PI) / 180)];
@@ -24,250 +18,195 @@ export function arc(cx: number, cy: number, rad: number, from: number, to: numbe
   const [x0, y0] = polar(cx, cy, from, rad), [x1, y1] = polar(cx, cy, to, rad);
   return `M${f(x0)} ${f(y0)}A${rad} ${rad} 0 ${to - from > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}`;
 }
-const slice = (cx: number, cy: number, rad: number, from: number, to: number) => `${arc(cx, cy, rad, from, to)}L${cx} ${cy}Z`;
 
-type At = { x: number; y: number; w?: number; a?: "left" | "center" | "right"; s?: number; c: string; b?: boolean; children: ReactNode };
+type At = { x: number; y: number; w?: number; a?: "left" | "center" | "right"; s?: number; c?: string; b?: boolean; children: ReactNode };
 /** A label. x is the left, middle or right edge, depending on `a`. */
-export function T({ x, y, w = 100, a = "left", s = 8.6, c, b, children }: At) {
-  return <Text style={{ position: "absolute", top: y, left: a === "left" ? x : a === "center" ? x - w / 2 : x - w, width: w, textAlign: a, fontSize: s, lineHeight: 1.25, color: c, fontWeight: b ? 500 : 400 }}>{children}</Text>;
+export function T({ x, y, w = 130, a = "left", s = 10, c = WHITE, b, children }: At) {
+  return <Text style={{ position: "absolute", top: y, left: a === "left" ? x : a === "center" ? x - w / 2 : x - w, width: w, textAlign: a, fontSize: s, lineHeight: 1.3, letterSpacing: s > 20 ? -s * 0.035 : 0, color: c, fontWeight: b ? 500 : 400 }}>{children}</Text>;
 }
-export function Art({ w = W, h = H, svg, children }: { w?: number; h?: number; svg: ReactNode; children?: ReactNode }) {
+function Over({ svg, children }: { svg: ReactNode; children?: ReactNode }) {
   return (
-    <View style={{ width: w, height: h }}>
-      <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", top: 0, left: 0 }}>{svg}</Svg>
+    <View style={{ position: "absolute", top: 0, left: 0, width: PAGE_W, height: PIC_H }}>
+      <Svg width={PAGE_W} height={PIC_H} viewBox={`0 0 ${PAGE_W} ${PIC_H}`} style={{ position: "absolute", top: 0, left: 0 }}>{svg}</Svg>
       {children}
     </View>
   );
 }
-type P = { a: Answers; r: Report; t: Tone };
+type P = { a: Answers; r: Report };
 const is = (v: unknown, m: Record<string, string>, d = "") => m[String(v)] ?? d;
+const dot = (x: number, y: number, q: number) => `M${f(x - q)} ${f(y)}a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0`;
 
-/** A day as a ring: the hours asleep, next to what most adults need. */
-function Sleep({ a, t }: P) {
-  const cx = 107, cy = 80, rad = 62, deg = (h: number) => (h / 24) * 360;
+/** A day as a ring of fine ticks: the hours asleep in gold, and what suits most adults. */
+function Sleep({ a }: P) {
+  const cx = 432, cy = 196, rad = 104, deg = (h: number) => (h / 24) * 360;
   const h = Number(is(a.hours, { "4": "4.5", "5": "5.5", "7": "7.5", "9": "9.3" }, "7"));
-  const cells = (n: number, x: number, y: number) => [0, 1, 2].map((i) => <Rect key={`${x}${i}`} x={x + 3 + i * 12.4} y={y + 3} width={10.4} height={10} rx={1.6} fill={i < n ? (n === 1 ? t.hot : t.cool) : t.faint} />);
+  const bar = (n: number, x: number, y: number) => [0, 1, 2].map((i) => <Path key={`${x}${i}`} d={`M${x + i * 26} ${y}h20`} stroke={i < n ? GOLD : WHITE} opacity={i < n ? 1 : 0.35} strokeWidth={3.4} strokeLinecap="round" />);
   const am = Number(is(a.morning, { rested: "3", slow: "2", none: "1" }, "2")), pm = Number(is(a.three, { fine: "3", coffee: "2", fight: "1" }, "2"));
   return (
-    <Art svg={<>
-      <Circle cx={cx} cy={cy} r={rad} stroke={t.faint} strokeWidth={13} fill="none" />
-      <Path d={arc(cx, cy, rad + 12, 0, deg(9))} stroke={t.cool} strokeWidth={2.2} fill="none" strokeLinecap="round" />
-      <Path d={arc(cx, cy, rad + 12, deg(7), deg(9))} stroke={t.cool} strokeWidth={5} fill="none" strokeLinecap="round" />
-      <Path d={arc(cx, cy, rad, 0, deg(h))} stroke={t.hot} strokeWidth={13} fill="none" strokeLinecap="round" />
-      {Array.from({ length: 24 }, (_, i) => { const [x, y] = polar(cx, cy, deg(i), rad - 13); return <Circle key={i} cx={x} cy={y} r={i % 6 ? 0.8 : 1.6} fill={t.line} />; })}
-      <Path d="M112 37a11 11 0 1 0 9 17a9.5 9.5 0 0 1 -9 -17Z" transform="translate(-9 0)" fill={t.hot} />
-      <Rect x={48} y={174} width={42} height={16} rx={3} stroke={t.line} strokeWidth={1} fill="none" /><Rect x={91.5} y={179} width={2.4} height={6} fill={t.line} />
-      <Rect x={122} y={174} width={42} height={16} rx={3} stroke={t.line} strokeWidth={1} fill="none" /><Rect x={165.5} y={179} width={2.4} height={6} fill={t.line} />
-      {cells(am, 48, 174)}{cells(pm, 122, 174)}
+    <Over svg={<>
+      {Array.from({ length: 96 }, (_, i) => { const q = i / 4, on = q <= h, [x0, y0] = polar(cx, cy, deg(q), rad - (on ? 11 : i % 4 ? 4 : 8)), [x1, y1] = polar(cx, cy, deg(q), rad + (on ? 7 : 0)); return <Line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={on ? GOLD : WHITE} opacity={on ? 1 : 0.55} strokeWidth={on ? 2.6 : 0.9} strokeLinecap="round" />; })}
+      <Path d={arc(cx, cy, rad + 18, deg(7), deg(9))} stroke={WHITE} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      {bar(am, 330, 372)}{bar(pm, 462, 372)}
     </>}>
-      <T x={cx} y={67} w={90} a="center" s={17} c={t.ink}>{is(a.hours, { "4": "Under 5", "5": "5 to 6", "7": "7 to 8", "9": "9 or more" })}</T>
-      <T x={cx} y={90} w={90} a="center" s={8.4} c={t.soft}>hours a night</T>
-      <T x={172} y={127} w={42} s={7.8} c={t.cool}>7 to 9 suits most adults</T>
-      <T x={70} y={193} w={80} a="center" s={8.2} c={t.soft}>First thing</T>
-      <T x={144} y={193} w={80} a="center" s={8.2} c={t.soft}>At 3pm</T>
-    </Art>
+      <T x={cx} y={cy - 32} w={170} a="center" s={h > 9 || h < 5 ? 31 : 38}>{is(a.hours, { "4": "Under 5", "5": "5 to 6", "7": "7 to 8", "9": "9 or more" })}</T>
+      <T x={cx} y={cy + 20} w={130} a="center" s={10.5}>hours a night</T>
+      <T x={515} y={288} w={74} s={9}>7 to 9 suits most adults</T>
+      <T x={328} y={382} w={120} s={9.6}>{is(a.morning, { rested: "Rested on waking", slow: "Slow on waking", none: "Drained on waking" })}</T>
+      <T x={460} y={382} w={120} s={9.6}>{is(a.three, { fine: "Fine at 3pm", coffee: "A coffee by 3pm", fight: "Fading at 3pm" })}</T>
+    </Over>
   );
 }
 
-const FOODS = { veg: "#4CAF6D", meat: "#C4694A", carb: "#F1D9A0", fried: "#E8962E" };
-/** The last plate they told us about, beside one with more balance, and what was in the glass. */
-function Plate({ a, t }: P) {
-  const k = (String(a.plate) in FOODS ? a.plate : "carb") as keyof typeof FOODS;
-  const cx = 78, cy = 84, rad = 56, x2 = 172, y2 = 148, r2 = 32;
-  const drink = is(a.drink, { water: "#9ADCF2", tea: "#A8703F", sweet: "#F28C28" }, "#9ADCF2");
+/** The last plate as the outer ring, and a better balanced one inside it. */
+function Plate({ a }: P) {
+  const cx = 452, cy = 178, rad = 92, inner = 66;
+  const drink = is(a.drink, { water: "Water", tea: "Tea or coffee", sweet: "Juice, malt or a soft drink" });
   return (
-    <Art svg={<>
-      <Circle cx={cx} cy={cy} r={72} fill="#ffffff" stroke={t.line} strokeWidth={0.8} />
-      <Circle cx={cx} cy={cy} r={rad + 4} fill="#eef3f1" />
-      <Path d={slice(cx, cy, rad, -20, 225)} fill={FOODS[k]} />
-      <Path d={slice(cx, cy, rad, 231, 334)} fill="#d5dfdc" />
-      {k === "carb" || k === "veg" ? Array.from({ length: 26 }, (_, i) => { const [x, y] = polar(cx, cy, -8 + ((i * 47) % 222), 13 + ((i * 17) % 38)); return <Ellipse key={i} cx={x} cy={y} rx={k === "veg" ? 3.6 : 2.6} ry={1.4} transform={`rotate(${i * 40} ${f(x)} ${f(y)})`} fill={k === "veg" ? "#2F8A50" : "#FFF6DF"} />; }) : null}
-      <Path d="M178 34h26l-4 42h-18Z" fill="#ffffff" stroke={t.line} strokeWidth={1} />
-      <Path d="M179.4 45h23.2l-3 29h-17.2Z" fill={drink} />
-      <Circle cx={x2} cy={y2} r={r2 + 8} fill="#ffffff" stroke={t.cool} strokeWidth={1.6} />
-      <Path d={slice(x2, y2, r2, 0, 178)} fill={FOODS.veg} />
-      <Path d={slice(x2, y2, r2, 182, 268)} fill={FOODS.meat} />
-      <Path d={slice(x2, y2, r2, 272, 358)} fill={FOODS.carb} />
+    <Over svg={<>
+      <Circle cx={cx} cy={cy} r={rad} stroke={WHITE} opacity={0.4} strokeWidth={1.2} fill="none" />
+      <Path d={arc(cx, cy, rad, 0, 236)} stroke={GOLD} strokeWidth={7} strokeLinecap="round" fill="none" />
+      <Path d={arc(cx, cy, inner, 3, 177)} stroke={MINT} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+      <Path d={arc(cx, cy, inner, 183, 267)} stroke={WHITE} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+      <Path d={arc(cx, cy, inner, 273, 357)} stroke={WHITE} opacity={0.6} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+      <Path d={`M362 306h18`} stroke={GOLD} strokeWidth={5} strokeLinecap="round" /><Path d="M362 346h18" stroke={MINT} strokeWidth={2.4} strokeLinecap="round" />
     </>}>
-      <T x={62} y={161} w={130} a="center" s={9} c={t.ink} b>Your last plate</T>
-      <T x={62} y={173} w={118} a="center" s={8.2} c={t.soft}>{`Mostly ${is(k, { veg: "vegetables or beans", meat: "meat or fish", carb: "rice, bread or swallow", fried: "fried or packaged food" })}`}</T>
-      <T x={191} y={81} w={54} a="center" s={8.2} c={t.soft}>{is(a.drink, { water: "Water", tea: "Tea or coffee", sweet: "Juice, malt or soft drink" })}</T>
-      <T x={x2} y={192} w={84} a="center" s={8.2} c={t.ink}>More balance</T>
-    </Art>
+      <T x={cx + 9} y={cy - 8} w={50} s={9.4} c={MINT}>Vegetables{"\n"}half</T>
+      <T x={cx - 8} y={cy + 16} w={48} a="right" s={9.4}>Protein</T>
+      <T x={cx - 8} y={cy - 30} w={48} a="right" s={9.4}>Rice or{"\n"}swallow</T>
+      <T x={390} y={299} w={180} s={10.4}>{`Your last plate, mostly ${is(a.plate, { veg: "vegetables or beans", meat: "meat or fish", carb: "rice, bread or swallow", fried: "fried or packaged food" })}`}</T>
+      <T x={390} y={339} w={180} s={10.4}>A plate with more balance</T>
+      <T x={390} y={372} w={180} s={10.4}>{`You drank ${drink.toLowerCase()} with it.`}</T>
+    </Over>
   );
 }
 
-/** Three flights of stairs, and how far they told us they get. */
-function Stairs({ a, t }: P) {
-  const n = 12, sx = 14, sy = 12.4, x0 = 8, y0 = 186;
+/** Three floors, with the part they told us they get up in gold. */
+function Stairs({ a }: P) {
+  const x0 = 346, y0 = 352, sx = 17, sy = 20.5, n = 12;
   const done = a.stairs === "chat" || a.stairs === "breath" ? n : a.stairs === "rest" ? 6 : 0;
-  const px = x0 + (done ? done * sx - 7 : 0) + (done ? 0 : 6), py = y0 - done * sy;
-  const say = is(a.stairs, { chat: "You're here, still chatting", breath: "You're here, a bit breathless", rest: "You stop here for a rest", down: "You'd rather they came down" });
-  const who = (x: number, y: number, c: string) => <G><Circle cx={x} cy={y - 24} r={5} fill={c} /><Path d={`M${x} ${y - 17}v10M${x} ${y - 7}l-4 7M${x} ${y - 7}l4 7M${x - 5} ${y - 11}l5 -4l5 4`} stroke={c} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" fill="none" /></G>;
+  const run = (from: number, to: number) => `M${x0 + from * sx} ${f(y0 - from * sy)}` + Array.from({ length: to - from }, () => `v${-sy}h${sx}`).join("");
+  const mx = x0 + done * sx, my = y0 - done * sy;
   return (
-    <Art svg={<>
-      {Array.from({ length: n }, (_, i) => <Rect key={i} x={x0 + i * sx} y={y0 - (i + 1) * sy} width={sx + 0.3} height={(i + 1) * sy} fill={i < done ? t.cool : t.faint} opacity={i < done ? 0.35 + (i / n) * 0.65 : 1} />)}
-      <Rect x={x0 + n * sx} y={y0 - n * sy} width={30} height={n * sy} fill={done === n ? t.cool : t.faint} />
-      {[4, 8].map((i) => <Line key={i} x1={x0 + i * sx} y1={y0 - i * sy} x2={x0 + i * sx} y2={y0} stroke={t.bg} strokeWidth={1.6} />)}
-      {who(x0 + n * sx + 16, y0 - n * sy, t.soft)}
-      {who(px, py, t.hot)}
-      {a.stairs === "breath" || a.stairs === "rest" ? <Path d={`M${f(px - 11)} ${f(py - 30)}q-4 -4 0 -8M${f(px - 17)} ${f(py - 28)}q-7 -7 0 -14`} stroke={t.hot} strokeWidth={1.5} strokeLinecap="round" fill="none" /> : null}
-      <Line x1={0} y1={y0} x2={W} y2={y0} stroke={t.line} strokeWidth={1} />
+    <Over svg={<>
+      <Path d={run(done, n)} stroke={WHITE} opacity={0.6} strokeWidth={1.4} fill="none" strokeLinejoin="round" />
+      {done ? <Path d={run(0, done)} stroke={GOLD} strokeWidth={3.2} fill="none" strokeLinejoin="round" strokeLinecap="round" /> : null}
+      {[4, 8, 12].map((i) => <Path key={i} d={`M${x0 + i * sx + 6} ${f(y0 - i * sy)}H568`} stroke={WHITE} opacity={0.35} strokeWidth={0.8} strokeDasharray="1.5 3" />)}
+      <Circle cx={mx} cy={my} r={13} fill={GOLD} opacity={0.28} /><Circle cx={mx} cy={my} r={5.5} fill={GOLD} />
     </>}>
-      <T x={0} y={2} w={138} s={9.4} c={t.hot} b>{say}</T>
-      <T x={0} y={16} w={112} s={8.2} c={t.soft}>{chestTight(a) ? "Leave the stairs alone until a doctor has seen you" : "Three flights, no lift, a friend at the top"}</T>
-      {[1, 2, 3].map((i) => <T key={i} x={x0 + (i * 4 - 2) * sx} y={191} w={56} a="center" s={8.2} c={t.soft}>{`Floor ${i}`}</T>)}
-    </Art>
+      {[1, 2, 3].map((i) => <T key={i} x={568} y={y0 - i * 4 * sy + (i === 3 && done === n ? 14 : 4)} w={60} a="right" s={9.4}>{`Floor ${i}`}</T>)}
+      <T x={568} y={y0 + 16} w={230} a="right" s={12.5} c={GOLD} b>{is(a.stairs, { chat: "You get to the top still chatting", breath: "You get to the top a bit breathless", rest: "You stop halfway for a rest", down: "You'd rather they came down" })}</T>
+    </Over>
   );
 }
 
 /** How muscle tends to change through life, used and unused, with their own age marked. */
-function Muscle({ r, t }: P) {
-  const x = (age: number) => 8 + ((age - 18) / 72) * 198;
-  const keep = (age: number) => (age < 32 ? 62 - 15.4 * Math.sin(((age - 18) / 28) * Math.PI) : 46.6 + Math.pow((age - 32) / 58, 1.5) * 42);
-  const lose = (age: number) => (age < 32 ? keep(age) : 46.6 + Math.pow((age - 32) / 58, 1.15) * 112);
+function Muscle({ r }: P) {
+  const L = 326, R = 566, base = 338, x = (age: number) => L + ((age - 18) / 72) * (R - L);
+  const keep = (n: number) => (n < 32 ? 128 - 26 * Math.sin(((n - 18) / 28) * Math.PI) : 102 + Math.pow((n - 32) / 58, 1.5) * 78);
+  const lose = (n: number) => (n < 32 ? keep(n) : 102 + Math.pow((n - 32) / 58, 1.15) * 205);
   const pts = (g: (n: number) => number) => Array.from({ length: 37 }, (_, i) => 18 + i * 2).map((n) => `${f(x(n))} ${f(g(n))}`);
-  const base = 172, me = Math.min(90, r.age), mx = x(me), left = mx > 120;
+  const me = Math.min(90, r.age), mx = x(me), left = mx > 470;
   return (
-    <Art svg={<>
-      <Path d={`M${pts(keep).join("L")}L${x(90)} ${base}L${x(18)} ${base}Z`} fill={t.cool} opacity={0.42} />
-      <Path d={`M${pts(lose).join("L")}L${x(90)} ${base}L${x(18)} ${base}Z`} fill={t.cool} opacity={0.5} />
-      <Path d={`M${pts(keep).join("L")}`} stroke={t.cool} strokeWidth={2.6} fill="none" strokeLinecap="round" />
-      <Path d={`M${pts(lose).join("L")}`} stroke={t.ink} strokeWidth={1.4} strokeDasharray="4 3" fill="none" />
-      <Line x1={mx} y1={26} x2={mx} y2={base} stroke={t.hot} strokeWidth={1.6} />
-      <Circle cx={mx} cy={keep(me)} r={5.5} fill={t.hot} stroke={t.bg} strokeWidth={2} />
-      <Line x1={0} y1={base} x2={W} y2={base} stroke={t.line} strokeWidth={1} />
+    <Over svg={<>
+      {Array.from({ length: 37 }, (_, i) => 18 + i * 2).map((n) => <Line key={n} x1={x(n)} y1={keep(n)} x2={x(n)} y2={lose(n) + 0.1} stroke={MINT} opacity={0.5} strokeWidth={0.8} />)}
+      <Path d={`M${pts(keep).join("L")}`} stroke={WHITE} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      <Path d={`M${pts(lose).join("L")}`} stroke={WHITE} opacity={0.75} strokeWidth={1.3} strokeDasharray="3 4" fill="none" />
+      <Line x1={L} y1={base} x2={R} y2={base} stroke={WHITE} opacity={0.5} strokeWidth={0.8} />
+      <Line x1={mx} y1={keep(me)} x2={mx} y2={base} stroke={GOLD} strokeWidth={1.3} />
+      <Circle cx={mx} cy={keep(me)} r={13} fill={GOLD} opacity={0.28} /><Circle cx={mx} cy={keep(me)} r={5.5} fill={GOLD} />
     </>}>
-      <T x={left ? mx + 3 : mx - 3} y={9} w={110} a={left ? "right" : "left"} s={9.4} c={t.hot} b>{`You, at ${r.age}`}</T>
-      {me < 62 ? <T x={206} y={54} w={80} a="right" s={8.4} c={t.ink}>If you use it</T> : <T x={x(38)} y={30} w={70} a="center" s={8.4} c={t.ink}>If you use it</T>}
-      <T x={x(me > 30 && me < 48 ? 58 : 38)} y={148} w={70} a="center" s={8.4} c={t.ink}>If you don&apos;t</T>
-      {[20, 40, 60, 80].map((n) => <T key={n} x={x(n)} y={176} w={30} a="center" s={8.2} c={t.soft}>{n}</T>)}
-      <T x={107} y={191} w={210} a="center" s={8.2} c={t.soft}>How muscle tends to change with age. A sketch, not a reading of yours.</T>
-    </Art>
+      <T x={left ? mx + 12 : mx - 6} y={me < 32 ? 60 : keep(me) - 42} w={140} a={left ? "right" : "left"} s={15} c={GOLD} b>{`You, ${r.age}`}</T>
+      {me < 66 ? <T x={R} y={118} w={76} a="right" s={9.6}>If you use it</T> : <T x={x(36)} y={76} w={80} a="center" s={9.6}>If you use it</T>}
+      <T x={me > 29 && me < 62 ? x(63) : x(46)} y={me > 29 && me < 62 ? 266 : 236} w={80} a={me > 29 && me < 62 ? "center" : "right"} s={9.6}>If you don&apos;t</T>
+      {[20, 40, 60, 80].map((n) => <T key={n} x={x(n)} y={base + 7} w={40} a="center" s={9.4}>{n}</T>)}
+      <T x={L} y={base + 30} w={240} s={9.2} c="#dbe7e4">How muscle tends to change with age. A sketch, not a reading of yours.</T>
+    </Over>
   );
 }
 
-const LUNG = "M-6 22C-14 6 -30 2 -38 22C-50 48 -56 82 -52 98C-49 108 -36 104 -24 98C-10 92 -6 88 -6 76Z";
-/** Lungs that show smoke or clear air, and a week of nights with the drinking ones filled in. */
-function Habits({ a, t }: P) {
+/** A week of nights, the drinking ones in gold, under what happens after a last cigarette. */
+function Habits({ a }: P) {
   const smokes = a.smoke === "daily" || a.smoke === "some", line = smokes || a.smoke === "past";
-  const nights = a.alcohol === "0" ? 0 : Number(is(a.nights, { "1": "1", "2": "3", "4": "5" }, "1"));
-  const cx = line ? 58 : 107, scale = line ? 1 : 1.06, dots = a.smoke === "daily" ? 26 : a.smoke === "some" ? 11 : 0;
-  const spots = Array.from({ length: dots }, (_, i) => { const s = i % 2 ? 1 : -1; return { x: cx + s * (16 + ((i * 7) % 24)), y: 40 + ((i * 13) % 56) }; });
-  const steps: [string, string][] = [["20 minutes", "Your heart rate settles"], ["A few weeks", "Blood flows better"], ["1 year", "Added heart risk is about half"]];
+  const n = a.alcohol === "0" ? 0 : Number(is(a.nights, { "1": "1", "2": "3", "4": "5" }, "1"));
+  const x = (i: number) => 60 + i * 79;
+  const marks: [number, string, string][] = [[42, "20 minutes", "Your heart rate settles"], [230, "A few weeks", "Your blood flows better"], [418, "One year", "Added heart risk is about half"]];
   return (
-    <Art svg={<>
-      <G transform={`translate(${cx} ${line ? 4 : 0}) scale(${scale})`}>
-        <Path d="M0 0V26M0 24L-12 40M0 24L12 40" stroke={t.line} strokeWidth={5} strokeLinecap="round" fill="none" />
-        <Path d={LUNG} fill={t.cool} opacity={smokes ? 0.55 : 1} />
-        <Path d={LUNG} transform="scale(-1 1)" fill={t.cool} opacity={smokes ? 0.55 : 1} />
-      </G>
-      {spots.map((s, i) => <Circle key={i} cx={s.x} cy={s.y} r={2 + (i % 3)} fill={t.dark ? "#0a2a26" : "#4b5a56"} opacity={0.75} />)}
-      {line ? <><Line x1={128} y1={24} x2={128} y2={92} stroke={t.line} strokeWidth={1.2} />{[24, 58, 92].map((y, i) => <Circle key={y} cx={128} cy={y} r={4} fill={a.smoke === "past" || i === 0 ? t.hot : t.cool} />)}</> : null}
+    <Over svg={<>
+      {line ? <><Line x1={42} y1={272} x2={553} y2={272} stroke={WHITE} opacity={0.55} strokeWidth={1} />{marks.map(([m]) => <Circle key={m} cx={m + 4} cy={272} r={4.6} fill={a.smoke === "past" ? GOLD : WHITE} />)}</> : null}
       {Array.from({ length: 7 }, (_, i) => {
-        const x = 8 + i * 29, on = i < nights, maybe = a.nights === "2" && i === 2 || a.nights === "4" && i === 4;
-        return <G key={i}><Path d={`M${x} 142h20l-3 13a7.4 7.4 0 0 1 -14 0Z`} fill={on ? t.hot : t.faint} opacity={maybe ? 0.45 : 1} /><Path d={`M${x + 10} 160v14M${x + 4} 175h12`} stroke={on ? t.hot : t.line} opacity={maybe ? 0.45 : 1} strokeWidth={1.6} strokeLinecap="round" /></G>;
+        const on = i < n, maybe = (a.nights === "2" && i === 2) || (a.nights === "4" && i === 4);
+        return on && !maybe ? <G key={i}><Circle cx={x(i)} cy={368} r={27} fill={GOLD} opacity={0.2} /><Circle cx={x(i)} cy={368} r={17} fill={GOLD} /></G>
+          : <Circle key={i} cx={x(i)} cy={368} r={17} stroke={maybe ? GOLD : WHITE} opacity={maybe ? 1 : 0.7} strokeDasharray={maybe ? "3 3" : undefined} strokeWidth={1.3} fill="none" />;
       })}
     </>}>
       {line ? <>
-        <T x={122} y={2} w={92} s={8.2} c={t.soft}>{a.smoke === "past" ? "Since you stopped" : "After your last one"}</T>
-        {steps.map(([n, d], i) => <T key={n} x={138} y={18 + i * 34} w={76} s={8.2} c={t.soft}><Text style={{ color: t.ink, fontWeight: 500 }}>{n}{"\n"}</Text>{d}</T>)}
-      </> : null}
-      <T x={cx} y={line ? 116 : 113} w={150} a="center" s={8.6} c={t.ink}>{is(a.smoke, { never: "Never smoked", past: "You stopped", some: "You smoke sometimes", daily: "You smoke every day" })}</T>
-      <T x={107} y={184} w={214} a="center" s={8.6} c={t.ink}>{a.alcohol === "0" ? "Seven nights, no alcohol" : is(a.nights, { "1": "A drink one night a week at most", "2": "A drink two or three nights a week", "4": "A drink four or more nights a week" })}</T>
-    </Art>
+        <T x={42} y={240} w={300} s={12.5} b>{a.smoke === "past" ? "What's happened since you stopped" : "What happens after your last one"}</T>
+        {marks.map(([m, t, d]) => <T key={t} x={m} y={284} w={150} s={9.8} c="#dbe7e4"><Text style={{ color: WHITE, fontWeight: 500 }}>{t}{"\n"}</Text>{d}</T>)}
+      </> : <T x={42} y={306} w={300} s={12.5} b>You&apos;ve never smoked</T>}
+      <T x={42} y={404} w={511} s={10.6}>{a.alcohol === "0" ? "Seven nights, and no alcohol" : `Your week. ${is(a.nights, { "1": "A drink on one night at most", "2": "A drink on two or three nights", "4": "A drink on four or more nights" })}`}</T>
+    </Over>
   );
 }
 
-/** What a worry does at night, the people around them, and what they're looking forward to. */
-function Mind({ a, t }: P) {
-  const cx = 104, cy = 108, n = a.people === "many" ? 5 : a.people === "few" ? 2 : 0;
-  const turns = Number(is(a.mind, { go: "0", round: "2.6", up: "5.2" }, "0"));
-  const spin = Array.from({ length: Math.round(turns * 24) + 1 }, (_, i) => { const [x, y] = polar(cx, cy, i * 15, 3 + (i / Math.max(1, turns * 24)) * 19); return `${f(x)} ${f(y)}`; });
-  const spots: [number, number][] = [[34, 66], [170, 134], [42, 152], [152, 172], [82, 34]];
-  const star = is(a.forward, { soon: "1", far: "0.62", none: "0" }), sx = a.forward === "soon" ? 160 : 190, sy = a.forward === "soon" ? 54 : 26, k = Number(star);
+/** The evening sky: them in the middle, the people they could call, and what they're looking forward to. */
+function Mind({ a }: P) {
+  const cx = 298, cy = 214, n = a.people === "many" ? 5 : a.people === "few" ? 2 : 0;
+  const waves = Number(is(a.mind, { go: "1", round: "3", up: "6" }, "1"));
+  const spots: [number, number][] = [[142, 128], [430, 292], [206, 316], [398, 92], [86, 262]];
+  const glow = (x: number, y: number, q: number, id: string) => <><Circle cx={x} cy={y} r={q * 4.5} fill={`url(#${id})`} /><Circle cx={x} cy={y} r={q} fill={id === "me" ? GOLD : WHITE} /></>;
+  const far = a.forward === "far", any = a.forward === "soon" || far;
   return (
-    <Art svg={<>
-      {[46, 72, 98].map((q) => <Circle key={q} cx={cx} cy={cy} r={q} stroke={t.faint} strokeWidth={1.2} fill="none" />)}
-      {spots.map(([x, y], i) => i < n
-        ? <G key={i}><Line x1={cx} y1={cy} x2={x} y2={y} stroke={t.cool} strokeWidth={1.8} /><Circle cx={x} cy={y} r={11} fill={t.cool} /><Circle cx={x} cy={y - 3} r={3.2} fill={t.bg} /><Path d={`M${x - 5.6} ${y + 6}a5.6 5.4 0 0 1 11.2 0Z`} fill={t.bg} /></G>
-        : <Circle key={i} cx={x} cy={y} r={n ? 0 : 9} stroke={t.line} strokeWidth={1.2} strokeDasharray="2.5 2.5" fill="none" />)}
-      <Circle cx={cx} cy={cy} r={29} fill={t.hot} />
-      {turns ? <Path d={`M${spin.join("L")}`} stroke={t.dark ? t.bg : "#fff"} strokeWidth={1.7} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : <Path d={`M${cx - 16} ${cy}q8 -9 16 0t16 0`} stroke={t.dark ? t.bg : "#fff"} strokeWidth={2.2} fill="none" strokeLinecap="round" />}
-      {k ? <Path d="M0 -17L4.4 -5.4L17 -5L7 2.8L10.6 15L0 7.8L-10.6 15L-7 2.8L-17 -5L-4.4 -5.4Z" transform={`translate(${sx} ${sy}) scale(${k})`} fill={t.hot} /> : null}
+    <Over svg={<>
+      <Defs>
+        <RadialGradient id="me" cx="0.5" cy="0.5" r="0.5"><Stop offset="0" stopColor={GOLD} stopOpacity={0.6} /><Stop offset="1" stopColor={GOLD} stopOpacity={0} /></RadialGradient>
+        <RadialGradient id="star" cx="0.5" cy="0.5" r="0.5"><Stop offset="0" stopColor={WHITE} stopOpacity={0.55} /><Stop offset="1" stopColor={WHITE} stopOpacity={0} /></RadialGradient>
+      </Defs>
+      {spots.slice(0, n).map(([x, y], i) => <Line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={WHITE} opacity={0.75} strokeWidth={0.9} />)}
+      {n === 5 ? <Path d="M142 128L86 262L206 316M398 92L430 292" stroke={WHITE} opacity={0.35} strokeWidth={0.7} fill="none" /> : null}
+      {Array.from({ length: waves }, (_, i) => <Circle key={i} cx={cx} cy={cy} r={20 + i * 8} stroke={GOLD} opacity={0.95 - i * 0.12} strokeWidth={1} fill="none" />)}
+      {spots.map(([x, y], i) => i < n ? <G key={i}>{glow(x, y, 5.5, "star")}</G> : n ? null : <Circle key={i} cx={x} cy={y} r={5} stroke={WHITE} opacity={0.7} strokeWidth={0.9} strokeDasharray="2 2.4" fill="none" />)}
+      {glow(cx, cy, 9, "me")}
+      {any ? <Path d="M0 -16L2.6 -2.6L16 0L2.6 2.6L0 16L-2.6 2.6L-16 0L-2.6 -2.6Z" transform={`translate(502 ${far ? 330 : 214}) scale(${far ? 0.7 : 1.15})`} fill={GOLD} /> : null}
     </>}>
-      <T x={cx} y={140} w={80} a="center" s={8.4} c={t.ink} b>You</T>
-      {k ? <T x={214} y={sy + 17} w={64} a="right" s={8} c={t.soft}>{a.forward === "soon" ? "Something good, soon" : "Something good, further off"}</T> : null}
-      <T x={107} y={192} w={214} a="center" s={8.6} c={t.ink}>{is(a.people, { many: "Three or more people you could call at 2am", few: "One or two people you could call at 2am", none: "One person is enough to start with" })}</T>
-      <T x={0} y={0} w={78} s={8} c={t.soft}>{is(a.mind, { go: "Worries let go", round: "Worries go round for a while", up: "Worries keep turning" })}</T>
-    </Art>
+      <T x={42} y={34} w={250} s={12.5} b>{is(a.people, { many: "Three or more people you could call at 2am", few: "One or two people you could call at 2am", none: "One person is enough to start with" })}</T>
+      <T x={cx} y={cy + 24 + waves * 8} w={170} a="center" s={10} c={GOLD}>{is(a.mind, { go: "You let a worry go", round: "A worry goes round for a while", up: "A worry keeps you up" })}</T>
+      {any ? <T x={502} y={far ? 346 : 238} w={130} a="center" s={10} c={GOLD}>{far ? "Something good, further off" : "Something good, soon"}</T> : null}
+    </Over>
   );
 }
 
-/** The string test: half their height, against their waist, seen from above. */
-function Waist({ a, t }: P) {
-  const cx = 107, cy = 82, rx = 82, ry = 56, k = String(a.string);
+/** The string test: half their height as a gold line, round a waist seen from above. */
+function Waist({ a }: P) {
+  const cx = 442, cy = 186, rx = 96, ry = 66, k = String(a.string), tested = k === "room" || k === "just" || k === "no";
   const pt = (deg: number, q = 0) => { const v = (deg * Math.PI) / 180; return `${f(cx + (rx + q) * Math.sin(v))} ${f(cy + (ry + q) * Math.cos(v))}`; };
-  const [from, to] = k === "no" ? [26, 334] : [4, 356];
-  const run = Array.from({ length: 73 }, (_, i) => pt(from + ((to - from) * i) / 72, 9));
-  const tested = k === "room" || k === "just" || k === "no";
+  const [from, to] = k === "no" ? [25, 335] : [3, 357];
   return (
-    <Art svg={<>
-      <Ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={t.cool} opacity={t.dark ? 0.32 : 0.36} />
-      <Ellipse cx={cx} cy={cy - 2} rx={rx - 21} ry={ry - 18} fill={t.cool} opacity={0.45} />
-      <Path d={`M${run.join("L")}`} stroke={t.hot} strokeWidth={3.4} strokeDasharray={tested ? undefined : "6 6"} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {k === "room" ? <Path d={`M${pt(4, 9)}q14 10 30 4M${pt(356, 9)}q-16 12 -34 2`} stroke={t.hot} strokeWidth={3.4} fill="none" strokeLinecap="round" /> : null}
-      {k === "no" ? <Path d={`M${cx - 30} 155h60M${cx - 30} 151v8M${cx + 30} 151v8`} stroke={t.soft} strokeWidth={1} fill="none" /> : null}
+    <Over svg={<>
+      {[0, -14, -28, -42].map((q, i) => <Path key={q} d={`M${Array.from({ length: 61 }, (_, j) => pt(j * 6, q)).join("L")}Z`} stroke={WHITE} opacity={0.8 - i * 0.18} strokeWidth={0.9} fill="none" />)}
+      <Path d={`M${Array.from({ length: 73 }, (_, i) => pt(from + ((to - from) * i) / 72, 14)).join("L")}`} stroke={GOLD} strokeWidth={3.6} strokeDasharray={tested ? undefined : "5 7"} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {k === "room" ? <Path d={`M${pt(3, 14)}q20 14 42 2M${pt(357, 14)}q-22 18 -46 4`} stroke={GOLD} strokeWidth={3.6} fill="none" strokeLinecap="round" /> : null}
     </>}>
-      <T x={cx} y={67} w={104} a="center" s={13} c={t.ink}>Your waist</T>
-      <T x={cx} y={85} w={100} a="center" s={8.4} c={t.soft}>seen from above</T>
-      <T x={cx} y={163} w={200} a="center" s={9.4} c={t.hot} b>{is(k, { room: "The string goes round, with some left", just: "The string just meets", no: "The string doesn't meet" }, "Try it with a piece of string")}</T>
-      <T x={cx} y={177} w={196} a="center" s={8.3} c={t.soft}>{tested ? "The string is half your height. A waist smaller than that is a good sign for blood sugar." : "Cut it as long as you're tall, fold it in half and see if it goes round your waist. It's better if it does."}</T>
-    </Art>
+      <T x={cx} y={cy - 8} w={90} a="center" s={11}>Your waist</T>
+      <T x={cx} y={294} w={240} a="center" s={14} c={GOLD} b>{is(k, { room: "The string goes round, with some left", just: "The string just meets", no: "The string doesn't meet" }, "Try it with a piece of string")}</T>
+      <T x={cx} y={320} w={214} a="center" s={10}>{tested ? "The string is half your height. A waist smaller than that is a good sign for blood sugar." : "Cut it as long as you're tall, fold it in half, and see if it goes round your waist. It's better if it does."}</T>
+    </Over>
   );
 }
 
 export const DRAWING: Record<AreaKey, (p: P) => ReactNode> = { energy: Sleep, food: Plate, heart: Stairs, strength: Muscle, habits: Habits, mind: Mind, sugar: Waist };
+/** The photograph behind each drawing. Women see women and men see men. */
+export const photoFor = (key: AreaKey, a: Answers, sex: "f" | "m") =>
+  key === "food" ? `food-${is(a.plate, { veg: "veg", meat: "meat", fried: "fried" }, "carb")}` : key === "mind" || key === "sugar" ? key : `${key}-${sex}`;
 
-/** A body with the places they told us about lit up. The outline and organs are those of the check: BodyMap.tsx. */
-const ORGANS: Record<string, string> = {
-  head: "M174 17c-7-5-15-2-17 4-8 1-11 9-8 15-4 6 0 14 7 15 3 6 12 7 18 3 6 4 15 3 18-3 7-1 11-9 7-15 3-6 0-14-8-15-2-6-10-9-17-4z",
-  throat: "M170 84h10v22h-10z",
-  lungs: "M165 130c-6-9-15-8-21 1-9 13-14 34-13 51 0 8 6 10 13 7l16-7c5-2 7-6 7-12zM185 130c6-9 15-8 21 1 9 13 14 34 13 51 0 8-6 10-13 7l-10-5c-7-3-11-7-11-14z",
-  heart: "M176 156c6-7 17-3 17 7 0 11-11 17-17 23-6-6-15-12-15-23 0-10 10-14 15-7z",
-  stomach: "M192 197c5 1 7 5 8 9 13-5 24 3 22 15-2 13-15 20-29 17-8-2-12-7-13-13 9 0 13-5 13-12z",
-  liver: "M130 200c14-9 34-10 50-5 5 2 5 7 0 10-13 8-26 19-41 21-10 1-14-19-9-26z",
-  kidneys: "M126 238c9-5 15 2 12 11-3 8 0 13-4 19-6 7-14 0-14-12 0-8 1-15 6-18zM224 246c-9-5-15 2-12 11 3 8 0 13 4 19 6 7 14 0 14-12 0-8-1-15-6-18z",
-  bladder: "M175 312c13-3 23 5 21 17-2 11-11 17-21 17s-19-6-21-17c-2-12 8-20 21-17z",
-};
-const GUT = "M150 249h48a7 7 0 0 1 0 14h-44a7 7 0 0 0 0 14h40a7 7 0 0 1 0 14h-22";
-const JOINTS = [[94, 142, 11], [256, 142, 11], [73, 224, 9], [277, 224, 9]];
-const OUTLINE = "M175 4c26 0 40 19 40 44 0 20-9 36-21 43v12c2 9 14 13 32 18 27 7 40 20 45 46l24 128c3 15-3 23-12 25-10 2-17-4-20-17l-24-104 3 96c1 28 6 52 6 77H102c0-25 5-49 6-77l3-96-24 104c-3 13-10 19-20 17-9-2-15-10-12-25l24-128c5-26 18-39 45-46 18-5 30-9 32-18V91c-12-7-21-23-21-43 0-25 14-44 40-44z";
+/** A body made of points, with the places they told us about lit up. The points were made from BodyMap.tsx. */
 export function Body({ a, width }: { a: Answers; width: number }) {
   const on = list(a.body), all = on.includes("all"), skin = on.includes("skin");
-  const off = "#1f6259", hot = "#FFC247", c = (id: string) => (on.includes(id) || all ? hot : off);
   return (
     <Svg width={width} height={(width * 372) / 246} viewBox="52 0 246 372">
-      <Path d={OUTLINE} fill="#14504a" stroke={skin || all ? hot : "#2f7a70"} strokeWidth={skin || all ? 2.6 : 1} />
-      {Object.entries(ORGANS).map(([id, d]) => <Path key={id} d={d} fill={c(id)} />)}
-      <Path d={GUT} stroke={c("gut")} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      {JOINTS.map(([x, y, q]) => <Circle key={x} cx={x} cy={y} r={q} fill={c("joints")} />)}
-    </Svg>
-  );
-}
-
-/** What can be felt sits above the water. Most of what blood can show sits below it. */
-export function Iceberg({ w, h, water }: { w: number; h: number; water: number }) {
-  const m = w * 0.27;
-  return (
-    <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", top: 0, left: 0 }}>
-      <Rect x={0} y={0} width={w} height={h} fill="#cfe9e6" />
-      <Path d={`M${m - 62} ${water + 4}L${m - 34} ${water - 38}L${m - 12} ${water - 46}L${m + 8} ${water - 76}L${m + 34} ${water - 40}L${m + 66} ${water + 4}Z`} fill="#ffffff" />
-      <Path d={`M${m + 8} ${water - 76}L${m + 34} ${water - 40}L${m + 66} ${water + 4}L${m + 14} ${water + 4}L${m - 2} ${water - 34}Z`} fill="#e3f1ef" />
-      <Rect x={0} y={water} width={w} height={h - water} fill="#0b4a44" />
-      <Path d={`M${m - 74} ${water}L${m + 78} ${water}L${m + 122} ${water + 62}L${m + 96} ${water + 142}L${m + 40} ${water + 214}L${m - 6} ${water + 246}L${m - 58} ${water + 196}L${m - 112} ${water + 118}L${m - 104} ${water + 48}Z`} fill="#1d7a70" />
-      <Path d={`M${m + 78} ${water}L${m + 122} ${water + 62}L${m + 96} ${water + 142}L${m + 40} ${water + 214}L${m - 6} ${water + 246}L${m + 22} ${water + 120}L${m + 10} ${water}Z`} fill="#176a61" />
-      <Path d={`M0 ${water}${Array.from({ length: Math.ceil(w / 40) }, () => "q10 -5 20 0t20 0").join("")}`} stroke="#7FEFDC" strokeWidth={1.6} fill="none" />
+      {Object.entries(body as unknown as Record<string, [number, number][]>).map(([id, pts]) => {
+        const lit = all || on.includes(id) || (skin && (id === "edge" || id === "skin")), organ = id !== "edge" && id !== "skin";
+        return <Path key={id} d={pts.map(([x, y]) => dot(x, y, lit ? 2 : organ ? 1.45 : id === "edge" ? 1.15 : 0.8)).join("")} fill={lit ? GOLD : organ ? MINT : THIN} opacity={lit ? 1 : organ ? 0.55 : 0.6} />;
+      })}
     </Svg>
   );
 }
