@@ -8,17 +8,9 @@ import { site } from "@/lib/site";
 
 const { price, perDay } = NAIRA;
 
-/** The whole of Aurea in four lines, above the questions. */
-export const SHORT: [string, string][] = [
-  ["What it is", "A yearly health membership that finds problems early."],
-  ["What you do", "A ten-minute conversation and one blood draw."],
-  ["What you get", "Your results explained, a plan made for you, and a team to ask all year."],
-  ["What it costs", `${price} a year. That's about ${perDay} a day.`],
-];
-
 const How = (
   <ul>
-    <li><strong>You tell us about you.</strong> Your family, your habits and what&apos;s been on your mind.</li>
+    <li><strong>We talk for ten minutes.</strong> Your family, your habits and what&apos;s been on your mind.</li>
     <li><strong>We take one blood draw.</strong></li>
     <li><strong>We explain what we find,</strong> in plain words, after our clinical team has read it.</li>
     <li><strong>You get a plan.</strong> Two or three changes that would help you most.</li>
@@ -27,6 +19,8 @@ const How = (
 );
 
 const MemberGets = (
+  <>
+  <p>Your results explained, a plan made for you, and a team to ask all year.</p>
   <ul>
     <li><strong>Your full reading</strong>, chosen for you from {site.markerCount} biomarkers</li>
     <li><strong>Doctors, nutrition experts and specialists</strong> who read it together</li>
@@ -35,6 +29,7 @@ const MemberGets = (
     <li><strong>A second look</strong> where something needs checking again</li>
     <li><strong>Someone to ask</strong>, all year</li>
   </ul>
+  </>
 );
 
 const EarlyPlace = (
@@ -62,7 +57,7 @@ const Condition = "Often, yes, alongside the doctor treating you. We won't chang
 
 export const FAQ: [string, [string, ReactNode][]][] = [
   ["New here", [
-    ["What is Aurea, in plain words?", "A yearly health membership. We look closely at what's going on inside your body, explain it in plain words, and give you a plan with people to help you follow it.\nThe idea is simple: find problems while they're still small."],
+    ["What is Aurea, in plain words?", "A yearly health membership that finds health problems early.\nWe look closely at what's going on inside your body, explain it in plain words, and give you a plan with people to help you follow it."],
     ["How does it work?", How],
     ["Is it a hospital, an HMO or an app?", "None of them. A hospital treats you when you're sick. An HMO helps pay for that treatment. Aurea comes before both, so you find things early.\nYou'll see your results and your plan on your phone, but there are real people behind them."],
     ["How is it different from a full body check-up?", "A check-up usually ends with a printout. With Aurea, doctors and specialists read everything together, tell you what it means for you, and stay with you for the year to see if things are getting better."],

@@ -399,11 +399,6 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 
 /* Questions as cards */
 .faqs { background: var(--mist); }
-.faq-short { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 0 0 30px; }
-.faq-short > div { padding-top: 14px; border-top: 1px solid #b9c7c3; }
-.faq-short dt { font-size: 13.5px; color: var(--teal); }
-.faq-short dd { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink); }
-@media (max-width: 860px) { .faq-short { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 24px; } .faq-short > div { padding-top: 12px; } }
 .faq-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; align-items: start; }
 .faq-cards[hidden] { display: none; }
 .faq-cards > div { display: grid; gap: 12px; }
