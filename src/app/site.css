@@ -542,6 +542,8 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .day .seg { background: rgba(255, 255, 255, .14); }
 .day .link { color: #fff; }
 @media (min-width: 861px) { .day .kit-img { min-height: 460px; } }
+.see .ui-card { max-width: 380px; }
+@media (max-width: 860px) { .see .kit-img { aspect-ratio: 1; } }
 
 /* Biomarkers, one at a time */
 .lib-find { display: grid; gap: 8px; }

@@ -24,6 +24,17 @@ export const Reading = (
   </div>
 );
 
+/** What a son or daughter sees once a parent has agreed to share. */
+export const Shared = (
+  <div className="ui ui-card">
+    <div className="ui-row"><p className="ui-t">Mum</p><i>Sharing with you</i></div>
+    <ul className="ui-do">
+      <li><span>Heart</span><i>On track</i></li>
+      <li><span>Blood sugar</span><i>Rising a little. Plan already started</i></li>
+    </ul>
+  </div>
+);
+
 export const Plan = (
   <div className="ui ui-card">
     <p className="ui-t">This week, start here</p>

@@ -78,14 +78,15 @@ export const FAQ: [string, [string, ReactNode][]][] = [
     ["Can I pay for someone in Nigeria from here?", `Yes. A year is ${price}, which is about ${ABROAD.USD} or ${ABROAD.GBP}. Tell us who it's for, and if they say yes, our team takes it from there.`],
     ["I have the NHS, or insurance. Why would I need Aurea?", "Keep it. It's there for when you're unwell. Aurea looks before there's anything to complain about, and gives you a clear picture you can take to your own doctor."],
     ["Can I share my results with my doctor here?", "Yes. They're your results, so you can share them with anyone you like."],
-    ["How will I know how my parents are doing?", "They choose what you see. Many parents are happy to share, but it has to come from them. We'll never pass on their results without their yes."],
+    ["How will I know how my parents are doing?", "You'll see it for yourself. Once they agree to share, you can follow their results and their plan from where you are, and step in early if something starts to change."],
   ]],
   ["It's for my parents", [
+    ["How does Aurea help me look after them?", "You get to see what's happening in their health, wherever you are, instead of guessing from a phone call.\nWhen something starts to change, you know early and can act on it with them and our team, before it becomes a problem."],
     ["Can I arrange it for them?", <><p>Yes, wherever you are. You start it and pay for it, they say yes, and we look after them from there.</p><p><a className="link" href="/loved-ones">See Aurea for loved ones</a></p></>],
     ["They always say they're fine. How do I bring it up?", TheySayFine],
     ["What will they have to do?", "Very little: a ten-minute conversation and one blood draw. You, or someone they trust, can help them with it."],
     ["They already have a health condition. Can they join?", Condition],
-    ["Will I see their results?", "Only if they choose to share them with you. It helps to talk about that before they start."],
+    ["Will I see their results?", "Yes, once they say yes to sharing. They can say it when they join, so you see what's happening from the start. They can change it whenever they like."],
     ["What if you find something urgent?", "We'll tell them directly, explain what it means and how soon to see a doctor. If they've said we can, we'll tell you too."],
   ]],
   ["Price", [

@@ -1,6 +1,7 @@
 "use client";
 /* Aurea as a gift. Written for the person who pays, about the person they love. */
 import { useState } from "react";
+import { Shared } from "@/components/AppPanels";
 import { CurrencyPicker } from "@/components/CurrencyPicker";
 import { JoinSection } from "@/components/JoinSection";
 import { Logo } from "@/components/Logo";
@@ -15,7 +16,7 @@ const WHO = [
   { photo: "couple-gift", alt: "A man handing a woman a small gift beside a piano", position: "50% 30%", t: "Your other half", d: "You planned a long life together." },
   { photo: "away-call", alt: "A young professional on a video call outdoors", position: "45% 30%", t: "Your child abroad", d: "You can't cook for them from here." },
   { photo: "two-women", alt: "A young woman hugging an older woman, both smiling", position: "50% 25%", t: "The one who looks after everybody", d: "Except herself." },
-  { photo: "video-call", alt: "A woman smiling at a video call in her kitchen", position: "60% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
+  { photo: "sofa", alt: "A young man and woman laughing together on a sofa", position: "50% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
 ];
 
 const LASTS: [string, string, number][] = [
@@ -105,6 +106,18 @@ export function LovedOnesView() {
           </ul>
         </section>
 
+        <section className="kit see" aria-labelledby="see-h">
+          <div className="kit-img">
+            <Photo name="video-call" alt="A woman smiling at a video call in her kitchen" sizes="(max-width: 860px) 100vw, 50vw" position="60% 30%" />
+            {Shared}
+          </div>
+          <div className="kit-copy">
+            <h2 id="see-h" className="d2">See what&apos;s happening in your parents&apos; health, before it becomes a problem</h2>
+            <p className="lede">Follow their results and their plan from wherever you are. When something starts to change, you can act early, with our team beside you.</p>
+            <p className="body">They say yes to sharing first.</p>
+          </div>
+        </section>
+
         <section className="lasting" aria-labelledby="lasts-h">
           <div className="wrap sec split split-even">
             <div className="stack">
@@ -121,7 +134,7 @@ export function LovedOnesView() {
           <div className="kit-img"><Photo name="breakfast" alt="A family having breakfast together" sizes="(max-width: 860px) 100vw, 60vw" position="45% 50%" /></div>
           <div className="kit-copy">
             <h2 id="gift-how-h" className="d2">You start it. We look after them.</h2>
-            <p className="lede">Tell us who it&apos;s for. If they say yes, our team takes it from there. Their results stay theirs to share.</p>
+            <p className="lede">Tell us who it&apos;s for. If they say yes, our team takes it from there.</p>
             <div>
               <p className="price">{price} <small>for the whole year</small></p>
               <p className="body">Paid once. About {perDay} a day.</p>
@@ -142,7 +155,7 @@ export function LovedOnesView() {
           items={[
             ["I live abroad. Can I buy it for someone at home?", "Yes. The price is shown in naira, dollars and pounds, so you'll know what to expect. We'll confirm that we can look after them where they live before you pay."],
             ["What if they don't like doctors, or don't want to know?", "That's very common, and it's usually worry rather than stubbornness. It helps to give Aurea as something for the years ahead, not because you think something is wrong.\nWe'll take it at their pace, explain everything in plain words, and never use fear to push them."],
-            ["Will I see their results?", "Only if they want you to. They can share everything, just their plan, or nothing at all, and they can change their mind whenever they like."],
+            ["Will I see their results?", "Yes, once they say yes to sharing. Then you can see what's happening and act early if something starts to change. They can share everything or just their plan, and change their mind whenever they like."],
             ["Can I keep it as a surprise?", "Yes. Ask for the place in your own name, choose who it's for, and tell us it's a surprise when we write to you. We won't contact them until you say so."],
             ["What if you find something serious?", "We'll tell them first, privately and plainly, explain how soon to see a doctor, and give them a clear summary to take along. If they've chosen to share with you, you'll be able to help."],
             ["Can I give it to more than one person?", "Yes. Many families start with both parents. Write to hello@aurealife.co and we'll arrange their places together."],
