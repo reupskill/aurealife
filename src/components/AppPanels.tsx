@@ -34,9 +34,9 @@ export const Plan = (
   </div>
 );
 
-const trend = (end: string) => (
+export const Trend = ({ name, end }: { name: string; end: string }) => (
   <div className="ui ui-card">
-    <div className="ui-row"><p className="ui-t">Vitamin D</p><i>Back on track</i></div>
+    <div className="ui-row"><p className="ui-t">{name}</p><i>Back on track</i></div>
     <svg viewBox="0 0 260 74" role="img" aria-label="A line rising from low on day 1 into the healthy range at the end">
       <rect x="0" y="6" width="260" height="28" rx="6" fill="#dcefe9" />
       <path d="M10 64 C70 62 96 46 130 38 S210 22 248 18" fill="none" stroke="#0b5d55" strokeWidth="3" strokeLinecap="round" />
@@ -47,23 +47,11 @@ const trend = (end: string) => (
   </div>
 );
 
-export const Progress = trend("Month 12");
-export const HalfYear = trend("Month 6");
+export const Progress = <Trend name="Vitamin D" end="Month 12" />;
 
 export const Chat = (
   <div className="ui ui-chat">
     <p className="me">Can I have coffee before my next reading?</p>
     <p>Just water that morning. Coffee after is fine.</p>
-  </div>
-);
-
-export const Review = (
-  <div className="ui ui-card">
-    <p className="ui-t">Your year, side by side</p>
-    <ul className="ui-do ui-then">
-      <li><span>Vitamin D</span><i>Low</i><i className="ok">On track</i></li>
-      <li><span>Iron stores</span><i>Low</i><i className="ok">On track</i></li>
-      <li><span>Blood sugar</span><i>Rising</i><i className="ok">Steady</i></li>
-    </ul>
   </div>
 );

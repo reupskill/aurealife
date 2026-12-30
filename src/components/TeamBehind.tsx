@@ -9,9 +9,9 @@ const WHEN = ["Week 1", "Month 1", "Month 3", "Month 6"];
    Never promise a result: the last line is what they're working towards. */
 const PLAN: { gain: string; how: string; from: number; to: number }[] = [
   { gain: "You know why", how: "Low iron and short sleep. No more guessing.", from: 1, to: 4 },
-  { gain: "You know what to do", how: "Meals you already like, and a bedtime that fits your day.", from: 1, to: 5 },
+  { gain: "You know what to do", how: "Habits and a lifestyle that fit you: how you eat, move, rest and handle stress.", from: 1, to: 5 },
   { gain: "You're not doing it alone", how: "Message your team whenever you're stuck.", from: 2, to: 5 },
-  { gain: "You see if it's working", how: "We check your iron again.", from: 3, to: 5 },
+  { gain: "You see if it's working", how: "We check your biomarkers again, next to your habits and lifestyle.", from: 3, to: 5 },
 ];
 
 export function TeamBehind() {

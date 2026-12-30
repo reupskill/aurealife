@@ -11,11 +11,11 @@ import { SiteNav } from "@/components/SiteNav";
 import { usePricing } from "@/lib/canvas";
 
 const WHO = [
-  { photo: "video-call", alt: "A woman smiling at a video call in her kitchen", position: "60% 40%", t: "Your parents", d: "“I'm fine” is all you ever hear on the phone.", big: true },
+  { photo: "pink-couple", alt: "An older man kissing his wife on the forehead", position: "50% 32%", t: "Your parents", d: "“I'm fine” is all you ever hear on the phone.", big: true },
   { photo: "couple-gift", alt: "A man handing a woman a small gift beside a piano", position: "50% 30%", t: "Your other half", d: "You planned a long life together." },
   { photo: "away-call", alt: "A young professional on a video call outdoors", position: "45% 30%", t: "Your child abroad", d: "You can't cook for them from here." },
-  { photo: "mother-daughter", alt: "A mother and daughter holding each other on a beach", position: "50% 60%", t: "The one who looks after everybody", d: "Except herself." },
-  { photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
+  { photo: "two-women", alt: "A young woman hugging an older woman, both smiling", position: "50% 25%", t: "The one who looks after everybody", d: "Except herself." },
+  { photo: "video-call", alt: "A woman smiling at a video call in her kitchen", position: "60% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
 ];
 
 const LASTS: [string, string, number][] = [

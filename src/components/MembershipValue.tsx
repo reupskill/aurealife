@@ -76,7 +76,7 @@ const TILES: { t: string; d: string; cls: string; photo?: string; alt?: string; 
   { t: "Someone to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
   { t: "Your past results", d: "", cls: "bn-mint", ui: Papers },
   { t: "Your watch or ring", d: "", cls: "bn-wide bn-pine", ui: Wave },
-  { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 30%" },
+  { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "garden-family", alt: "A family of four taking a photo together in a garden", position: "50% 35%" },
 ];
 
 /** Everything a year includes, each part with its own picture. */
