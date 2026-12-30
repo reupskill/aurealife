@@ -4,11 +4,13 @@
 import { Backgrounds } from "./Backgrounds";
 import { Photo } from "./Photo";
 
-const PLAN: [string, string][] = [
-  ["Walk for 20 minutes after dinner", "Doctor"],
-  ["Oily fish, twice a week", "Nutrition expert"],
-  ["A closer look at your heart", "Heart specialist"],
-  ["Look again in six months", "Your whole team"],
+const WHEN = ["Week 1", "Month 1", "Month 3", "Month 6"];
+/* What to do, who is behind it, and the columns it runs across. The last ones are ours to do, not the member's. */
+const PLAN: { what: string; who: string; from: number; to: number; ours?: boolean }[] = [
+  { what: "Iron-rich meals", who: "Nutrition expert", from: 1, to: 4 },
+  { what: "Asleep by 10:30", who: "Clinical team", from: 1, to: 5 },
+  { what: "Strength, twice a week", who: "Doctor", from: 2, to: 5 },
+  { what: "We check your iron again", who: "Clinical team", from: 3, to: 5, ours: true },
 ];
 
 export function TeamBehind() {
@@ -23,10 +25,20 @@ export function TeamBehind() {
             </div>
           </div>
           <div className="team-talk">
-            <h3 className="d3">Your plan could look like this</h3>
-            <ul>
-              {PLAN.map(([what, who]) => <li key={what}><strong>{what}</strong>{who}</li>)}
-            </ul>
+            <div className="plan-goal">
+              <h3 className="d3">You want more energy</h3>
+              <p className="body">We found low iron and short sleep. So this is your plan.</p>
+            </div>
+            <div className="plan">
+              <div className="plan-when" aria-hidden="true">{WHEN.map((w) => <span key={w}>{w}</span>)}</div>
+              <ul>
+                {PLAN.map((r) => (
+                  <li key={r.what} className={r.ours ? "ours" : undefined} style={{ gridColumn: `${r.from} / ${r.to}` }}>
+                    <strong>{r.what}</strong>{r.who}<span className="sr-only">, from {WHEN[r.from - 1].toLowerCase()}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <Backgrounds />

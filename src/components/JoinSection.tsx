@@ -67,7 +67,6 @@ export function JoinSection({ source, relation = "me" }: { source: string; relat
               <input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
               <button type="submit" className="btn" disabled={busy}>{busy ? "Sending…" : "Join the waitlist"}</button>
               {error ? <p role="alert" className="ck-err">{error}</p> : null}
-              <p className="fine">Free to join. <a href="/privacy" className="inv-pn">Privacy Notice</a></p>
             </form>
           )}
         </div>
