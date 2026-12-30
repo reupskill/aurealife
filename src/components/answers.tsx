@@ -75,9 +75,9 @@ export const FAQ: [string, [string, ReactNode][]][] = [
     ["What is Aurea, in plain words?", "A yearly health membership that finds health problems early.\nWe look closely at what's going on inside your body, explain it in plain words, and give you a plan with people to help you follow it."],
     ["How does it work?", How],
     ["Is it a hospital, an HMO or an app?", "None of them. A hospital treats you when you're sick. An HMO helps pay for that treatment. Aurea comes before both, so you find things early.\nYou'll see your results and your plan on your phone, but there are real people behind them."],
-    ["How is it different from a full body check-up?", "A check-up usually ends with a printout. With Aurea, doctors and specialists read everything together, tell you what it means for you, and stay with you for the year to see if things are getting better."],
+    ["How is it different from a full body check-up?", "A check-up usually ends with a printout. With Aurea, scientists, specialists and medical experts read everything together, tell you what it means for you, and stay with you for the year to see if things are getting better."],
     ["What do I get for the year?", MemberGets],
-    ["Who is behind it?", "Doctors, scientists, nutrition experts and specialists working from several countries. The company is Aurea Life Science Limited.\nJoining the waitlist is free, so you can ask us anything before you pay for anything."],
+    ["Who is behind it?", "A team of scientists, specialists and medical experts working from several countries. The company is Aurea Life Science Limited.\nJoining the waitlist is free, so you can ask us anything before you pay for anything."],
     ["What doesn't Aurea do?", "We don't handle emergencies, treat illness or sell medicines. If you feel seriously unwell, go to a hospital first. Don't wait for us."],
   ]],
   ["I'm in my 20s or 30s", [

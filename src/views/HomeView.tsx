@@ -25,7 +25,7 @@ export function HomeView() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1 className="d1">Know how your body is really doing</h1>
-            <p className="lede">We check more than 150 biomarkers. Then doctors, nutrition experts and specialists help you act on what we find, all year.</p>
+            <p className="lede">We check more than 150 biomarkers. Our team of scientists, specialists and medical experts then helps you act on what we find, all year.</p>
             <a href="#join" className="btn">Join the waitlist</a>
           </div>
         </div>

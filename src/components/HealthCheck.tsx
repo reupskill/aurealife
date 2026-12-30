@@ -388,7 +388,7 @@ function ReportView({ a, sent, setSent, share }: { a: Answers; sent: Sent; setSe
           <div className="rp-ours">
             <div><Photo name={kind.next} alt="" position={kind.nextAt} sizes="560px" /></div>
             <h2>You won&apos;t have to work it out alone</h2>
-            <p>We check more than 150 biomarkers to help find what&apos;s behind how you&apos;re feeling. Then doctors, nutrition experts and specialists make a plan with you, and we stay all year.</p>
+            <p>We check more than 150 biomarkers to help find what&apos;s behind how you&apos;re feeling. Our team of scientists, specialists and medical experts then makes a plan with you, and stays with you all year.</p>
             {sent.ok ? <p className="rp-on">You&apos;re on the waitlist. We&apos;ll let you know when it&apos;s your turn.</p> : null}
             <a href={talkHref()} className="btn" data-track="report_talk">Talk to us to find out more</a>
             {site.concierge.whatsapp ? null : <p className="fine">{site.concierge.email}</p>}
