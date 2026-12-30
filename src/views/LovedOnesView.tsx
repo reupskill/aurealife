@@ -101,12 +101,14 @@ export function LovedOnesView() {
           photo="garden-family"
           alt="A family of four taking a photo together in a garden"
           items={[
-            ["I live abroad. Can I buy it for someone at home?", "Yes. The price is shown in naira, dollars and pounds, so you'll know what to expect. We'll confirm that we can look after them where they live before you pay."],
-            ["What if they don't like doctors, or don't want to know?", "That's very common, and it's usually worry rather than stubbornness. It helps to give Aurea as something for the years ahead, not because you think something is wrong.\nWe'll take it at their pace, explain everything in plain words, and never use fear to push them."],
-            ["Will I see their results?", "Yes, once they say yes to sharing. Then you can see what's happening and act early if something starts to change. They can share everything or just their plan, and change their mind whenever they like."],
-            ["Can I keep it as a surprise?", "Yes. Ask for the place in your own name, choose who it's for, and tell us it's a surprise when we write to you. We won't contact them until you say so."],
-            ["What if you find something serious?", "We'll tell them first, privately and plainly, explain how soon to see a doctor, and give them a clear summary to take along. If they've chosen to share with you, you'll be able to help."],
-            ["Can I give it to more than one person?", "Yes. Many families start with both parents. Write to hello@aurealife.co and we'll arrange their places together."],
+            ["How does this help me look after them?", "You see what's happening in their health, instead of guessing from a phone call. When something starts to change, you can act on it early with them and our team, before it becomes a problem."],
+            ["What do they get for the year?", "A world-class team of scientists, specialists and medical experts looking after them. We get a full picture of their health from one blood draw, make a plan around their habits and lifestyle, and check their biomarkers again to see what's changed.\nThey can ask the team anything, any day of the year."],
+            ["What will they have to do?", "Have a ten-minute chat with us and give one blood sample, wherever is convenient for them or at one of our labs. You, or someone they trust, can help."],
+            ["I live abroad. Can I arrange it from here?", "Yes. You start it and pay for it from where you are, in naira, dollars or pounds. We'll confirm that we can look after them where they live before you pay."],
+            ["Will I see their results?", "Yes, once they agree to share them with you. You can follow their results and their plan through the year, and they can change what they share whenever they like."],
+            ["They always say they're fine. How do I bring it up?", "Tell them it's about the years you still want together, not because you think something is wrong. The promise card above is a good way to start.\nWe'll go at their pace and explain everything in plain words."],
+            ["What if you find something serious?", "Someone from our team tells them personally, explains what it means and helps them know what to do next. If they're sharing with you, you'll know too, so they don't have to face it alone."],
+            ["Can I give it to more than one person, or keep it a surprise?", "Yes to both. You can start with both parents, for example. For a surprise, ask for the place in your own name, and we won't contact them until you say so."],
           ]}
         />
       </main>

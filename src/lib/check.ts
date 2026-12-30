@@ -74,6 +74,7 @@ const CARE_STEPS: Step[] = BODY.map((b) => ({
 export const STEPS: Step[] = [
   { id: "name", part: "Hello", kind: "text", ask: "What should we call you?", help: "Your first name is perfect.", options: [], photo: { name: "headscarf", position: "50% 56%" },
     reply: (a) => `Lovely to meet you, ${nameOf(a)}. No right answers here, just honest ones.` },
+  { id: "sex", part: "Hello", kind: "pick", ask: "Are you female or male?", help: "Some things show up differently in women and men.", options: o(["f", "Female"], ["m", "Male"]), photo: { name: "headscarf", position: "50% 56%" } },
   { id: "month", part: "Hello", kind: "pick", ask: "How have you been this past month?", photo: { name: "headscarf", position: "50% 56%" },
     options: o(["well", "Really well"], ["fine", "Mostly fine"], ["notme", "Not quite myself"], ["bad", "Not good"]),
     reply: (a) => (a.month === "well" || a.month === "fine" ? "That's good to hear." : "Thank you for telling us. Let's take it gently.") },
@@ -81,7 +82,6 @@ export const STEPS: Step[] = [
     options: o(["tired", "I'm tired"], ["mood", "My mood"], ["sleep", "My sleep"], ["pain", "Aches or pain"], ["else", "Something else"]) },
   { id: "howlong", part: "Hello", kind: "pick", ask: "How long has it been going on?", when: (a) => a.month === "notme" || a.month === "bad", options: HOW_LONG, reply: () => "Thank you." },
   { id: "age", part: "Hello", kind: "number", ask: "How many birthdays have you had?", options: [], reply: (a) => joke(a, "That's a lot of cake.") },
-  { id: "sex", part: "Hello", kind: "pick", ask: "Were you recorded as female or male at birth?", help: "It helps us read your answers properly.", options: o(["f", "Female"], ["m", "Male"]) },
   { id: "pregnant", part: "Hello", kind: "pick", ask: "Are you pregnant, or were you in the last three months?", when: (a) => a.sex === "f", options: o(["no", "No"], ["yes", "Yes"]) },
   { id: "body", part: "Hello", kind: "body", ask: "Is any part of you asking for some care?", help: "Tap as many as you like.", options: BODY.map(({ id, label }) => ({ id, label })),
     reply: (a) => (parts(a).length ? "Thank you. We'll keep that in mind." : "That's good to hear.") },
