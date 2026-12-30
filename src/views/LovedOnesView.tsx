@@ -118,7 +118,7 @@ export function LovedOnesView() {
         </section>
 
         <section className="kit" aria-labelledby="gift-how-h">
-          <div className="kit-img"><Photo name="kit-open" alt="An open Aurea kit: a dark green box with a yellow guide and four labelled tubes" sizes="(max-width: 860px) 100vw, 60vw" position="45% 50%" /></div>
+          <div className="kit-img"><Photo name="breakfast" alt="A family having breakfast together" sizes="(max-width: 860px) 100vw, 60vw" position="45% 50%" /></div>
           <div className="kit-copy">
             <h2 id="gift-how-h" className="d2">You start it. We look after them.</h2>
             <p className="lede">Tell us who it&apos;s for. If they say yes, our team takes it from there. Their results stay theirs to share.</p>

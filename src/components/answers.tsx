@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { NAIRA } from "@/lib/canvas";
 import { site } from "@/lib/site";
 
-const { price, perDay, visit } = NAIRA;
+const { price, perDay } = NAIRA;
 
 const WhatIsAurea = "A yearly health membership that finds problems early and helps you act on them.\nWe choose your biomarkers, a team of doctors and specialists reads them together, and you get one clear plan with people to help you follow it.";
 
@@ -39,8 +39,7 @@ const MemberGets = (
 const WorthIt = (
   <>
     <p><strong>{price} for the whole year, paid once.</strong> About {perDay} a day.</p>
-    <p>One private consultation at a leading Lagos hospital costs about {visit}, before any tests. See one specialist a month and you&apos;ve spent {price} on visits alone.</p>
-    <p>Aurea brings doctors, nutrition experts, specialists, your reading, your plan and a year of support into that same amount.</p>
+    <p>Aurea brings doctors, nutrition experts, specialists, your reading, your plan and a year of support together.</p>
   </>
 );
 
@@ -74,7 +73,6 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ]],
   ["Price", [
     ["How much is it, and why is it worth it?", WorthIt],
-    ["Why do you compare it with seeing specialists?", `Because that's the real alternative. To cover your heart, kidneys and hormones, you'd book several visits at about ${visit} each, and pay for tests on top.`],
     ["Why is it yearly?", "One reading is a photograph. Your health is a film. A year is long enough to change something and see whether it worked."],
     ["Can I pay monthly?", `It's one payment for the year. We show the daily cost, about ${perDay}, so it's easy to weigh up.`],
     ["Does it cover treatment, medicines or hospital care?", "No. If you need treatment, that's with your own doctor or hospital, and we'll help you arrive prepared."],
@@ -93,6 +91,6 @@ export const FAQ: [string, [string, ReactNode][]][] = [
     ["How long will I wait?", `Expect ${site.freeWait}. ${site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have joined, and we only open a place when our doctors and specialists are free to look after you.`],
     ...(site.earlyPlace ? [["Can I start sooner?", EarlyPlace] as [string, ReactNode]] : []),
     ["What happens after I join the waitlist?", "You'll get an email to confirm your address. If you joined through the Healthy Years Check, you're already in.\nAfter that, we only write when there's something useful to say."],
-    ["What will I need to do in the first few weeks?", "Very little. A ten-minute conversation, and a kit with a short guide in plain words."],
+    ["What will I need to do in the first few weeks?", "Very little. A ten-minute conversation and one blood draw."],
   ]],
 ];

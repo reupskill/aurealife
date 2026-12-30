@@ -5,7 +5,7 @@ import { Chat, HalfYear, Plan, Reading, Review } from "./AppPanels";
 import { Photo } from "./Photo";
 
 const YEAR: { when: string; photo?: string; alt?: string; position?: string; ui?: ReactNode; title: string; text: string }[] = [
-  { when: "Day 1", photo: "kit-box", alt: "The dark green Aurea kit box beside one labelled tube", position: "42% 50%", title: "Welcome", text: "Ten minutes about you, and your kit." },
+  { when: "Day 1", photo: "one-tube", alt: "One Aurea sample tube with a yellow cap", position: "50% 50%", title: "Welcome", text: "Ten minutes about you, and one blood draw." },
   { when: "Week 2", ui: Reading, title: "Your full picture", text: "Where you are, in plain words." },
   { when: "Week 3", photo: "floral", alt: "A woman with her eyes closed, her face in the sun", position: "50% 12%", ui: Plan, title: "Your plan", text: "The few changes that matter most." },
   { when: "Month 1 to 11", photo: "young-man", alt: "A young man resting in soft light", position: "50% 20%", ui: Chat, title: "Living it", text: "Someone to ask, whenever." },

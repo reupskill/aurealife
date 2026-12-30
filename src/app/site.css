@@ -287,9 +287,9 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .legal > h2:first-child { margin-top: 0 !important; }
 
 /* Marker scene on the home page */
-.mk { position: relative; height: calc(var(--mk-h) + 65vh); --mk-h: min(100svh, 600px); background: #0b1719; }
+.mk { position: relative; height: calc(var(--mk-h) + 60vh); --mk-h: min(100svh, 520px); background: #0b1719; }
 .mk-stage { position: sticky; top: calc(50svh - var(--mk-h) / 2); height: var(--mk-h); overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(127, 216, 200, .1), transparent 46%); }
-.mk-head { position: absolute; top: 44px; left: 0; right: 0; padding: 0 24px; text-align: center; }
+.mk-head { position: absolute; top: 28px; left: 0; right: 0; padding: 0 24px; text-align: center; }
 .mk-mid, .mk-ring, .mk-words { position: absolute; left: 50%; top: 50%; }
 .mk-pill { position: absolute; left: 0; top: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; will-change: transform; }
 .mk-pill > * { grid-area: 1 / 1; }
@@ -302,10 +302,14 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .mk-pill:nth-child(3n) i { background: #ffd98a; box-shadow: 0 0 10px rgba(255, 217, 138, .7); }
 .mk-key i { width: 8px; height: 8px; }
 .mk-ring { transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(127, 216, 200, .55); box-shadow: 0 0 90px rgba(127, 216, 200, .26), inset 0 0 60px rgba(127, 216, 200, .1); pointer-events: none; }
-.mk-words { transform: translate(-50%, -50%); margin: 0; white-space: nowrap; font-size: clamp(19px, 1.7vw, 24px); letter-spacing: -.02em; }
-.mk-caption { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); width: min(540px, 88vw); display: grid; gap: 14px; justify-items: center; text-align: center; font-size: 15px; line-height: 1.5; color: #d6e2e0; }
+.mk-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: rgba(127, 216, 200, .34); stroke-width: .6; stroke-dasharray: 1; }
+.mk-ring svg line:nth-child(5n) { stroke: rgba(255, 217, 138, .5); }
+.mk-words { transform: translate(-50%, -50%); display: grid; gap: 6px; text-align: center; white-space: nowrap; }
+.mk-words p { margin: 0; font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -.02em; }
+.mk-words p + p { font-size: 13.5px; line-height: 1.4; letter-spacing: 0; color: #a9d8cc; }
+.mk-caption { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(540px, 88vw); display: grid; gap: 14px; justify-items: center; text-align: center; font-size: 15px; line-height: 1.5; color: #d6e2e0; }
 .mk-caption p { margin: 0; }
-.mk-note { position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(400px, 90vw); min-height: 112px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(127, 216, 200, .35); background: #0e2024; color: #f2f7f6; display: grid; gap: 6px; align-content: start; font-size: 14px; line-height: 1.5; }
+.mk-note { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(400px, 90vw); min-height: 112px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(127, 216, 200, .35); background: #0e2024; color: #f2f7f6; display: grid; gap: 6px; align-content: start; font-size: 14px; line-height: 1.5; }
 .mk-note p { margin: 0; }
 .pine .mk-note .fine { color: #9fb5b1; }
 .mk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -335,14 +339,11 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .team-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 20, 0) 35%, rgba(14, 22, 20, .82) 100%); }
 .team-photo > div { position: relative; z-index: 2; display: grid; gap: 8px; max-width: 500px; padding: clamp(20px, 2.4vw, 34px); }
 .team-photo .lede { color: rgba(255, 255, 255, .88); }
-.team-talk { display: grid; gap: 18px; align-content: start; padding: clamp(20px, 2.4vw, 34px); border-radius: 16px; background: var(--mist); }
-.team-talk ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
-.team-talk li { max-width: 84%; padding: 12px 16px; border-radius: 4px 14px 14px; background: #fff; font-size: 14.5px; line-height: 1.5; color: var(--text); }
-.team-talk li:nth-child(even) { justify-self: end; border-radius: 14px 4px 14px 14px; background: #cfe6e0; color: #35504b; }
-.team-talk li strong, .team-plan strong { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink); }
-.team-plan { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--pine); font-size: 15px; line-height: 1.5; color: #fff; }
-.team-plan strong { color: var(--gold); }
-@media (max-width: 860px) { .team-in { grid-template-columns: minmax(0, 1fr); } .team-photo { min-height: 340px; } .team-talk li { max-width: 92%; } }
+.team-talk { display: grid; gap: clamp(14px, 2vw, 26px); align-content: center; padding: clamp(22px, 3.4vw, 52px); border-radius: 16px; background: var(--mist); }
+.team-talk ul { list-style: none; margin: 0; padding: 0; }
+.team-talk li { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--teal); }
+.team-talk li strong { font-size: 16.5px; font-weight: 500; color: var(--ink); }
+@media (max-width: 860px) { .team-in { grid-template-columns: minmax(0, 1fr); } .team-photo { min-height: 340px; } }
 
 /* How far each one sees */
 .lanes { display: grid; gap: 10px; }
@@ -421,25 +422,8 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
   .scene::after, .scene-right::after { transform: none; background: linear-gradient(180deg, rgba(14, 22, 20, 0) 25%, rgba(14, 22, 20, .84) 78%); }
 }
 
-/* Drag through the years */
-.years { display: grid; gap: 16px; width: 100%; padding: 20px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 14.5px; }
-.years-row, .years-age { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
-.years span { color: var(--text); }
-.years strong { font-weight: 500; }
-.years b { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #e7edeb; overflow: hidden; }
-.years b i { display: block; height: 100%; border-radius: 4px; background: #12a28f; transition: width .15s; }
-.years-in b i { background: #e39a1c; }
-.years-age { padding-top: 14px; border-top: 1px solid var(--line); }
-.years input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--pine); cursor: grab; }
-.years-say { margin: 0; padding: 11px 14px; border-radius: 10px; background: var(--mist); font-weight: 500; }
-.years-say.on { background: var(--gold); }
 
 /* The kit, across the page */
-.kit-wide { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(420px, 36vw, 580px); background: #d5e2de; }
-.kit-wide > .photo { position: absolute; inset: 0; }
-.kit-wide > .wrap { position: relative; padding-block: clamp(24px, 3vw, 48px); display: grid; gap: 6px; }
-.kit-wide .lede { max-width: 260px; color: #35504b; }
-@media (max-width: 860px) { .kit-wide { display: grid; min-height: 0; background: #dfe9e6; } .kit-wide > .photo { position: static; aspect-ratio: 5 / 4; } .kit-wide .lede { max-width: none; } }
 
 /* What we believe, in pictures */
 .only-h { margin-bottom: clamp(22px, 2.2vw, 32px); }
@@ -478,20 +462,13 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 .share p { margin: 14px 0 0; font-size: 14.5px; color: var(--text); }
 
 /* Twelve visits, or one year */
-.bills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.bill { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: clamp(18px, 2vw, 28px); border-radius: 16px; background: #fff; }
-.bill ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.bill li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 8px; border-left: 3px dotted #fff; background: #ffe9bd; font-size: 13px; color: #5a5138; }
-.bill li strong { font-size: 15.5px; font-weight: 500; color: var(--ink); }
-.bill-sum { position: relative; z-index: 2; display: grid; gap: 4px; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text); }
-.bill-sum strong { font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -.035em; color: var(--ink); }
-.bill-us { justify-content: flex-end; min-height: 340px; background: var(--pine); }
-.bill-us .photo { position: absolute; inset: 0; }
-.bill-us::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 59, 54, 0) 25%, rgba(13, 59, 54, .95) 82%); }
-.bill-us .bill-sum { max-width: 420px; color: #dbe7e4; }
-.bill-us .bill-sum strong { color: var(--gold); }
-.bills-src { margin-top: 14px; }
-@media (max-width: 860px) { .bills { grid-template-columns: minmax(0, 1fr); } .bill li { padding: 9px 10px; } }
+.day h2 strong { display: block; margin-bottom: 10px; font-size: clamp(44px, 4.6vw, 62px); line-height: 1; font-weight: 400; letter-spacing: -.045em; color: var(--gold); }
+.day { margin-top: var(--gap-y); }
+.day .kit-copy { background: var(--pine); color: #fff; }
+.day .lede { color: rgba(255, 255, 255, .88); }
+.day .seg { background: rgba(255, 255, 255, .14); }
+.day .link { color: #fff; }
+@media (min-width: 861px) { .day .kit-img { min-height: 460px; } }
 
 /* Biomarkers, one at a time */
 .lib-find { display: grid; gap: 8px; }
@@ -718,3 +695,28 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 /* Cookie notice. In the health check the answers sit at the bottom, so there it goes to the top. */
 .cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 520px; margin: 0 auto; padding: 18px 20px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 12px 40px rgba(14, 30, 34, .25); font-size: 14px; line-height: 1.5; }
 body:has(.ck, .ck-cover, .rp) .cookies { top: calc(12px + env(safe-area-inset-top)); bottom: auto; padding: 14px 16px; font-size: 13px; }
+
+/* Two moments on one line: when Aurea looks, and when people often find out. */
+.moments { list-style: none; margin: 0; padding: 24px 22px; border-radius: 18px; background: #fff; color: var(--ink); }
+.moments li { position: relative; display: grid; gap: 3px; padding: 0 0 30px 34px; }
+.moments li:last-child { padding-bottom: 0; }
+.moments li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #c9d3d0; }
+.moments li:first-child::after { content: ""; position: absolute; left: 8px; top: 27px; bottom: 3px; width: 2px; background: #d9e0dd; }
+.moments .moment-now::before { background: var(--gold); box-shadow: 0 0 0 5px #ffefc9; }
+.moments strong { font-size: 18px; font-weight: 500; letter-spacing: -.012em; line-height: 1.3; }
+.moments span { font-size: 15px; line-height: 1.5; color: #46544f; }
+
+/* The kit and the Healthy Years Check, side by side */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pair > section { position: relative; display: flex; align-items: flex-end; min-height: clamp(480px, 42vw, 640px); overflow: hidden; background: #d5e2de; }
+.pair .photo { position: absolute; inset: 0; }
+.pair section > div { position: relative; z-index: 1; display: grid; gap: 8px; justify-items: start; width: 100%; padding: clamp(24px, 3vw, 48px) var(--pad); }
+.pair > section:first-child { flex-direction: column; justify-content: flex-end; background: #dfe9e6; }
+.pair > section:first-child .photo { position: static; flex: 1; min-height: 0; height: auto; }
+.pair .pair-check::after { content: ""; position: absolute; inset: 0; }
+.pair .lede { max-width: 420px; color: #35504b; }
+.pair .btn { margin-top: 10px; }
+.pair .pair-check { color: #fff; }
+.pair .pair-check::after { background: linear-gradient(180deg, rgba(8, 32, 29, 0) 35%, rgba(8, 32, 29, .88) 84%); }
+.pair .pair-check .lede { color: rgba(255, 255, 255, .9); }
+@media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair > .pair-check { min-height: 460px; } .pair > section:first-child { min-height: 0; } .pair > section:first-child .photo { flex: none; aspect-ratio: 4 / 3; } }

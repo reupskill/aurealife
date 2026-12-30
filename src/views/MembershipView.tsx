@@ -2,7 +2,7 @@
 
 import { Faq } from "@/components/Faq";
 import { JoinSection } from "@/components/JoinSection";
-import { PriceBand, Rolling, WhatsIncluded, YearBand } from "@/components/MembershipValue";
+import { PriceBand, Rolling, WhatsIncluded } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -30,8 +30,6 @@ export function MembershipView() {
         <WhatsIncluded />
         <TeamBehind />
         <Rolling />
-        <YearBand pricing={pricing} />
-
         <JoinSection source="membership" />
         <Faq start="Price" />
       </main>
