@@ -39,6 +39,21 @@ const EarlyPlace = (
   </>
 );
 
+/** From the waitlist to the first plan. How people pay isn't described, because the team hasn't settled it. */
+const Onboarding = (
+  <>
+    <p>You&apos;re on the waitlist, and we write to you when your place opens. From there:</p>
+    <ul>
+      <li><strong>You pay once for the year.</strong> We confirm where your blood can be drawn before you do.</li>
+      <li><strong>We get to know you.</strong> A ten-minute chat about your family, your habits and what you want from the years ahead.</li>
+      <li><strong>We book your blood draw.</strong> You pick a time that suits you, and we tell you how to get ready.</li>
+      <li><strong>We take your sample.</strong> One draw, and your part is done.</li>
+      <li><strong>Our team studies it.</strong> Scientists, specialists and medical experts look at your biomarkers together.</li>
+      <li><strong>We go through your results and your plan with you.</strong> Then we stay with you for the year.</li>
+    </ul>
+  </>
+);
+
 const Work = (
   <>
     <p>Yes, for one person or the whole team, as part of a pay package or a yearly perk. You&apos;ll never see anyone&apos;s results.</p>
@@ -108,7 +123,7 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ]],
   ["Joining", [
     ["Does the waitlist cost anything?", "No. It's free and we don't ask for a card."],
-    ["What happens after I join?", "You'll get an email to confirm your address. If you joined through the Healthy Years Check, you're already in.\nWe'll write when your place is ready, and when there's something useful to say."],
+    ["What happens after I join?", Onboarding],
     ["Why can't I start today?", "We only take on as many people as our team can look after properly, so new members join on a rolling basis."],
     ["How long will I wait?", `Expect ${site.freeWait}. ${site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have joined, and we open a place when our team is free to look after you.`],
     ...(site.earlyPlace ? [["Can I start sooner?", EarlyPlace] as [string, ReactNode]] : []),
