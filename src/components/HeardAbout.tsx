@@ -2,11 +2,8 @@
 /* Custom, not from the canvas: keep when regenerating. Optional "How did you hear about us?" for waitlist forms. */
 
 import { useState } from "react";
+import { HEARD_OPTIONS } from "@/lib/heard";
 
-export const HEARD_OPTIONS = [
-  "Instagram", "TikTok", "LinkedIn", "X (Twitter)", "YouTube", "A podcast", "A friend or family member",
-  "A creator I follow", "My employer or HMO", "Google search", "News or an article", "An event", "Other",
-];
 const NEEDS_DETAIL = new Set(["A podcast", "A creator I follow", "An event", "Other"]);
 
 /** Fields join the form named by `form` (or the surrounding form), as heardAbout and heardAboutDetail. */

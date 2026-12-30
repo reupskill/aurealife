@@ -7,9 +7,18 @@ export const site = {
   earlyWait: "3 months or less",
   /** The optional ₦50,000 early place. Off on the live site (see next.config.ts). */
   earlyPlace: process.env.NEXT_PUBLIC_EARLY_PLACE === "on",
+  /** Who people talk to about their report or an early place: a care manager, on WhatsApp or by email. */
+  concierge: { whatsapp: "+234 910 176 5601", email: "hello@aurealife.co" },
   priceLine: "From about ₦822 a day. ₦300,000, paid once a year.",
   /** Distinct markers on the list sent to partner labs (v4.0, Dec 2026): about 147 lab markers and 13 measurements. */
   markerCount: "150+",
   domain: "aurealife.co",
   handle: "@aurealife",
 };
+
+/** Opens a WhatsApp chat with the team, or an email until there is a number. */
+export function talkHref(hello = "Hello, I've just done the Healthy Years Check and I'd like to find out more.", subject = "I'd like to find out more", by?: "whatsapp" | "email") {
+  const { whatsapp, email } = site.concierge;
+  if (whatsapp && by !== "email") return `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(hello)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(hello)}`;
+}

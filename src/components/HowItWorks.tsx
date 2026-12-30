@@ -8,7 +8,7 @@ const STEPS: { photo?: string; alt?: string; position?: string; title: string; t
   { photo: "floral-side", alt: "A woman in a floral shirt looking into the light", position: "50% 10%", title: "Tell us about you", text: "Ten minutes, and no wrong answers.", ui: About },
   { title: "See inside", text: "Your biomarkers, in plain words.", ui: Reading },
   { photo: "cooking", alt: "A couple cooking together at home", position: "50% 30%", title: "Act early", text: "Two or three changes that count.", ui: Plan },
-  { photo: "mother-daughter", alt: "A mother and daughter together on a beach", position: "50% 100%", title: "Stay with it", text: "We check that it worked.", ui: Progress },
+  { photo: "two-women", alt: "Two women hugging and smiling", position: "50% 15%", title: "Stay with it", text: "We check that it worked.", ui: Progress },
 ];
 
 export function HowItWorks() {

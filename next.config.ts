@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // refund terms, the payment account and the first start month are settled.
   env: { NEXT_PUBLIC_EARLY_PLACE: process.env.VERCEL_ENV === "production" ? "" : "on" },
   cacheComponents: true,
+  // Fonts and pictures that the report PDF reads from disk.
+  outputFileTracingIncludes: { "/api/report": ["./src/assets/report/**/*"] },
   // PostHog analytics goes through our own domain (EU region) so ad blockers don't drop it.
   skipTrailingSlashRedirect: true,
   async rewrites() {

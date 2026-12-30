@@ -25,7 +25,7 @@ export function BiologyView() {
         <OftenMissed />
 
         <WhoCanSee />
-        <JoinSection source="biology" title="Get to know your own body" />
+        <JoinSection source="biology" />
       </main>
       <SiteFooter joinHref="#join" />
     </>

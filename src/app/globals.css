@@ -92,14 +92,4 @@ details > p, details > div { animation: au-open .45s var(--ease-au); }
   details > p, details > div { animation: none; }
   a, button, img { transition: none; }
 }
-.au-consent { margin: -6px 0 0; font-size: 12px; line-height: 1.5; color: #62706d; }
-
-/* Waitlist form: two even columns on wide screens, one column on phones */
-.au-wl { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; }
-.au-wl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.au-wl-row.au-wl-one { grid-template-columns: 1fr; }
-.au-wl input::placeholder { color: #6B7674; }
-@media (max-width: 560px) {
-  .au-wl-row { grid-template-columns: 1fr; }
-  }
 

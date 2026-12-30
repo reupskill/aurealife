@@ -13,6 +13,9 @@ import { POSTHOG_TOKEN, track } from "@/lib/analytics";
  * Requests go through /ingest on our own domain (see next.config.ts) so ad
  * blockers don't drop them, and data is stored in PostHog's EU region.
  */
+/** Pages where people talk about their health. "/check" is where a shared link lands. */
+const PRIVATE = /^\/(health-check|check)(\/|$)/;
+
 if (POSTHOG_TOKEN) {
   try {
     posthog.init(POSTHOG_TOKEN, {
@@ -33,7 +36,7 @@ if (POSTHOG_TOKEN) {
         const path = window.location.pathname;
         // On the health quiz, send only page views and our own named events. Replays, heatmaps and
         // autocaptured clicks would carry the text of the answer someone picked.
-        if (path.startsWith("/health-check") && event.event.startsWith("$") && !["$pageview", "$pageleave"].includes(event.event)) return null;
+        if (PRIVATE.test(path) && event.event.startsWith("$") && !["$pageview", "$pageleave"].includes(event.event)) return null;
         // Strip query strings that could carry an email (e.g. confirmation links).
         const props = event.properties ?? {};
         for (const key of ["$current_url", "$referrer"]) {

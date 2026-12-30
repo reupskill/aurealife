@@ -1,12 +1,11 @@
 "use client";
 
-import { CheckBand } from "@/components/CheckBand";
 import { Faq } from "@/components/Faq";
 import { HowItWorks } from "@/components/HowItWorks";
-import { KitBand } from "@/components/KitBand";
+import { StartBand } from "@/components/StartBand";
 import { JoinSection } from "@/components/JoinSection";
 import { MarkerConstellation } from "@/components/MarkerConstellation";
-import { YearBand } from "@/components/MembershipValue";
+import { DayPrice } from "@/components/MembershipValue";
 import { Photo } from "@/components/Photo";
 import { Scene } from "@/components/Scene";
 import { Chat } from "@/components/AppPanels";
@@ -25,8 +24,8 @@ export function HomeView() {
         <SiteNav over joinHref="#join" />
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <h1 className="d1">Feeling fine is a good start. Knowing is better.</h1>
-            <p className="lede">We find what&apos;s changing in your body early. Then a team of doctors and specialists helps you turn it around, all year long.</p>
+            <h1 className="d1">Know how your body is really doing</h1>
+            <p className="lede">We check more than 150 biomarkers. Our team of scientists, specialists and medical experts then helps you act on what we find, all year.</p>
             <a href="#join" className="btn">Join the waitlist</a>
           </div>
         </div>
@@ -37,20 +36,19 @@ export function HomeView() {
 
         <HowItWorks />
 
-        <KitBand />
+        <StartBand />
 
         <MarkerConstellation />
 
-        <Scene id="beside-h" photo="consultation" alt="A doctor talking with someone across a desk" position="50% 30%" side="right" title="People beside you, all year">
+        <Scene id="beside-h" photo="consultation" alt="A doctor talking with someone across a desk" position="50% 30%" side="right" title="A full medical and science team around you, all year">
           <div className="scene-chat">{Chat}</div>
         </Scene>
 
-        <CheckBand />
         <TeamBehind />
 
-        <YearBand pricing={pricing} more />
+        <DayPrice pricing={pricing} />
 
-        <JoinSection source="home" title="Start while you still feel well" />
+        <JoinSection source="home" />
         <Faq />
       </main>
       <SiteFooter joinHref="#join" />

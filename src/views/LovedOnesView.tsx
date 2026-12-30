@@ -1,21 +1,21 @@
 "use client";
 /* Aurea as a gift. Written for the person who pays, about the person they love. */
-import { useState } from "react";
+import { Shared } from "@/components/AppPanels";
 import { CurrencyPicker } from "@/components/CurrencyPicker";
 import { JoinSection } from "@/components/JoinSection";
-import { Logo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
+import { Pledge } from "@/components/Pledge";
 import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { usePricing } from "@/lib/canvas";
 
 const WHO = [
-  { photo: "video-call", alt: "A woman smiling at a video call in her kitchen", position: "60% 40%", t: "Your parents", d: "“I'm fine” is all you ever hear on the phone.", big: true },
+  { photo: "pink-couple", alt: "An older man kissing his wife on the forehead", position: "50% 32%", t: "Your parents", d: "“I'm fine” is all you ever hear on the phone.", big: true },
   { photo: "couple-gift", alt: "A man handing a woman a small gift beside a piano", position: "50% 30%", t: "Your other half", d: "You planned a long life together." },
   { photo: "away-call", alt: "A young professional on a video call outdoors", position: "45% 30%", t: "Your child abroad", d: "You can't cook for them from here." },
-  { photo: "mother-daughter", alt: "A mother and daughter holding each other on a beach", position: "50% 60%", t: "The one who looks after everybody", d: "Except herself." },
-  { photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
+  { photo: "two-women", alt: "A young woman hugging an older woman, both smiling", position: "50% 25%", t: "The one who looks after everybody", d: "Except herself." },
+  { photo: "sofa", alt: "A young man and woman laughing together on a sofa", position: "50% 40%", t: "Someone starting a new chapter", d: "A birthday, a wedding, a retirement.", big: true },
 ];
 
 const LASTS: [string, string, number][] = [
@@ -24,56 +24,6 @@ const LASTS: [string, string, number][] = [
   ["Perfume", "A few months", 34],
   ["A year of Aurea", "All year, and long after", 100],
 ];
-
-const NOTES: Record<string, string> = {
-  "For a parent": "You've spent years looking after me. Now it's my turn. I want you here, and well, for everything that's coming.",
-  "For a partner": "I want all the years with you, and I want them to be good ones. Let's start here.",
-  "For a child": "You're far from home, but never far from my mind. Let someone look after you for me.",
-  "For a birthday": "Happy birthday. I could have bought you something for today. I wanted to give you something for all the years after it.",
-  "For a friend": "You're always the one looking out for the rest of us. This year, someone's looking out for you.",
-};
-
-function NoteCard() {
-  const [kind, setKind] = useState("For a parent");
-  const [to, setTo] = useState("");
-  const [from, setFrom] = useState("");
-  const [text, setText] = useState(NOTES["For a parent"]);
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText([to && `Dear ${to},`, text, from && `With love, ${from}`].filter(Boolean).join("\n\n"));
-      setCopied(true);
-    } catch {}
-  };
-  return (
-    <section className="wrap sec gift-note" aria-labelledby="note-h">
-      <div className="stack">
-        <h2 id="note-h" className="d2">Say why you chose it</h2>
-        <div role="group" aria-label="Who is it for?" className="picks-row">
-          {Object.keys(NOTES).map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => { setKind(k); setText(NOTES[k]); setCopied(false); }}>{k}</button>)}
-        </div>
-        <div className="gift-names">
-          <label>Their name<input className="field" value={to} maxLength={40} onChange={(e) => { setTo(e.target.value); setCopied(false); }} /></label>
-          <label>Your name<input className="field" value={from} maxLength={40} onChange={(e) => { setFrom(e.target.value); setCopied(false); }} /></label>
-        </div>
-        <label className="gift-words">Your message<textarea className="field" rows={4} maxLength={280} value={text} onChange={(e) => { setText(e.target.value); setCopied(false); }} /></label>
-        <div className="acts">
-          <button type="button" className="btn btn-ink" onClick={copy}>{copied ? "Copied" : "Copy the message"}</button>
-          <span className="fine">It stays on this page. We don&apos;t save it.</span>
-        </div>
-      </div>
-      <div className="gift-card" aria-label="How your message looks">
-        <span className="logo"><Logo /></span>
-        <div>
-          {to ? <p>Dear {to},</p> : null}
-          <p className="d3">{text}</p>
-          {from ? <p>With love, {from}</p> : null}
-        </div>
-        <p className="gift-line">More healthy years.</p>
-      </div>
-    </section>
-  );
-}
 
 export function LovedOnesView() {
   const { price, perDay, currencies } = usePricing();
@@ -105,6 +55,17 @@ export function LovedOnesView() {
           </ul>
         </section>
 
+        <section className="kit see" aria-labelledby="see-h">
+          <div className="kit-img">
+            <Photo name="video-call" alt="A woman smiling at a video call in her kitchen" sizes="(max-width: 860px) 100vw, 50vw" position="60% 30%" />
+            {Shared}
+          </div>
+          <div className="kit-copy">
+            <h2 id="see-h" className="d2">See what&apos;s happening in your parents&apos; health, before it becomes a problem</h2>
+            <p className="lede">Follow their results and their plan from wherever you are. When something starts to change, you can act early, with our team beside you.</p>
+          </div>
+        </section>
+
         <section className="lasting" aria-labelledby="lasts-h">
           <div className="wrap sec split split-even">
             <div className="stack">
@@ -118,10 +79,10 @@ export function LovedOnesView() {
         </section>
 
         <section className="kit" aria-labelledby="gift-how-h">
-          <div className="kit-img"><Photo name="kit-open" alt="An open Aurea kit: a dark green box with a yellow guide and four labelled tubes" sizes="(max-width: 860px) 100vw, 60vw" position="45% 50%" /></div>
+          <div className="kit-img"><Photo name="breakfast" alt="A family having breakfast together" sizes="(max-width: 860px) 100vw, 60vw" position="45% 50%" /></div>
           <div className="kit-copy">
             <h2 id="gift-how-h" className="d2">You start it. We look after them.</h2>
-            <p className="lede">Tell us who it&apos;s for. If they say yes, our team takes it from there. Their results stay theirs to share.</p>
+            <p className="lede">Tell us who it&apos;s for. If they say yes, our team takes it from there.</p>
             <div>
               <p className="price">{price} <small>for the whole year</small></p>
               <p className="body">Paid once. About {perDay} a day.</p>
@@ -130,22 +91,24 @@ export function LovedOnesView() {
           </div>
         </section>
 
-        <NoteCard />
+        <Pledge />
 
-        <JoinSection source="loved-ones" title="Who would you like to look after?" relation="A parent" />
+        <JoinSection source="loved-ones" relation="someone I love" />
 
         <Questions
           id="gift-faq"
           title="Before you give it"
-          photo="hug"
-          alt="A daughter hugging her smiling mother at a family gathering"
+          photo="garden-family"
+          alt="A family of four taking a photo together in a garden"
           items={[
-            ["I live abroad. Can I buy it for someone at home?", "Yes. The price is shown in naira, dollars and pounds, so you'll know what to expect. We'll confirm that we can look after them where they live before you pay."],
-            ["What if they don't like doctors, or don't want to know?", "That's very common, and it's usually worry rather than stubbornness. It helps to give Aurea as something for the years ahead, not because you think something is wrong.\nWe'll take it at their pace, explain everything in plain words, and never use fear to push them."],
-            ["Will I see their results?", "Only if they want you to. They can share everything, just their plan, or nothing at all, and they can change their mind whenever they like."],
-            ["Can I keep it as a surprise?", "Yes. Ask for the place in your own name, choose who it's for, and tell us it's a surprise when we write to you. We won't contact them until you say so."],
-            ["What if you find something serious?", "We'll tell them first, privately and plainly, explain how soon to see a doctor, and give them a clear summary to take along. If they've chosen to share with you, you'll be able to help."],
-            ["Can I give it to more than one person?", "Yes. Many families start with both parents. Write to hello@aurealife.co and we'll arrange their places together."],
+            ["How does this help me look after them?", "You see what's happening in their health, instead of guessing from a phone call. When something starts to change, you can act on it early with them and our team, before it becomes a problem."],
+            ["What do they get for the year?", "A world-class team of scientists, specialists and medical experts looking after them. We get a full picture of their health from one blood draw, make a plan around their habits and lifestyle, and check their biomarkers again to see what's changed.\nThey can ask the team anything, any day of the year."],
+            ["What will they have to do?", "Have a ten-minute chat with us and give one blood sample, wherever is convenient for them or at one of our labs. You, or someone they trust, can help."],
+            ["I live abroad. Can I arrange it from here?", "Yes. You start it and pay for it from where you are, in naira, dollars or pounds. We'll confirm that we can look after them where they live before you pay."],
+            ["Will I see their results?", "Yes, once they agree to share them with you. You can follow their results and their plan through the year, and they can change what they share whenever they like."],
+            ["They always say they're fine. How do I bring it up?", "Tell them it's about the years you still want together, not because you think something is wrong. The promise card above is a good way to start.\nWe'll go at their pace and explain everything in plain words."],
+            ["What if you find something serious?", "Someone from our team tells them personally, explains what it means and helps them know what to do next. If they're sharing with you, you'll know too, so they don't have to face it alone."],
+            ["Can I give it to more than one person, or keep it a surprise?", "Yes to both. You can start with both parents, for example. For a surprise, ask for the place in your own name, and we won't contact them until you say so."],
           ]}
         />
       </main>

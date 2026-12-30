@@ -1,4 +1,5 @@
-import { brevoConfigured, saveLead } from "@/lib/server/brevo";
+import { brevoConfigured, saveHeardAbout, saveLead } from "@/lib/server/brevo";
+import { HEARD_OPTIONS } from "@/lib/heard";
 import { captureServerEvent } from "@/lib/server/analytics";
 
 /**
@@ -10,6 +11,8 @@ import { captureServerEvent } from "@/lib/server/analytics";
  *
  * If neither is set, or saving fails, this returns an error so the form never tells
  * a visitor they joined when nothing was saved.
+ *
+ * The Healthy Years Check signs people up through /api/report instead.
  */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,8 +25,6 @@ const DETAIL_KEYS = [
   "orgType",
   "role",
   "audience",
-  "score",
-  "band",
   "relation",
   "heardAbout",
   "heardAboutDetail",
@@ -98,7 +99,24 @@ export async function POST(request: Request) {
   return Response.json({ ok: true });
 }
 
-// Analytics: who signed up from where. No email, name, organisation or quiz answers.
+/** "How did you hear about us?", asked once someone has joined. */
+export async function PATCH(request: Request) {
+  const body = await request.json().catch(() => null);
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  const heard = String(body?.heardAbout ?? "").trim();
+  if (!EMAIL.test(email) || email.length > 254 || !HEARD_OPTIONS.includes(heard)) return Response.json({ error: "Invalid request." }, { status: 400 });
+  captureServerEvent(request, "waitlist_heard_about", { heard_about: heard });
+  if (brevoConfigured()) {
+    try {
+      await saveHeardAbout(email, heard);
+    } catch (err) {
+      console.error(err instanceof Error ? err.message : "Brevo update failed");
+    }
+  }
+  return Response.json({ ok: true });
+}
+
+// Analytics: who signed up from where. No email, phone, name, organisation or quiz answers.
 function signupEvent(request: Request, source: string, details: Record<string, string>, country?: string) {
   captureServerEvent(request, "waitlist_signup", {
     source: source || "unknown",

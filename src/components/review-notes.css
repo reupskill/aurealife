@@ -8,6 +8,9 @@
 .rv-bar { background: #1d4ed8; color: #fff; padding-left: 16px; gap: 14px; }
 .rv-bar button { color: #14211f; }
 .rv-card { display: grid; gap: 12px; width: min(380px, calc(100vw - 32px)); padding: 16px; }
+/* The check fills the screen and its buttons sit at the bottom, so there this one moves up. */
+body:has(.cookies) .rv-dock { display: none; }
+body:has(.ck, .ck-cover, .rp) .rv-dock { bottom: auto; top: calc(9px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 3px; }
 /* Writing happens at the top, clear of an on-screen keyboard. */
 .rv-write { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
 .rv-card textarea { width: 100%; padding: 10px 12px; border: 1px solid #b9c4c1; border-radius: 10px; font: inherit; font-size: 16px; resize: vertical; }

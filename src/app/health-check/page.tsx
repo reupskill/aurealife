@@ -3,7 +3,7 @@ import { HealthCheckView } from "@/views/HealthCheckView";
 
 export const metadata: Metadata = {
   title: "Healthy Years Check — Aurea",
-  description: "A free, private health score built on published medical research. See every point behind it, and what would move it.",
+  description: "Hi. How are you, really? Let's talk, the way friends do. It takes six minutes.",
 };
 
 export default function Page() {

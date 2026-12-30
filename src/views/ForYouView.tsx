@@ -53,16 +53,16 @@ export function ForYouView() {
       <section id="check" style={{ background: paper, borderTop: "1px solid #ECE7DE", borderBottom: "1px solid #ECE7DE", scrollMarginTop: 0 }}>
         <div style={{ ...wrap, paddingTop: 96, paddingBottom: 96, display: "flex", flexWrap: "wrap", gap: 56 }}>
           <div style={{ flex: "1 1 340px", display: "flex", flexDirection: "column", gap: 20 }}>
-            <span style={eyebrow}>Free · 4 minutes</span>
+            <span style={eyebrow}>Free · 5 minutes</span>
             <h2 style={h2}>
               The Healthy Years <Em>Check</Em>
             </h2>
             <p style={{ ...lede, fontSize: 17 }}>
-              A score out of 100 worked out the way published medical research does it, with every point explained and the changes that would move it most.
+              Ordinary questions about how you live, read together to estimate your body age and your Healthy Years Score.
             </p>
           </div>
           <div style={{ flex: "1 1 560px", minWidth: 0 }}>
-            <HealthCheck source="for-you-check" />
+            <HealthCheck />
           </div>
         </div>
       </section>

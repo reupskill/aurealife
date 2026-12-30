@@ -6,46 +6,20 @@ import { Chat, Plan, Reading } from "./AppPanels";
 import { Photo } from "./Photo";
 import { Scene } from "./Scene";
 import { CurrencyPicker } from "./CurrencyPicker";
-import { formatPrice, PRICE_NUM, usePricing, VISIT_NUM } from "@/lib/canvas";
+import { formatPrice, PRICE_NUM, usePricing } from "@/lib/canvas";
 
 type Pricing = ReturnType<typeof usePricing>;
 
-const EXPERTS = ["Doctor", "Heart", "Kidneys", "Hormones"];
-const VISITS = 3;
-
-/** A year of separate visits as a wall of tickets, beside one yearly price. The visit price is one private
- *  consultation (see VISIT_NUM). Keep the source line with it. */
-function Bills({ pricing: { price, perDay, visit, code } }: { pricing: Pricing }) {
+/** Home page: the price by the day, with the yearly price beside it. No comparison with other care. */
+export function DayPrice({ pricing: { price, perDay, currencies } }: { pricing: Pricing }) {
   return (
-    <div className="bills">
-      <div className="bill">
-        <ul aria-label={`Four specialists, three visits each, at about ${visit} a visit`}>
-          {EXPERTS.flatMap((e) => Array.from({ length: VISITS }, (_, i) => <li key={e + i}><span>{e}</span><strong>{visit}</strong></li>))}
-        </ul>
-        <p className="bill-sum"><strong>{formatPrice(code, VISIT_NUM[code] * VISITS * EXPERTS.length)}</strong><span>12 visits. Tests are extra.</span></p>
-      </div>
-      <div className="bill bill-us">
-        <Photo name="hug" alt="A daughter hugging her smiling mother" sizes="(max-width: 860px) 100vw, 50vw" position="50% 20%" />
-        <p className="bill-sum"><strong>{price}</strong><span>The whole team, your reading and your plan, all year. About {perDay} a day.</span></p>
-      </div>
-    </div>
-  );
-}
-
-/** What a year costs, beside what the same care costs one visit at a time. */
-export function YearBand({ pricing, more = false }: { pricing: Pricing; more?: boolean }) {
-  return (
-    <section id="value" className="mist" aria-labelledby="value-h">
-      <div className="wrap sec">
-        <div className="head">
-          <h2 id="value-h" className="d2">A whole team of specialists, for about what you&apos;d pay just to visit them</h2>
-          <div className="head-side">
-            <CurrencyPicker currencies={pricing.currencies} />
-            {more ? <a href="/membership" className="link">See everything in a year</a> : null}
-          </div>
-        </div>
-        <Bills pricing={pricing} />
-        <p className="fine bills-src">Visit price: a private consultation at leading Lagos hospitals, reported in late 2025.</p>
+    <section id="value" className="kit day" aria-labelledby="value-h">
+      <div className="kit-img"><Photo name="group-hug" alt="A family of different ages holding each other close" sizes="(max-width: 860px) 100vw, 50vw" position="50% 62%" /></div>
+      <div className="kit-copy">
+        <h2 id="value-h" className="d2"><strong>{perDay} a day</strong> A whole year of being looked after</h2>
+        <p className="lede">Your care team, your results and your plan. {price}, paid once a year.</p>
+        <CurrencyPicker currencies={currencies} />
+        <a href="/membership" className="link">See everything in a year</a>
       </div>
     </section>
   );
@@ -65,7 +39,7 @@ export function PriceBand({ pricing }: { pricing: Pricing }) {
   const span = SPANS[s];
   return (
     <section className="kit" aria-labelledby="price-h">
-      <div className="kit-img kit-low"><Photo name="teal-smile" alt="A woman in an orange blouse, smiling" sizes="(max-width: 860px) 100vw, 60vw" position="50% 30%" /></div>
+      <div className="kit-img kit-low"><Photo name="headscarf" alt="A woman in a headscarf with her eyes closed" sizes="(max-width: 860px) 100vw, 60vw" position="50% 40%" /></div>
       <div className="kit-copy">
         <h2 id="price-h" className="d2">One price for a year of being looked after</h2>
         <div role="group" aria-label="Show the price by" className="seg">
@@ -94,15 +68,15 @@ const Again = (
 );
 
 const TILES: { t: string; d: string; cls: string; photo?: string; alt?: string; position?: string; ui?: ReactNode }[] = [
-  { t: "A full team of experts", d: "Behind every result.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
+  { t: "A world-class team looking after you", d: "Scientists, specialists and a medical team, working on your health together.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
   { t: "Your full reading", d: "", cls: "bn-tall bn-gold", ui: Reading },
   { t: "A plan made for you", d: "", cls: "bn-mist", ui: Plan },
-  { t: "Time one to one", d: "With a nutritionist.", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
+  { t: "Habits that fit your life", d: "", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
   { t: "A second look", d: "", cls: "bn-mist", ui: Again },
-  { t: "Someone to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
+  { t: "A team to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
   { t: "Your past results", d: "", cls: "bn-mint", ui: Papers },
   { t: "Your watch or ring", d: "", cls: "bn-wide bn-pine", ui: Wave },
-  { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "older-couple", alt: "An older couple sitting together by a lake", position: "50% 30%" },
+  { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "garden-family", alt: "A family of four taking a photo together in a garden", position: "50% 35%" },
 ];
 
 /** Everything a year includes, each part with its own picture. */
