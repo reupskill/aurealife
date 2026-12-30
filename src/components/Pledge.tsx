@@ -4,17 +4,31 @@
    out of session replay. */
 import { useEffect, useRef, useState } from "react";
 
-type Kind = { label: string; photo: string; at: [number, number]; to?: string; body: (to: string) => string };
+type Kind = { label: string; photo: string; at: [number, number]; who: string; call?: string; hint?: string; body: (to: string) => string };
 
 /** Starts a line with their name when there is one: "Mum, you've…" or "You've…". */
 const say = (to: string, line: string) => (to ? `${to}, ${line}` : line[0].toUpperCase() + line.slice(1));
 
+const parent = (to: string) => say(to, "you've looked after me all my life. I promise to look after your health now, to catch things early, and to give us many more good years together.");
+const spouse = (to: string) => say(to, "I want all the years with you, and I want them to be healthy ones. I promise to look after us both, and not to wait until something is wrong.");
+const child = (to: string) => say(to, "your health matters to me, wherever life takes you. I promise to help you look after it, so you can enjoy every year ahead of you.");
+const sibling = (to: string) => say(to, "we grew up together, and I want us to grow old together too. I promise to look out for your health, and to act early when something changes.");
+const friend = (to: string) => say(to, "you look out for everybody. I promise to look out for you, so we're still laughing together many years from now.");
+
+/** `call` is what you call them; `who` is how the title names them. */
 const KINDS: Kind[] = [
-  { label: "A parent", photo: "pink-couple", at: [0.5, 0.3], to: "Mum", body: (to) => say(to, "you've looked after me all my life. I promise to look after your health now, to catch things early, and to give us many more good years together.") },
-  { label: "My partner", photo: "sofa", at: [0.5, 0.35], to: "their name", body: (to) => say(to, "I want all the years with you, and I want them to be healthy ones. I promise to look after us both, and not to wait until something is wrong.") },
-  { label: "My child", photo: "away-call", at: [0.4, 0.2], to: "their name", body: (to) => say(to, "wherever you are, your health matters to me. I promise to help you look after it, so you can enjoy every year ahead of you.") },
-  { label: "A friend", photo: "two-women", at: [0.5, 0.25], to: "their name", body: (to) => say(to, "you look out for everybody. I promise to look out for you, so we're still laughing together many years from now.") },
-  { label: "Myself", photo: "garden-family", at: [0.5, 0.3], body: () => "I promise to look after my health while I feel well, to find out what's happening inside my body, and to act early. For me, and for everyone who wants me around." },
+  { label: "Mum", photo: "pink-couple", at: [0.5, 0.3], who: "Mum", call: "Mum", hint: "Mummy, Maami", body: parent },
+  { label: "Dad", photo: "pink-couple", at: [0.5, 0.3], who: "Dad", call: "Dad", hint: "Daddy, Popsy", body: parent },
+  { label: "Wife", photo: "couple-gift", at: [0.5, 0.4], who: "my wife", body: spouse },
+  { label: "Husband", photo: "sofa", at: [0.5, 0.35], who: "my husband", body: spouse },
+  { label: "Partner", photo: "home-cooking", at: [0.5, 0.2], who: "my partner", body: spouse },
+  { label: "Son", photo: "dad-son", at: [0.5, 0.38], who: "my son", body: child },
+  { label: "Daughter", photo: "mum-daughter", at: [0.5, 0.22], who: "my daughter", body: child },
+  { label: "Sister", photo: "two-women", at: [0.5, 0.25], who: "my sister", body: sibling },
+  { label: "Brother", photo: "brothers", at: [0.5, 0.1], who: "my brother", body: sibling },
+  { label: "Friend", photo: "two-women", at: [0.5, 0.25], who: "my friend", body: friend },
+  { label: "Someone else", photo: "garden-family", at: [0.5, 0.3], who: "you", body: (to) => say(to, "you matter to me, and so does your health. I promise to help you look after it, so you have many more good years ahead.") },
+  { label: "Myself", photo: "garden-family", at: [0.5, 0.3], who: "", body: () => "I promise to look after my health while I feel well, to find out what's happening inside my body, and to act early. For me, and for everyone who wants me around." },
 ];
 
 const W = 1080, H = 1350, PIC = 640, M = 80;
@@ -75,9 +89,10 @@ export function Pledge() {
   const [note, setNote] = useState("");
   const file = useRef<File | null>(null);
   const kind = KINDS[k];
-  const name = kind.to ? to.trim() : "";
-  const title = !kind.to ? "My promise to myself" : name ? `My promise to ${name}` : "My promise to you";
-  const body = kind.body(name.split(" ")[0]);
+  const name = kind.who ? to.trim() : "";
+  const named = !name ? kind.who : kind.who.startsWith("my ") ? `${kind.who}, ${name}` : name;
+  const title = `My promise to ${named || "myself"}`;
+  const body = kind.body(kind.call ? name || kind.call : kind.who === "you" ? name : name.split(" ")[0]);
   const by = from.trim();
 
   useEffect(() => {
@@ -114,12 +129,13 @@ export function Pledge() {
       <div className="stack">
         <h2 id="pledge-h" className="d2">Make a promise for more healthy years</h2>
         <p className="lede">Put your name to it, then share it with them, or with everyone.</p>
-        <div role="group" aria-label="Who is your promise to?" className="picks-row">
-          {KINDS.map((x, i) => <button key={x.label} type="button" aria-pressed={i === k} onClick={() => { setK(i); setNote(""); }}>{x.label}</button>)}
+        <p id="pledge-who">Who is it for?</p>
+        <div role="group" aria-labelledby="pledge-who" className="picks-row">
+          {KINDS.map((x, i) => <button key={x.label} type="button" aria-pressed={i === k} onClick={() => { setK(i); setTo(""); setNote(""); }}>{x.label}</button>)}
         </div>
-        <div className={kind.to ? "gift-names" : "gift-names gift-one"}>
+        <div className={kind.who ? "gift-names" : "gift-names gift-one"}>
           <label>Your name<input className="field" autoComplete="off" value={from} maxLength={32} onChange={(e) => { setFrom(e.target.value); setNote(""); }} /></label>
-          {kind.to ? <label>Who it&apos;s for<input className="field" autoComplete="off" value={to} maxLength={32} placeholder={k === 0 ? "Mum, Dad, or their name" : "Their name"} onChange={(e) => { setTo(e.target.value); setNote(""); }} /></label> : null}
+          {kind.who ? <label>Their name<input className="field" autoComplete="off" value={to} maxLength={32} placeholder={kind.hint} onChange={(e) => { setTo(e.target.value); setNote(""); }} /></label> : null}
         </div>
         <div className="acts">
           <button type="button" className="btn btn-ink" data-track="pledge_share" disabled={!src} onClick={share}>Share my promise</button>
