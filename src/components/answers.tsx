@@ -125,7 +125,7 @@ export const FAQ: [string, [string, ReactNode][]][] = [
     ["Does the waitlist cost anything?", "No. It's free and we don't ask for a card."],
     ["What happens after I join?", Onboarding],
     ["Why can't I start today?", "We only take on as many people as our team can look after properly, so new members join on a rolling basis."],
-    ["How long will I wait?", `Expect ${site.freeWait}. Over 2,000 people join the waitlist every month, and we open a place when our team is free to look after you.`],
+    ["How long will I wait?", `Expect ${site.freeWait}. Over 2,000 people have already joined the waitlist, and we open a place when our team is free to look after you.`],
     ...(site.earlyPlace ? [["Can I start sooner?", EarlyPlace] as [string, ReactNode]] : []),
     ["Where will my blood be drawn?", "Wherever is convenient for you, or at one of our labs. You choose where and when."],
     ["Who can join?", "Any adult. If you're pregnant, or being treated for something serious, tell us first so we can say if it's right for you now."],
