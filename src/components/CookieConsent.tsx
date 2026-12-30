@@ -53,10 +53,13 @@ export function CookieConsent() {
       className="cookies"
     >
       <p style={{ margin: 0 }}>
-        We use cookies to understand how people use this site and to make it better. We never record what you type.
-        Decline and we&rsquo;ll only count visits anonymously, without cookies.
+        <span className="cookies-full">
+          We use cookies to understand how people use this site and to make it better. We never record what you type.
+          Decline and we&rsquo;ll only count visits anonymously, without cookies.
+        </span>
+        <span className="cookies-short">We use cookies to make this site better. We never record what you type.</span>
       </p>
-      <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
+      <div className="cookies-act">
         <button
           type="button"
           onClick={() => choose(true)}

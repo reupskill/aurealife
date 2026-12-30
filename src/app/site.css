@@ -777,7 +777,16 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 
 /* Cookie notice. In the health check the answers sit at the bottom, so there it goes to the top. */
 .cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 520px; margin: 0 auto; padding: 18px 20px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 12px 40px rgba(14, 30, 34, .25); font-size: 14px; line-height: 1.5; }
-body:has(.ck, .ck-cover, .rp) .cookies { top: calc(12px + env(safe-area-inset-top)); bottom: auto; padding: 14px 16px; font-size: 13px; }
+.cookies-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.cookies-short { display: none; }
+/* In the health check it takes a strip of its own at the top, so it never covers a question or a button. */
+body:has(.ck, .ck-cover, .rp):has(.cookies) { --strip: calc(76px + env(safe-area-inset-top)); padding-top: var(--strip); }
+body:has(.cookies) :is(.ck, .ck-cover) { min-height: calc(100svh - var(--strip, 0px)); }
+body:has(.ck, .ck-cover, .rp) .cookies { inset: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; max-width: none; height: var(--strip); padding: env(safe-area-inset-top) 16px 0; border-radius: 0; border-bottom: 1px solid #dfe6e4; box-shadow: none; font-size: 12.5px; line-height: 1.4; }
+body:has(.ck, .ck-cover, .rp) .cookies-full { display: none; }
+body:has(.ck, .ck-cover, .rp) .cookies-short { display: inline; }
+body:has(.ck, .ck-cover, .rp) .cookies-act { flex: none; flex-wrap: nowrap; gap: 6px; margin: 0; }
+body:has(.ck, .ck-cover, .rp) .cookies-act .btn { width: auto; padding: 0 12px; font-size: 13px; }
 
 /* Two moments on one line: when Aurea looks, and when people often find out. */
 .moments { list-style: none; margin: 0; padding: 24px 22px; border-radius: 18px; background: #fff; color: var(--ink); }
