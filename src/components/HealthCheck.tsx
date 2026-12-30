@@ -332,7 +332,7 @@ function ReportView({ a, sent, setSent, share }: { a: Answers; sent: Sent; setSe
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLDialogElement>(null);
   const look = group(r, "look"), eye = group(r, "eye"), well = group(r, "well");
-  const kind = r.sex === "m" ? { cover: "man-window", at: "50% 34%", next: "young-man", nextAt: "50% 20%" } : { cover: "floral", at: "50% 14%", next: "video-call", nextAt: "50% 30%" };
+  const kind = r.sex === "m" ? { cover: "man-window", at: "50% 34%", next: "man-phone", nextAt: "50% 16%" } : { cover: "floral", at: "50% 14%", next: "video-call", nextAt: "50% 30%" };
 
   useEffect(() => {
     const d = box.current;
