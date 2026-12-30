@@ -7,8 +7,8 @@ export const site = {
   earlyWait: "3 months or less",
   /** The optional ₦50,000 early place. Off on the live site (see next.config.ts). */
   earlyPlace: process.env.NEXT_PUBLIC_EARLY_PLACE === "on",
-  /** Who people talk to about their report or an early place: a care manager, on WhatsApp or by email. Leave the number empty until the team gives one, for example "+234 800 000 0000". */
-  concierge: { whatsapp: "", email: "hello@aurealife.co" },
+  /** Who people talk to about their report or an early place: a care manager, on WhatsApp or by email. */
+  concierge: { whatsapp: "+234 910 176 5601", email: "hello@aurealife.co" },
   priceLine: "From about ₦822 a day. ₦300,000, paid once a year.",
   /** Distinct markers on the list sent to partner labs (v4.0, Dec 2026): about 147 lab markers and 13 measurements. */
   markerCount: "150+",

@@ -12,10 +12,10 @@ import { formatPrice, PRICE_NUM } from "@/lib/canvas";
 import { site, talkHref } from "@/lib/site";
 
 const deposit = formatPrice("NGN", 50000);
-const HELLO = "Hello, I'm on the Aurea waitlist and I'd like to know more about an early place.";
+const HELLO = "Hello, I'm on the Aurea waitlist and I'd like to move up the waitlist. How does it work?";
 
 const GAINS = [
-  ["Your doctors will already know you", "So you won't have to tell your story twice."],
+  ["Your care team will already know you", "So you won't have to tell your story twice."],
   ["You find out sooner", "What's going well inside, and what could use some care."],
 ];
 const CHAT: [string, string, boolean][] = [
@@ -23,7 +23,7 @@ const CHAT: [string, string, boolean][] = [
   ["Honestly? I'm tired all the time.", "09:14", true],
   ["Oh, that's no fun. How long has it been like that?", "09:14", false],
   ["Since about September.", "09:15", true],
-  ["That's a long time. Let me tell your doctors, so they're already thinking about it when you meet.", "09:16", false],
+  ["That's a long time. Let me tell your care team, so they're already thinking about it when you meet.", "09:16", false],
 ];
 
 /** Their first name, if they have just done the check in this tab. */
@@ -61,7 +61,7 @@ export function PriorityView() {
           <div className="ep-in">
             <div className="ep-meet">
               <h2>Meet your care manager on WhatsApp</h2>
-              <p>One person who gets to know you, remembers what you tell them, and speaks to your doctors for you.</p>
+              <p>One person who gets to know you, remembers what you tell them, and speaks to your care team for you.</p>
             </div>
             <figure className="wa" aria-label="A WhatsApp chat with a care manager">
               <figcaption><span className="wa-face"><Mark /></span><span><b>Your care manager</b>online</span></figcaption>
@@ -72,7 +72,7 @@ export function PriorityView() {
               </ul>
             </figure>
             {site.concierge.whatsapp ? <a className="btn" data-track="early_whatsapp" href={talkHref(HELLO)} target="_blank" rel="noreferrer">Say hello on WhatsApp</a> : null}
-            <a className={site.concierge.whatsapp ? "btn btn-line" : "btn"} data-track="early_email" href={talkHref(HELLO, "I'd like an early place", "email")}>Email us</a>
+            <a className={site.concierge.whatsapp ? "btn btn-line" : "btn"} data-track="early_email" href={talkHref(HELLO, "I'd like to move up the waitlist", "email")}>Email us</a>
             {site.concierge.whatsapp ? null : <p className="fine ep-mid">{site.concierge.email}</p>}
             <button type="button" className="ck-plain" data-track="early_wait" onClick={() => go("wait")}>I&apos;m happy to wait, {site.freeWait}</button>
             <dl>{GAINS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>

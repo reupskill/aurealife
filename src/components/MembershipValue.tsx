@@ -17,7 +17,7 @@ export function DayPrice({ pricing: { price, perDay, currencies } }: { pricing: 
       <div className="kit-img"><Photo name="group-hug" alt="A family of different ages holding each other close" sizes="(max-width: 860px) 100vw, 50vw" position="50% 62%" /></div>
       <div className="kit-copy">
         <h2 id="value-h" className="d2"><strong>{perDay} a day</strong> A whole year of being looked after</h2>
-        <p className="lede">Your doctors, your reading and your plan. {price}, paid once a year.</p>
+        <p className="lede">Your care team, your results and your plan. {price}, paid once a year.</p>
         <CurrencyPicker currencies={currencies} />
         <a href="/membership" className="link">See everything in a year</a>
       </div>
