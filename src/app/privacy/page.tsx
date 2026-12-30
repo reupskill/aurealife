@@ -60,8 +60,8 @@ export default function Page() {
             </ul>
           </div>
         </header>
-        <div className="wrap lib">
-          <nav className="lib-side" aria-label="Sections of this notice">
+        <div className="wrap legal-in">
+          <nav className="legal-side" aria-label="Sections of this notice">
             <ul>{SECTIONS.map(([n, t]) => <li key={n}><a href={`#s${n}`}><span>{n}</span>{t}</a></li>)}</ul>
           </nav>
           <div className="legal">

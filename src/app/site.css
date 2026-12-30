@@ -273,7 +273,17 @@ main > .kit:first-child, .mist + .kit, .pine + .kit, .over-photo + .kit { margin
 
 /* Privacy */
 .legal-top { display: grid; gap: clamp(28px, 3vw, 44px); padding-block: clamp(36px, 4vw, 64px); }
-.legal { max-width: 780px; }
+.legal-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 72px; }
+.legal-side ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.legal-side a { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.legal-side a:hover { color: var(--teal); }
+.legal-side span { flex: none; width: 20px; color: #62706d; }
+@media (min-width: 900px) {
+  .legal-in { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); }
+  .legal-side ul { position: sticky; top: 24px; }
+  .legal-side a { padding: 7px 0; }
+}
+.legal { max-width: 860px; }
 .legal > h2:first-child { margin-top: 0 !important; }
 
 /* Marker scene on the home page */
