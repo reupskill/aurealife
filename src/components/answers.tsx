@@ -92,9 +92,9 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ["Price", [
     ["How much is it, and what does it cover?", <><p><strong>{price} for the whole year.</strong> About {perDay} a day.</p><p>That covers your reading, your plan, your team, and a second look where something needs checking again.</p></>],
     ["Can I pay in instalments?", "Not for now. It's one payment for the whole year, and we show the daily cost so it's easy to weigh up."],
-    ["Why is it yearly?", "Because one result only tells you about one day. A year is long enough to change something and see if it worked."],
+    ["Why is it yearly?", "Because one result only tells you about one day. Over a year, we can see what's changed in your body and shape your plan around it."],
     ["Is there anything I'd pay extra for?", "Treatment, medicines and hospital care aren't included. If you need them, that's with your own doctor or hospital, and we'll help you go prepared."],
-    ["I already have an HMO. Do I still need this?", "Keep your HMO. It helps with the bill when you're sick. Aurea is for the years before that."],
+    ["I already have an HMO. Do I still need this?", "Yes. Your HMO helps with the bill when you're sick. Aurea is there to help you not get sick in the first place. Keep both."],
     ["What if I change my mind?", "Talk to us. We'll go through your options clearly before you pay for anything."],
     ["Can my company pay for it?", Work],
   ]],
