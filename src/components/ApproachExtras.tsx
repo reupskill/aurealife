@@ -42,7 +42,7 @@ const YEAR: { when: string; think: string; text: string; photo: string; alt: str
   { when: "Day 1", think: "I'm fine. Just tired.", text: "You tell us about your life, and we take one blood draw. That's your part done.", photo: "one-tube", alt: "One Aurea sample tube with a yellow cap", position: "50% 50%", ui: About },
   { when: "Week 2", think: "So that's why.", text: "Everything we found, in plain words. What's going well comes first.", photo: "man-window", alt: "A man by a window in soft light", position: "50% 34%", ui: Found },
   { when: "Week 3", think: "I can do this.", text: "Habits and a lifestyle that fit you. Not a list of things to give up.", photo: "home-cooking", alt: "A couple preparing food together", position: "50% 40%", ui: Start },
-  { when: "Month 1", think: "Can I ask something?", text: "Any day, any question. A real person who knows your results answers.", photo: "away-call", alt: "Someone smiling at their phone", position: "42% 40%", ui: Ask },
+  { when: "Month 1", think: "Can I ask something?", text: "Any day, any question. The team looking after you knows your results, and answers.", photo: "away-call", alt: "Someone smiling at their phone", position: "42% 40%", ui: Ask },
   { when: "Month 6", think: "Is it working?", text: "We check your biomarkers again, next to your habits and lifestyle. If something isn't working, we change it.", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "38% 30%", ui: <Trend name="Iron" end="Month 6" /> },
   { when: "Month 12", think: "Look how far I've come.", text: "Your whole year, side by side. Next year builds on it, and so does every year after.", photo: "friends-beach", alt: "Friends together on a beach", position: "50% 45%", ui: Then },
 ];

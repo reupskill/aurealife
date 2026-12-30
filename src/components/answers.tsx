@@ -23,11 +23,10 @@ const MemberGets = (
   <p>Your results explained, a plan made for you, and a team to ask all year.</p>
   <ul>
     <li><strong>Your full reading</strong>, chosen for you from {site.markerCount} biomarkers</li>
-    <li><strong>Doctors, nutrition experts and specialists</strong> who read it together</li>
+    <li><strong>A world-class team</strong> of scientists, specialists and medical experts looking after you</li>
     <li><strong>One plan</strong> for food, movement, sleep and stress</li>
-    <li><strong>One-to-one time</strong> with a nutritionist</li>
     <li><strong>A second look</strong> where something needs checking again</li>
-    <li><strong>Someone to ask</strong>, all year</li>
+    <li><strong>A team to ask</strong>, all year</li>
   </ul>
   </>
 );

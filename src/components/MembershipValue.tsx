@@ -68,12 +68,12 @@ const Again = (
 );
 
 const TILES: { t: string; d: string; cls: string; photo?: string; alt?: string; position?: string; ui?: ReactNode }[] = [
-  { t: "Doctors, nutrition experts and specialists", d: "Behind every result.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
+  { t: "A world-class team looking after you", d: "Scientists, specialists and a medical team, working on your health together.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
   { t: "Your full reading", d: "", cls: "bn-tall bn-gold", ui: Reading },
   { t: "A plan made for you", d: "", cls: "bn-mist", ui: Plan },
-  { t: "Time one to one", d: "With a nutritionist.", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
+  { t: "Habits that fit your life", d: "", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },
   { t: "A second look", d: "", cls: "bn-mist", ui: Again },
-  { t: "Someone to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
+  { t: "A team to ask, all year", d: "", cls: "bn-wide bn-gold", ui: Chat },
   { t: "Your past results", d: "", cls: "bn-mint", ui: Papers },
   { t: "Your watch or ring", d: "", cls: "bn-wide bn-pine", ui: Wave },
   { t: "Your family, too", d: "", cls: "bn-wide bn-photo", photo: "garden-family", alt: "A family of four taking a photo together in a garden", position: "50% 35%" },
