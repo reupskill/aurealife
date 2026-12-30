@@ -455,6 +455,15 @@ function Share({ sex, close }: { sex: "f" | "m"; close: () => void }) {
   useEffect(() => {
     fetch(src).then((r) => r.blob()).then((b) => { file.current = new File([b], "aurea-check.jpg", { type: "image/jpeg" }); }).catch(() => {});
   }, [src]);
+  /** Sends the picture with the message as its caption. Where a browser can't attach pictures, WhatsApp opens with the
+      message, and its link shows the same design (public/share/check.jpg). */
+  async function send() {
+    const data = file.current ? { files: [file.current], text } : null;
+    if (data && navigator.canShare?.(data)) {
+      try { await navigator.share(data); return; } catch (e) { if ((e as Error).name === "AbortError") return; }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
   async function status() {
     const data = file.current ? { files: [file.current] } : null;
     if (data && navigator.canShare?.(data)) {
@@ -476,10 +485,10 @@ function Share({ sex, close }: { sex: "f" | "m"; close: () => void }) {
       <div className="ck-main">
         <div className="ck-top"><a href="/" className="logo" aria-label="Aurea home"><Logo /></a><button type="button" className="ck-plain" onClick={close}>Close</button></div>
         <h2 tabIndex={-1}>Who do you want to check next?</h2>
-        <p className="ck-help">They&apos;ll get this picture and a link to start their own.</p>
+        <p className="ck-help">They&apos;ll get this picture with your message and a link to start their own.</p>
         <img className="ck-card" src={src} width="1080" height="1350" alt="A card that says: I want more healthy years, so I just checked mine. I want them for you too." />
         <label className="ck-msg">Your message<textarea rows={4} maxLength={400} value={text} onChange={(e) => setText(e.target.value)} /></label>
-        <a className="btn" data-track="share_whatsapp" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Send on WhatsApp</a>
+        <button type="button" className="btn" data-track="share_whatsapp" onClick={send}>Send on WhatsApp</button>
         <div className="ck-two">
           <button type="button" className="btn btn-line" data-track="share_status" onClick={status}>Post to status</button>
           <button type="button" className="btn btn-line" data-track="share_copy" onClick={copy}>Copy link</button>
