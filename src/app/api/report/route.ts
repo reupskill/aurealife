@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   if (!before) captureServerEvent(request, "waitlist_signup", { source: "health-check", country, ...utm });
 
   try {
-    const pdf = await reportPdf(r);
+    const pdf = await reportPdf(r, answers);
     const id = await sendEmail({
       to: email,
       name: r.name,
