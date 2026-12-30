@@ -5,12 +5,13 @@ import { Backgrounds } from "./Backgrounds";
 import { Photo } from "./Photo";
 
 const WHEN = ["Week 1", "Month 1", "Month 3", "Month 6"];
-/* What to do, who is behind it, and the columns it runs across. The last ones are ours to do, not the member's. */
-const PLAN: { what: string; who: string; from: number; to: number; ours?: boolean }[] = [
-  { what: "Iron-rich meals", who: "Nutrition expert", from: 1, to: 4 },
-  { what: "Asleep by 10:30", who: "Clinical team", from: 1, to: 5 },
-  { what: "Strength, twice a week", who: "Doctor", from: 2, to: 5 },
-  { what: "We check your iron again", who: "Clinical team", from: 3, to: 5, ours: true },
+/* What it does for the member, how it happens, and the columns it runs across. Say what they gain first.
+   Never promise a result: the last line is what they're working towards. */
+const PLAN: { gain: string; how: string; from: number; to: number }[] = [
+  { gain: "You know why", how: "Low iron and short sleep. No more guessing.", from: 1, to: 4 },
+  { gain: "You know what to do", how: "Meals you already like, and a bedtime that fits your day.", from: 1, to: 5 },
+  { gain: "You're not doing it alone", how: "Message your team whenever you're stuck.", from: 2, to: 5 },
+  { gain: "You see if it's working", how: "We check your iron again.", from: 3, to: 5 },
 ];
 
 export function TeamBehind() {
@@ -26,18 +27,18 @@ export function TeamBehind() {
           </div>
           <div className="team-talk">
             <div className="plan-goal">
-              <h3 className="d3">You want more energy</h3>
-              <p className="body">We found low iron and short sleep. So this is your plan.</p>
+              <h3 className="d3">Always tired? Here&apos;s what six months can look like</h3>
             </div>
             <div className="plan">
               <div className="plan-when" aria-hidden="true">{WHEN.map((w) => <span key={w}>{w}</span>)}</div>
               <ul>
                 {PLAN.map((r) => (
-                  <li key={r.what} className={r.ours ? "ours" : undefined} style={{ gridColumn: `${r.from} / ${r.to}` }}>
-                    <strong>{r.what}</strong>{r.who}<span className="sr-only">, from {WHEN[r.from - 1].toLowerCase()}</span>
+                  <li key={r.gain} style={{ gridColumn: `${r.from} / ${r.to}` }}>
+                    <strong>{r.gain}</strong>{r.how}<span className="sr-only"> From {WHEN[r.from - 1].toLowerCase()}.</span>
                   </li>
                 ))}
               </ul>
+              <p className="plan-for"><strong>What it&apos;s all for</strong>Energy left at the end of the day, for the people you love.</p>
             </div>
           </div>
         </div>

@@ -64,6 +64,8 @@ const PER_DAY = {
 } as const;
 /** For answers that always speak in naira. */
 export const NAIRA = { price: PRICES.NGN, perDay: PER_DAY.NGN } as const;
+/** The same price, for answers written for people abroad. */
+export const ABROAD = { USD: PRICES.USD, GBP: PRICES.GBP } as const;
 export type Currency = keyof typeof PRICES;
 export const PRICE_NUM: Record<Currency, number> = { NGN: 300000, USD: 215, GBP: 170 };
 
