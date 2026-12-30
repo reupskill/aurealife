@@ -86,7 +86,7 @@ export function BiomarkersView() {
           </div>
           <p className="fine lib-fine">For general education, not medical advice. Talk to your own doctor about your results.</p>
         </section>
-        <JoinSection source="biomarkers" title="Read together, they tell your story" />
+        <JoinSection source="biomarkers" />
       </main>
       <SiteFooter joinHref="#join" />
     </>

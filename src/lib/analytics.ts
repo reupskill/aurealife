@@ -6,8 +6,8 @@ import posthog from "posthog-js";
  *
  * Privacy rules for event properties:
  * - never send an email, name, phone number or free text a visitor typed;
- * - never send Healthy Years Check answers. A score band is fine only with consent,
- *   and the server already stores it in Brevo when the visitor ticks the box.
+ * - never send Healthy Years Check answers, the score, the body age or anything in the report,
+ *   not even which options were skipped. Question numbers are fine.
  * Any key in BLOCKED_KEYS is dropped before sending, as a safety net.
  */
 export const POSTHOG_TOKEN = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN ?? "";

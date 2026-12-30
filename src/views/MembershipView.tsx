@@ -32,7 +32,7 @@ export function MembershipView() {
         <Rolling />
         <YearBand pricing={pricing} />
 
-        <JoinSection source="membership" title="Join the waitlist" />
+        <JoinSection source="membership" />
         <Faq start="Price" />
       </main>
       <SiteFooter joinHref="#join" />

@@ -1,6 +1,6 @@
-import { brevoConfigured, saveLead } from "@/lib/server/brevo";
+import { brevoConfigured, saveHeardAbout, saveLead } from "@/lib/server/brevo";
+import { HEARD_OPTIONS } from "@/lib/heard";
 import { captureServerEvent } from "@/lib/server/analytics";
-import { toPhone } from "@/lib/phone";
 
 /**
  * Waitlist sign-up.
@@ -11,6 +11,8 @@ import { toPhone } from "@/lib/phone";
  *
  * If neither is set, or saving fails, this returns an error so the form never tells
  * a visitor they joined when nothing was saved.
+ *
+ * The Healthy Years Check signs people up through /api/report instead.
  */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -18,14 +20,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // anything else (e.g. individual quiz answers) is dropped.
 const DETAIL_KEYS = [
   "name",
-  "phone",
   "organisation",
   "teamSize",
   "orgType",
   "role",
   "audience",
-  "score",
-  "band",
   "relation",
   "heardAbout",
   "heardAboutDetail",
@@ -66,12 +65,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
-  // Asked for by the Healthy Years Check only. Other forms don't send one.
-  if (details.phone || source === "health-check") {
-    details.phone = toPhone(details.phone ?? "");
-    if (!details.phone) return Response.json({ error: "Please check your phone number." }, { status: 400 });
-  }
-
   if (brevoConfigured()) {
     try {
       const country = request.headers.get("x-vercel-ip-country") ?? undefined;
@@ -103,6 +96,23 @@ export async function POST(request: Request) {
   }
 
   signupEvent(request, source, details);
+  return Response.json({ ok: true });
+}
+
+/** "How did you hear about us?", asked once someone has joined. */
+export async function PATCH(request: Request) {
+  const body = await request.json().catch(() => null);
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  const heard = String(body?.heardAbout ?? "").trim();
+  if (!EMAIL.test(email) || email.length > 254 || !HEARD_OPTIONS.includes(heard)) return Response.json({ error: "Invalid request." }, { status: 400 });
+  captureServerEvent(request, "waitlist_heard_about", { heard_about: heard });
+  if (brevoConfigured()) {
+    try {
+      await saveHeardAbout(email, heard);
+    } catch (err) {
+      console.error(err instanceof Error ? err.message : "Brevo update failed");
+    }
+  }
   return Response.json({ ok: true });
 }
 

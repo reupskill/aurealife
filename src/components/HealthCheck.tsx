@@ -1,416 +1,491 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
+/* The Healthy Years Check: a conversation, one question at a time, then the report.
+   Questions, replies and findings are in src/lib/check.ts. The answers stay in this tab (session storage) until the
+   person asks for their report, which /api/report works out again and emails. Nothing here sends an answer to analytics. */
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 import { utm } from "@/lib/canvas";
-import { toPhone } from "@/lib/phone";
-import { AREAS, QUESTIONS, result, scoreIf, visible, type Answers, type Area, type Question, type Result } from "@/lib/yearsTest";
+import { answered, BODY, CARE, chestTight, cleanAnswers, FIRST_NIGHT, group, heard, nameOf, ONLY, report, STEPS, TIGHT_CHEST, validAge, validName, visible, type Answers, type Step } from "@/lib/check";
+import { site, talkHref } from "@/lib/site";
+import { BodyMap } from "./BodyMap";
+import { Logo } from "./Logo";
 import { Photo } from "./Photo";
 
-/*
- * Healthy Years Check. Questions and scoring live in lib/yearsTest.ts.
- * It is a guide, never a diagnosis. Answers stay in this component: they are never saved, sent or tracked.
- * The result opens once the visitor joins the waitlist with an email and phone number. The score is only
- * sent along when they tick the box for it.
- */
+type Screen = "start" | "ask" | "pause" | "stop" | "back" | "gate" | "report" | "share";
+type Sent = { email: string; phone: string; token: string; ok: boolean; at: number };
+type Saved = { a: Answers; at: string; screen: Screen; paused: boolean; editing: boolean; sent: Sent | null };
+const EMPTY: Saved = { a: {}, at: "name", screen: "start", paused: false, editing: false, sent: null };
+export const CHECK_KEY = "aurea-check";
 
-type Stage = "intro" | "test" | "gate" | "result";
+const PART_PHOTO: Record<string, { name: string; position: string }> = {
+  Hello: { name: "headscarf", position: "50% 50%" },
+  "Your days": { name: "breakfast", position: "50% 50%" },
+  "Your nights": { name: "morning-light", position: "24% 50%" },
+  "Your people": { name: "group-hug", position: "45% 50%" },
+  "Your story": { name: "away-call", position: "42% 40%" },
+};
 
-export function HealthCheck({ source = "health-check" }: { source?: string }) {
-  const [stage, setStage] = useState<Stage>("intro");
-  const [at, setAt] = useState(0);
-  const [a, setA] = useState<Answers>({});
-  const [joined, setJoined] = useState<"" | "confirm" | "on" | "failed">("");
+const arr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : []);
+const labels = (s: Step, a: Answers): string => {
+  const v = a[s.id];
+  if (s.kind === "text") return nameOf(a);
+  if (s.kind === "number") return String(v);
+  if (s.kind === "care") return CARE.feel.concat(CARE.long).filter((x) => arr(v).includes(x.id)).map((x) => x.label).join(". ");
+  if (s.kind === "body" && arr(v)[0] === "none") return "All good";
+  const ids = Array.isArray(v) ? v : [v];
+  const names = s.options.filter((x) => ids.includes(x.id)).map((x) => x.label);
+  return names.length > 3 ? `${names.slice(0, 2).join(", ")} and ${names.length - 2} more` : names.join(", ");
+};
+
+export function HealthCheck({ friend = false }: { friend?: boolean }) {
+  const [s, setS] = useState<Saved>(EMPTY);
+  const [ready, setReady] = useState(false);
   const top = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const list = visible(a);
-  const q = list[Math.min(at, list.length - 1)];
-  // The drinks follow-up is counted until it's ruled out, so the total never grows.
-  const total = a.drinks ? list.length : QUESTIONS.length;
-  const r = useMemo(() => (stage === "gate" || stage === "result" ? result(a) : null), [stage, a]);
+  const moved = useRef(false);
+  const { a, screen } = s;
+  const set = (p: Partial<Saved>) => setS((x) => ({ ...x, ...p }));
 
-  // Analytics: only how far people get (question position). Never answers, score, band or age.
-  const furthest = useRef(-1);
+  // Pick up where they left off in this tab.
   useEffect(() => {
-    if (stage !== "test" || at <= furthest.current) return;
-    furthest.current = at;
-    if (at === 0) track("health_check_started", { source });
-    else track("health_check_question_answered", { source, step: at });
-  }, [stage, at, source]);
-  useEffect(() => () => clearTimeout(timer.current), []);
+    const t = window.setTimeout(() => {
+      try {
+        const raw = sessionStorage.getItem(CHECK_KEY);
+        if (raw) setS({ ...EMPTY, ...JSON.parse(raw) });
+      } catch {}
+      setReady(true);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try { sessionStorage.setItem(CHECK_KEY, JSON.stringify(s)); } catch {}
+  }, [s, ready]);
+  useEffect(() => {
+    if (!moved.current) return;
+    window.scrollTo(0, 0);
+    top.current?.querySelector<HTMLElement>("h1, h2")?.focus({ preventScroll: true });
+  }, [screen, s.at]);
 
-  function show(next: Stage, position = at) {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    setStage(next);
-    setAt(position);
-    requestAnimationFrame(() => {
-      const el = top.current;
-      (el?.querySelector<HTMLElement>("[data-focus]") ?? el)?.focus({ preventScroll: true });
-      if (el && (el.getBoundingClientRect().top < 0 || next === "result")) el.scrollIntoView({ behavior: "instant" });
+  const steps = visible(a);
+  const i = Math.max(0, steps.findIndex((x) => x.id === s.at));
+  const step = steps[i];
+
+  function begin() {
+    moved.current = true;
+    track("health_check_started", { from: friend ? "shared" : "site" });
+    set({ screen: "ask", at: "name" });
+  }
+  /** Saves an answer and moves on. */
+  function answer(v: string | string[]) {
+    moved.current = true;
+    const next: Answers = { ...a, [step.id]: v };
+    const list = visible(next);
+    const here = list.findIndex((x) => x.id === step.id);
+    // Only the questions everyone gets. A follow-up would give away the answer that called for it.
+    const main = STEPS.filter((x) => !x.when).findIndex((x) => x.id === step.id);
+    if (main >= 0 && !s.editing) track("health_check_question_answered", { question: main + 1, part: step.part });
+    if (step.id === "pregnant" && v === "yes") return set({ a: next, screen: "stop" });
+    if (s.editing) {
+      const gap = list.find((x) => !answered(x, next));
+      return set({ a: next, ...(gap ? { at: gap.id } : { screen: "back", editing: false }) });
+    }
+    const to = list[here + 1];
+    if (!to) return set({ a: next, screen: "back" });
+    set({ a: next, at: to.id, ...(to.id === FIRST_NIGHT && !s.paused ? { screen: "pause", paused: true } : {}) });
+  }
+  function back() {
+    moved.current = true;
+    if (screen === "pause") return set({ screen: "ask", at: steps[Math.max(0, i - 1)].id });
+    if (screen === "stop") return set({ screen: "ask", at: "pregnant" });
+    if (screen === "back") return set({ screen: "ask", at: steps[steps.length - 1].id });
+    if (screen === "gate") return set({ screen: "back" });
+    if (s.editing) return set({ screen: "back", editing: false });
+    if (i === 0) return set({ screen: "start" });
+    set({ at: steps[i - 1].id });
+  }
+  const go = (p: Partial<Saved>) => { moved.current = true; set(p); };
+
+  let body: ReactNode;
+  if (screen === "start") body = <Start friend={friend} onStart={begin} />;
+  else if (screen === "pause") body = (
+    <Cover photo="morning-light" position="20% 50%" title={`You're doing great, ${nameOf(a)}. Breathe in, and out.`} text="We're halfway. Now, tell us about your nights." breathe>
+      <button type="button" className="btn" onClick={() => go({ screen: "ask", at: FIRST_NIGHT })}>I&apos;m ready</button>
+      <button type="button" className="ck-plain" onClick={back}>Back</button>
+    </Cover>
+  );
+  else if (screen === "stop") body = (
+    <Cover photo="away-call" position="42% 40%" title={`Let's stop here for now, ${nameOf(a)}.`} text="This check isn't made for pregnancy or the first few months after it. Your doctor or midwife is the best person to talk to. We'd love to see you after.">
+      <a href="/" className="btn">Back to aurea</a>
+      <button type="button" className="ck-plain" onClick={back}>That&apos;s not right</button>
+    </Cover>
+  );
+  else if (screen === "report" || screen === "share") {
+    const clean = cleanAnswers(a);
+    body = !clean || !s.sent ? <Start friend={friend} onStart={begin} /> : screen === "share"
+      ? <Share sex={clean.sex === "m" ? "m" : "f"} close={() => go({ screen: "report" })} />
+      : <ReportView a={clean} sent={s.sent} setSent={(sent) => set({ sent })} share={() => go({ screen: "share" })} />;
+  } else {
+    const photo = PART_PHOTO[screen === "ask" ? step.part : "Your story"];
+    const done = screen === "ask" ? i / steps.length : screen === "back" ? 0.96 : 1;
+    body = (
+      <div className="ck">
+        <div className="ck-side" aria-hidden="true"><Photo name={photo.name} alt="" position={photo.position} sizes="50vw" /></div>
+        <div className="ck-main">
+          <div className="ck-top"><a href="/" className="logo" aria-label="Aurea home"><Logo /></a><button type="button" className="ck-plain" onClick={back}>Back</button></div>
+          <div className="ck-bar" role="progressbar" aria-label="How far you've got" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done * 100)}><i style={{ width: `${Math.max(4, done * 100)}%` }} /></div>
+          {screen === "ask" ? <Ask key={step.id} step={step} a={a} prev={s.editing ? undefined : steps[i - 1]} onAnswer={answer} /> : null}
+          {screen === "back" ? <ReadBack a={a} change={(id) => go({ screen: "ask", at: id, editing: true })} ok={() => go({ screen: "gate" })} /> : null}
+          {screen === "gate" ? <Gate a={a} sent={s.sent} onDone={(sent) => { track("health_check_completed"); go({ sent, screen: "report" }); }} /> : null}
+        </div>
+      </div>
+    );
+  }
+  // data-ph-block keeps the whole conversation out of session replays, on top of the rules in instrumentation-client.ts.
+  return <div ref={top} data-ph-block>{body}</div>;
+}
+
+function Cover({ photo, position, title, text, children, breathe }: { photo: string; position: string; title: string; text: string; children: ReactNode; breathe?: boolean }) {
+  return (
+    <div className={breathe ? "ck-cover ck-breathe" : "ck-cover"}>
+      <Photo name={photo} alt="" position={position} priority />
+      <a href="/" className="logo logo-light" aria-label="Aurea home"><Logo /></a>
+      <div className="ck-cover-in"><h1 tabIndex={-1}>{title}</h1><p>{text}</p>{children}</div>
+    </div>
+  );
+}
+
+function Start({ friend, onStart }: { friend: boolean; onStart: () => void }) {
+  return (
+    <Cover
+      photo={friend ? "group-hug" : "away-call"} position={friend ? "45% 60%" : "42% 40%"}
+      title={friend ? "Someone wants more healthy years for you." : "Hi. How are you, really?"}
+      text={friend ? "They've just checked theirs. Now it's your turn." : "Let's talk, the way friends do."}
+    >
+      <button type="button" className="btn" onClick={onStart}>Let&apos;s talk</button>
+      <p className="fine">Not suited to pregnancy.</p>
+    </Cover>
+  );
+}
+
+function Ask({ step, a, prev, onAnswer }: { step: Step; a: Answers; prev?: Step; onAnswer: (v: string | string[]) => void }) {
+  const [val, setVal] = useState<string | string[] | undefined>(a[step.id]);
+  const [err, setErr] = useState("");
+  const list = arr(val);
+  const photo = step.photo;
+
+  // The first answer that mentions a tight chest gets one calm line, in place of the usual reply.
+  const tight = Boolean(prev && chestTight(a) && !chestTight({ ...a, [prev.id]: undefined }));
+  const reply = prev?.reply?.(a) ?? "";
+
+  function pick(id: string) {
+    setVal(id);
+    window.setTimeout(() => onAnswer(id), 160);
+  }
+  function toggle(id: string) {
+    setErr("");
+    setVal(() => {
+      const now = list.filter((x) => x !== "none");
+      if (ONLY.has(id)) return list.includes(id) ? [] : [id];
+      const rest = now.filter((x) => !ONLY.has(x));
+      return rest.includes(id) ? rest.filter((x) => x !== id) : [...rest, id];
     });
   }
-  function advance(answers: Answers) {
-    const n = visible(answers).length;
-    if (at + 1 < n) show("test", at + 1);
-    else if (joined) show("result");
-    else {
-      track("health_check_completed", { source, questions: n });
-      show("gate");
-    }
-  }
-  function choose(id: string) {
-    if (timer.current) return;
-    const next = { ...a, [q.id]: id };
-    setA(next);
-    // A short pause, so people see what they picked before the next question.
-    timer.current = setTimeout(() => advance(next), 260);
-  }
-  const back = () => (at === 0 ? show("intro", 0) : show("test", at - 1));
-
-  if (stage === "intro") {
-    return (
-      <div className="hc" ref={top} tabIndex={-1}>
-        <Side photo="teal-smile" />
-        <div className="hc-main hc-intro">
-          <h2 className="d2">How old is your body, really?</h2>
-          <p className="body">Stairs, traffic, late nights, bad days. Answer a few questions about ordinary life, and we&apos;ll read the pattern behind them.</p>
-          <p className="body">You&apos;ll get your <strong>body age</strong> and your <strong>Healthy Years Score</strong>.</p>
-          <div className="hc-nav"><button type="button" className="btn" onClick={() => show("test", 0)}>Start</button></div>
-          <p className="fine">About five minutes. To see your result, you&apos;ll need to leave your email and phone number, which also puts you on our waitlist. For adults, and not suited to pregnancy.</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (stage === "test") {
-    return (
-      <div className="hc" ref={top} tabIndex={-1}>
-        <Side photo={q.photo} />
-        <div className="hc-main">
-          <div className="hc-prog">
-            <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={at + 1}><i style={{ width: `${((at + 1) / total) * 100}%` }} /></div>
-            <button type="button" className="hc-back" onClick={back}>Back</button>
-            <span className="fine">{at + 1} of {total}</span>
-          </div>
-          <div className="hc-qn" key={q.id}>
-            <h2 className="d2" id="hc-ask" tabIndex={-1} data-focus>{q.ask}</h2>
-            {q.help ? <p className="body">{q.help}</p> : null}
-            {q.kind === "age" ? <Age value={(a.age as string) ?? ""} set={(age) => setA({ ...a, age })} next={() => advance(a)} /> : null}
-            {q.kind === "balance" ? <Timer /> : null}
-            {q.kind === "scale" ? <Scale q={q} value={a[q.id] as string} choose={choose} /> : null}
-            {q.kind === "pick" || q.kind === "balance" ? (
-              <div className="hc-picks" role="group" aria-labelledby="hc-ask">
-                {q.options.map((o) => <button key={o.id} type="button" className={o.id === "skip" ? "hc-skip" : undefined} aria-pressed={a[q.id] === o.id} onClick={() => choose(o.id)}>{o.label}</button>)}
-              </div>
-            ) : null}
-            {q.kind === "many" ? <Many q={q} value={(a[q.id] as string[]) ?? []} set={(v) => setA({ ...a, [q.id]: v })} next={() => advance(a)} /> : null}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (stage === "gate" && r) {
-    return (
-      <div className="hc" ref={top} tabIndex={-1}>
-        <Side photo="group-hug" />
-        <Gate source={source} r={r} back={() => show("test", list.length - 1)} open={(how) => { setJoined(how); show("result"); }} />
-      </div>
-    );
-  }
-
-  return r ? (
-    <div className="hc hc-result" ref={top} tabIndex={-1}>
-      <Outcome r={r} a={a} joined={joined} again={() => { setA({}); show("intro", 0); }} />
-    </div>
-  ) : null;
-}
-
-/** Where the people are in the wide photos, so a tall crop keeps their faces. */
-const FACES: Record<string, string> = { "morning-light": "18% 50%", "teal-smile": "62% 50%", "friends-beach": "8% 50%", cooking: "35% 50%", swimmers: "46% 50%", "older-couple": "56% 50%", consultation: "33% 50%" };
-
-function Side({ photo }: { photo: string }) {
-  return <div className="hc-side" aria-hidden="true"><Photo name={photo} alt="" position={FACES[photo]} sizes="(min-width: 900px) 460px, 1px" /></div>;
-}
-
-function Age({ value, set, next }: { value: string; set: (v: string) => void; next: () => void }) {
-  const [error, setError] = useState("");
-  function submit(e: FormEvent) {
+  function typed(e: FormEvent) {
     e.preventDefault();
-    const n = Number(value);
-    if (n >= 18 && n <= 100) next();
-    else setError(value && n < 18 ? "This one is for adults, 18 and over." : "Please check your age.");
+    if (step.kind === "text") {
+      const n = validName(String(val ?? ""));
+      return n ? onAnswer(n) : setErr("Just your first name, in letters.");
+    }
+    const n = String(val ?? "").trim();
+    if (validAge(n)) return onAnswer(n);
+    setErr(Number(n) > 0 && Number(n) < 18 ? "This check is for people aged 18 and over." : "Could you check that number?");
+  }
+
+  const care = (at: 0 | 1, id: string) => {
+    const next = [at === 0 ? id : list[0] ?? "", at === 1 ? id : list[1] ?? ""];
+    setVal(next);
+    setErr("");
+  };
+
+  return (
+    <div className="ck-ask">
+      {photo ? <div className="ck-photo"><Photo name={photo.name} alt="" position={photo.position} sizes="390px" /></div> : null}
+      {prev ? <p className="ck-said"><span className="sr-only">You said: </span>{labels(prev, a)}</p> : null}
+      {tight ? <p className="ck-tight">{TIGHT_CHEST}</p> : reply ? <p className="ck-reply">{reply}</p> : null}
+      <h2 tabIndex={-1}>{step.ask}</h2>
+      {step.help ? <p className="ck-help">{step.help}</p> : null}
+
+      {step.kind === "pick" ? (
+        <div className="ck-opts" role="group" aria-label={step.ask}>
+          {step.options.map((x) => <button key={x.id} type="button" aria-pressed={val === x.id} onClick={() => pick(x.id)}>{x.label}</button>)}
+        </div>
+      ) : null}
+
+      {step.kind === "text" || step.kind === "number" ? (
+        <form className="ck-type" onSubmit={typed}>
+          <input className="field" aria-label={step.ask} value={String(val ?? "")} onChange={(e) => { setVal(e.target.value); setErr(""); }}
+            {...(step.kind === "text" ? { autoComplete: "given-name", maxLength: 30 } : { inputMode: "numeric" as const, pattern: "[0-9]*", maxLength: 3 })} />
+          {err ? <p role="alert" className="ck-err">{err}</p> : null}
+          <button type="submit" className="btn">Next</button>
+        </form>
+      ) : null}
+
+      {step.kind === "many" ? (
+        <>
+          <div className="ck-opts" role="group" aria-label={step.ask}>
+            {step.options.map((x) => <button key={x.id} type="button" aria-pressed={list.includes(x.id)} onClick={() => toggle(x.id)}>{x.label}</button>)}
+          </div>
+          <button type="button" className="btn ck-next" disabled={!list.length} onClick={() => onAnswer(list)}>Next</button>
+        </>
+      ) : null}
+
+      {step.kind === "body" ? (
+        <>
+          <BodyMap value={list} toggle={toggle} />
+          <div className="ck-chips">
+            {BODY.slice(10).map((x) => <button key={x.id} type="button" aria-pressed={list.includes(x.id)} onClick={() => toggle(x.id)}>{x.label}</button>)}
+          </div>
+          <div className="ck-two">
+            {list.some((x) => x !== "none") ? <button type="button" className="btn" onClick={() => onAnswer(list.filter((x) => x !== "none"))}>Next, with {list.length} chosen</button> : null}
+            <button type="button" className="btn btn-line" onClick={() => onAnswer(["none"])}>All good</button>
+          </div>
+        </>
+      ) : null}
+
+      {step.kind === "care" ? (
+        <>
+          <div className="ck-chips" role="group" aria-label={step.ask}>
+            {CARE.feel.map((x) => <button key={x.id} type="button" aria-pressed={list[0] === x.id} onClick={() => care(0, x.id)}>{x.label}</button>)}
+          </div>
+          <p className="ck-sub">How long has it been there?</p>
+          <div className="ck-chips" role="group" aria-label="How long has it been there?">
+            {CARE.long.map((x) => <button key={x.id} type="button" aria-pressed={list[1] === x.id} onClick={() => care(1, x.id)}>{x.label}</button>)}
+          </div>
+          <button type="button" className="btn ck-next" disabled={!list[0] || !list[1]} onClick={() => onAnswer(list)}>Next</button>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+function ReadBack({ a, change, ok }: { a: Answers; change: (id: string) => void; ok: () => void }) {
+  return (
+    <div className="ck-ask">
+      <h2 tabIndex={-1}>Thank you for being so open, {nameOf(a)}. Did we hear you right?</h2>
+      <ul className="ck-lines">
+        {heard(a).map((x) => <li key={x.id}><span>{x.text}</span><button type="button" onClick={() => change(x.id)} aria-label={`Change: ${x.text}`}>Change</button></li>)}
+      </ul>
+      <button type="button" className="btn ck-next" onClick={ok}>Yes, that&apos;s me</button>
+    </div>
+  );
+}
+
+type Reply = { ok?: boolean; sent?: boolean; token?: string; error?: string };
+/** Returns what the server said, or null when we couldn't reach it or it couldn't help. */
+async function send(a: Answers, email: string, phone: string, token: string, company = ""): Promise<{ status: number; body: Reply }> {
+  try {
+    const res = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, phone, answers: a, company, ...(token ? { token } : {}), ...utm() }) });
+    return { status: res.status, body: await res.json().catch(() => ({})) };
+  } catch {
+    return { status: 0, body: {} };
+  }
+}
+
+function Gate({ a, sent, onDone }: { a: Answers; sent: Sent | null; onDone: (s: Sent) => void }) {
+  const [email, setEmail] = useState(sent?.email ?? "");
+  const [phone, setPhone] = useState(sent?.phone ?? "");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setErr("");
+    const company = String(new FormData(e.currentTarget).get("company") ?? "");
+    const { status, body } = await send(a, email, phone, sent?.token ?? "", company);
+    setBusy(false);
+    if (status === 400) return setErr(body.error ?? "Could you check those details?");
+    // If our side fails, they still get to read their report, and can try the email again from there.
+    onDone({ email: email.trim(), phone, token: body.token ?? sent?.token ?? "", ok: status === 200 && Boolean(body.sent), at: Date.now() });
   }
   return (
-    <form className="hc-age" onSubmit={submit} noValidate>
-      <label htmlFor="hc-age" className="sr-only">Your age in years</label>
-      <input id="hc-age" className="field" inputMode="numeric" autoComplete="off" value={value} aria-invalid={Boolean(error)} aria-describedby={error ? "hc-age-e" : undefined} onChange={(e) => { setError(""); set(e.target.value.replace(/\D/g, "").slice(0, 3)); }} />
-      <button type="submit" className="btn">Next</button>
-      {error ? <p id="hc-age-e" className="hc-err" role="alert">{error}</p> : null}
+    <form className="ck-ask ck-gate" onSubmit={submit}>
+      <p className="ck-reply">That&apos;s everything. Thank you for talking to us, {nameOf(a)}.</p>
+      <h2 tabIndex={-1}>Where should we send your report, {nameOf(a)}?</h2>
+      <p className="ck-help">You&apos;ll join our free waitlist too.</p>
+      <label>Email address<input className="field" type="email" required autoComplete="email" autoCapitalize="none" maxLength={254} value={email} onChange={(e) => { setEmail(e.target.value); setErr(""); }} /></label>
+      <label>Phone number<input className="field" type="tel" required autoComplete="tel" maxLength={24} value={phone} onChange={(e) => { setPhone(e.target.value); setErr(""); }} /></label>
+      <input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+      {err ? <p role="alert" className="ck-err">{err}</p> : null}
+      <button type="submit" className="btn ck-next" disabled={busy}>{busy ? "Getting your report ready…" : "Agree and send my report"}</button>
+      <p className="fine ck-agree">By tapping, you agree to <a href="/privacy#s4" target="_blank" rel="noreferrer">how we use your answers</a>.</p>
     </form>
   );
 }
 
-function Scale({ q, value, choose }: { q: Question; value?: string; choose: (id: string) => void }) {
-  return (
-    <div className="hc-scale" role="group" aria-labelledby="hc-ask">
-      <div>{q.options.map((o) => <button key={o.id} type="button" aria-label={o.label} aria-pressed={value === o.id} onClick={() => choose(o.id)} />)}</div>
-      <p aria-hidden="true"><span>{q.options[0].label}</span><span>{q.options[q.options.length - 1].label}</span></p>
-    </div>
-  );
-}
-
-function Many({ q, value, set, next }: { q: Question; value: string[]; set: (v: string[]) => void; next: () => void }) {
-  function toggle(id: string) {
-    if (value.includes(id)) set(value.filter((x) => x !== id));
-    else set(id === "none" ? ["none"] : [...value.filter((x) => x !== "none"), id]);
-  }
-  return (
-    <>
-      <div className="hc-picks" role="group" aria-labelledby="hc-ask">
-        {q.options.map((o) => <button key={o.id} type="button" aria-pressed={value.includes(o.id)} onClick={() => toggle(o.id)}>{o.label}</button>)}
-      </div>
-      <div className="hc-nav"><button type="button" className="btn" disabled={!value.length} onClick={next}>Next</button></div>
-    </>
-  );
-}
-
-function Timer() {
-  const [left, setLeft] = useState<number | null>(null);
-  useEffect(() => {
-    if (!left) return;
-    const t = setTimeout(() => setLeft(left - 1), 1000);
-    return () => clearTimeout(t);
-  }, [left]);
-  return (
-    <div className="hc-timer">
-      <button type="button" className="btn btn-line" disabled={Boolean(left)} onClick={() => setLeft(10)}>{left === null ? "Start ten seconds" : left ? `${left}` : "Time’s up. Go again?"}</button>
-      <span className="sr-only" role="status">{left === 0 ? "Ten seconds are up" : left === 10 ? "Ten seconds started" : ""}</span>
-    </div>
-  );
-}
-
-function Gate({ source, r, back, open }: { source: string; r: Result; back: () => void; open: (how: "confirm" | "on" | "failed") => void }) {
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; form?: string }>({});
+function ReportView({ a, sent, setSent, share }: { a: Answers; sent: Sent; setSent: (s: Sent) => void; share: () => void }) {
+  const r = report(a);
+  const [sheet, setSheet] = useState<"" | "change" | "done">("");
+  const [email, setEmail] = useState(sent.email);
+  const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const box = useRef<HTMLDialogElement>(null);
+  const look = group(r, "look"), eye = group(r, "eye"), well = group(r, "well");
+  const kind = r.sex === "m" ? { cover: "man-window", at: "50% 34%", next: "young-man", nextAt: "50% 20%" } : { cover: "floral", at: "50% 14%", next: "video-call", nextAt: "50% 30%" };
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (busy) return;
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const phone = toPhone(String(data.get("phone") ?? ""));
-    const found: typeof errors = {};
-    if (!name) found.name = "What should we call you?";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) found.email = "Please check your email address.";
-    if (!phone) found.phone = "Please check your number. Outside Nigeria, start with your country code, like +44.";
-    setErrors(found);
-    const first = Object.keys(found)[0];
-    if (first) return form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+  useEffect(() => {
+    const d = box.current;
+    if (!d) return;
+    if (sheet && !d.open) d.showModal();
+    if (!sheet && d.open) d.close();
+  }, [sheet]);
 
+  async function resend(to: string) {
     setBusy(true);
-    const details: Record<string, string> = { name, phone };
-    if (data.get("share")) {
-      details.score = String(r.score);
-      details.band = r.band;
-    }
-    try {
-      const res = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, company: data.get("company"), source: "health-check", details, ...utm() }) });
-      const body = await res.json().catch(() => ({}));
-      if (res.status === 400) return setErrors({ form: body.error || "Please check your details." });
-      if (!res.ok) throw new Error(`Waitlist responded ${res.status}`);
-      track("lead_form_submitted", { source });
-      open(body.confirm ? "confirm" : "on");
-    } catch {
-      // Our side failed, not theirs: they still get the result, and are told their place wasn't saved.
-      open("failed");
-    } finally {
-      setBusy(false);
-    }
+    setErr("");
+    const { status, body } = await send(a, to, sent.phone, sent.token);
+    setBusy(false);
+    if (status !== 200 || !body.sent) return setErr(body.error ?? "We couldn't send it just now. Please try again in a moment.");
+    setSent({ ...sent, email: to, token: body.token ?? sent.token, ok: true, at: Date.now() });
+    setSheet("done");
+  }
+  function change(e: FormEvent) {
+    e.preventDefault();
+    const to = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) return setErr("That email doesn't look right. Could you check it?");
+    resend(to);
   }
 
-  const field = (name: "name" | "email" | "phone", label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <div className="hc-field">
-      <label htmlFor={`hc-${name}`}>{label}</label>
-      <input id={`hc-${name}`} name={name} className="field" aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? `hc-${name}-e` : undefined} {...props} />
-      {errors[name] ? <p id={`hc-${name}-e`} className="hc-err" role="alert">{errors[name]}</p> : null}
-    </div>
-  );
-
   return (
-    <div className="hc-main hc-intro">
-      <h2 className="d2" tabIndex={-1} data-focus>Your result is ready.</h2>
-      <p className="body">Tell us where to reach you, and it opens straight away. You&apos;ll also join the Aurea waitlist, which is free.</p>
-      <form className="hc-gate" onSubmit={submit} noValidate>
-        {field("name", "First name", { autoComplete: "given-name", maxLength: 80 })}
-        {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", maxLength: 254 })}
-        {field("phone", "Phone number", { type: "tel", inputMode: "tel", autoComplete: "tel", maxLength: 24, placeholder: "0803 123 4567" })}
-        <input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
-        <label className="hc-tick"><input type="checkbox" name="share" /><span>Send Aurea my score too, so the team can talk it through with me. Optional.</span></label>
-        {errors.form ? <p className="hc-err" role="alert">{errors.form}</p> : null}
-        <div className="hc-nav">
-          <button type="submit" className="btn" disabled={busy}>{busy ? "Opening…" : "Join and see my result"}</button>
-          <button type="button" className="btn btn-line" onClick={back}>Back</button>
+    <div className="rp">
+      <header className="rp-head">
+        <Photo name={kind.cover} alt="" position={kind.at} priority />
+        <a href="/" className="logo logo-light" aria-label="Aurea home"><Logo /></a>
+        <div><h1 tabIndex={-1}>{r.title}</h1><p>{r.summary}</p></div>
+      </header>
+      <main className="rp-body">
+        <div className="rp-sent" role="status">
+          <span>{sent.ok ? <>Your report is on its way to {sent.email}</> : <>We couldn&apos;t send your report to {sent.email} yet</>}</span>
+          <button type="button" onClick={() => { setEmail(sent.email); setErr(""); setSheet("change"); }}>{sent.ok ? "Change" : "Try again"}</button>
         </div>
-        <p className="fine">By joining, you agree that Aurea can email, call or message you about your place and our membership. You can stop at any time. Your answers stay on this page and aren&apos;t sent to us. <a className="link" href="/privacy" target="_blank">Privacy Notice</a></p>
-      </form>
-    </div>
-  );
-}
 
-/** What each area sounds like when it helps, when it doesn't, and one place to start. */
-const SAYS: Record<Area, { good: string; low: string; start: string }> = {
-  movement: { good: "Stairs, pace and balance all say your body gets used.", low: "Stairs, pace and balance say your body is asked to do very little.", start: "Take one fast walk a day, long enough to lose your breath" },
-  sleep: { good: "Your nights are steady, and your mornings show it.", low: "Your nights and mornings don't add up to real rest.", start: "Pick one wake-up time and keep it for two weeks, weekends too" },
-  food: { good: "What you reach for without thinking is mostly good for you.", low: "What you reach for without thinking is mostly sugar and starch.", start: "Fill half of one plate a day with vegetables, and make water your first drink" },
-  calm: { good: "Bad days happen to you, and then they end.", low: "Bad days stay with you long after they're over.", start: "Write down tomorrow's worry before bed, then close the book" },
-  people: { good: "You have people to call and reasons to get up. Both matter more than most think.", low: "You may be carrying more on your own than you need to.", start: "Make one standing plan a week with someone who makes you laugh" },
-  waist: { good: "Your shape has held steady, which is a quiet good sign.", low: "Your waist has been growing, and that's where weight matters most.", start: "Watch your waist, not the scale. Check it with the string once a month" },
-  habits: { good: "Smoke and drink aren't taking years from you.", low: "Nothing else you told us weighs as much as this.", start: "Ask a doctor or pharmacist for help to stop smoking. It works better than willpower alone" },
-  history: { good: "Nothing in your history is pulling you back.", low: "You already have something that needs looking after.", start: "Keep every follow-up for the condition you know about" },
-  feel: { good: "You feel well, and that tends to be worth listening to.", low: "You don't feel as well as you'd like. That's worth taking seriously.", start: "Tell a doctor what \"not quite right\" feels like, even if it sounds small" },
-};
+        {r.mode === "doctor" ? <p className="ck-tight">{r.doctor}</p> : null}
+        {r.mode === "support" ? <Support text={r.doctor} /> : null}
 
-function headline(r: Result) {
-  const d = r.bodyAge - r.age;
-  if (d <= -2) return ["Younger than your birthday says.", `The pattern in your answers looks more like someone ${-d} years younger. Keep doing what you're doing, and find out if the inside agrees.`];
-  if (d < 2) return ["Right around your real age.", "You're holding steady. A few small shifts would start to turn the clock in your favour."];
-  if (d < 6) return ["A little ahead of your birthday.", `The pattern in your answers looks more like someone ${d} years older. Some of what's behind it can move.`];
-  return ["Your body is working hard.", "Several things are adding up at once. This isn't a diagnosis, but it's a good reason to see a doctor soon and start with one change below."];
-}
-
-function Outcome({ r, a, joined, again }: { r: Result; a: Answers; joined: string; again: () => void }) {
-  const [title, text] = headline(r);
-  const good = r.areas.filter((x) => x.level >= 75).sort((x, y) => x.years - y.years).slice(0, 2);
-  const low = r.areas.filter((x) => x.years > 0.3).sort((x, y) => y.years - x.years);
-  const habit = ["some", "daily"].includes(a.smoke as string) ? SAYS.habits.start : a.smoke === "recent" ? "Stay stopped. The longer you leave smoking behind, the more you get back" : a.drinks !== "0" ? "Keep a few more nights a week free of alcohol, and stop at two on the others" : "";
-  const moves = r.areas.filter((x) => x.level < 80 && x.key !== "history" && x.key !== "feel" && (x.key !== "habits" || habit)).sort((x, y) => scoreIf(r, y.key) - scoreIf(r, x.key)).slice(0, 3);
-  const level = (k: Area) => r.areas.find((x) => x.key === k)!.level;
-  const told = (a.told as string[]) ?? [];
-  const known = told.some((t) => !["none", "unseen"].includes(t));
-
-  const ask: string[] = [];
-  if (a.clothes === "loose") ask.push("See a doctor soon about your clothes getting looser. Losing weight without trying should always be looked at.");
-  if (level("calm") < 30 && level("people") < 40) ask.push("If most days feel heavy, please tell someone you trust, or a doctor. You don't have to wait until it's worse.");
-  if (known) ask.push("Keep to the plan your doctor has given you. Take this along as something to talk through.");
-  if (a.balance === "c") ask.push("Mention your balance to a doctor, especially if you've had a fall.");
-  if (a.blood !== "year") ask.push(a.blood === "never" ? "Have your blood tested. You've never had it done while well, so there's nothing yet to compare against." : "Have your blood tested again. It's been a while, and most early changes can't be felt.");
-  if (told.includes("unseen")) ask.push("Book a check-up, even though nothing is wrong. That's the best time for one.");
-  if (!told.includes("bp")) ask.push("Have your blood pressure measured this month. Many pharmacies do it in minutes.");
-
-  return (
-    <>
-      <div className="hc-hero">
-        <div>
-          <p className="fine">Your body age</p>
-          <p className="hc-num">{r.bodyAge}</p>
-          <p className="fine">Likely between {r.range[0]} and {r.range[1]}. You&apos;re {r.age}.</p>
-        </div>
-        <div className="hc-say">
-          <h2 className="d2" tabIndex={-1} data-focus>{title}</h2>
-          <p className="body">{text}</p>
-        </div>
-        <div className="hc-dial" role="img" aria-label={`Healthy Years Score, ${r.score} out of 100`}>
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53" /><circle cx="60" cy="60" r="53" strokeDasharray={`${(r.score / 100) * 333} 333`} transform="rotate(-90 60 60)" /></svg>
-          <p>{r.score}<small>Healthy Years Score</small></p>
-        </div>
-      </div>
-
-      {joined === "confirm" ? <p className="hc-note hc-noprint" role="status">You&apos;re almost on the waitlist. Open the email we&apos;ve just sent you and tap the button to keep your place.</p> : null}
-      {joined === "failed" ? <p className="hc-note hc-noprint" role="alert"><span>Here&apos;s your result, but we couldn&apos;t save your place on the waitlist. <a className="link" href="#join">Please join again below.</a></span></p> : null}
-
-      <div className="hc-cols">
-        <section aria-labelledby="hc-read">
-          <h3 id="hc-read" className="d3">What we noticed</h3>
-          <ul className="hc-lines">
-            {good.map((x) => <li key={x.key}><strong>{AREAS[x.key].name}</strong>{SAYS[x.key].good}</li>)}
-            {low.slice(0, 2).map((x) => <li key={x.key} className="is-low"><strong>{AREAS[x.key].name}</strong>{SAYS[x.key].low}</li>)}
-          </ul>
-        </section>
-        <section aria-labelledby="hc-parts">
-          <h3 id="hc-parts" className="d3">Your pattern</h3>
-          <ul className="hc-parts">
-            {r.areas.map((x) => (
-              <li key={x.key} className={x.level < 40 ? "low" : x.level < 70 ? "fair" : undefined}>
-                <span>{AREAS[x.key].name}</span><b aria-hidden="true"><i style={{ width: `${Math.max(4, x.level)}%` }} /></b><span className="sr-only">{x.level} out of 100</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        {moves.length ? (
-          <section aria-labelledby="hc-move">
-            <h3 id="hc-move" className="d3">Where to start</h3>
-            <ul className="hc-lines">
-              {moves.map((x) => { const to = scoreIf(r, x.key); return <li key={x.key}>{x.key === "habits" ? habit : SAYS[x.key].start}.{to > r.score ? <em>Score {r.score} to {to}</em> : null}</li>; })}
-            </ul>
-          </section>
+        {well.length ? (
+          <section><h2>Looking well</h2><p className="rp-well">{well.map((x) => `${x.line}.`).join(" ")}</p></section>
         ) : null}
-        <section aria-labelledby="hc-next">
-          <h3 id="hc-next" className="d3">Worth checking properly</h3>
-          <ul className="hc-lines">{ask.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>
-        </section>
-      </div>
+        {look.length ? (
+          <section><h2>Worth a closer look</h2><dl>{look.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.line}</dd></div>)}</dl></section>
+        ) : null}
+        {eye.length ? (
+          <section><h2>Keep an eye on</h2><dl>{eye.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.line}</dd></div>)}</dl></section>
+        ) : null}
+        {r.mode === "calm" && r.doctor ? <p className="rp-doc">{r.doctor}</p> : null}
 
-      <Method r={r} />
+        {r.mode === "support" ? null : (
+          <div className="rp-ours">
+            <div><Photo name={kind.next} alt="" position={kind.nextAt} sizes="560px" /></div>
+            <h2>You won&apos;t have to work it out alone</h2>
+            <p>We check more than 150 biomarkers to help find what&apos;s behind how you&apos;re feeling. Then doctors, nutrition experts and specialists make a plan with you, and we stay all year.</p>
+            {sent.ok ? <p className="rp-on">You&apos;re on the waitlist. We&apos;ll let you know when it&apos;s your turn.</p> : null}
+            <a href={talkHref()} className="btn" data-track="report_talk">Talk to us to find out more</a>
+            {site.concierge.whatsapp ? null : <p className="fine">{site.concierge.email}</p>}
+          </div>
+        )}
 
-      <div className="hc-nav hc-noprint">
-        <a href="/membership" className="btn">See what Aurea can measure</a>
-        <button type="button" className="btn btn-line" onClick={() => window.print()}>Print or save</button>
-        <button type="button" className="btn btn-line" onClick={again}>Take it again</button>
-      </div>
-      <p className="fine">A guide, not a diagnosis. A good result is never a reason to skip a check or ignore a symptom.</p>
-    </>
+        {r.mode === "calm" || r.mode === "well" ? (
+          <div className="rp-share">
+            <h2>Who else would you want to check?</h2>
+            <p>Send it to someone you love. They won&apos;t see anything about you.</p>
+            <button type="button" className="btn btn-line" data-track="report_share" onClick={share}>Send it to someone</button>
+          </div>
+        ) : null}
+
+        <p className="fine">This is based only on what you told us. It isn&apos;t a diagnosis. Joining Aurea gives us a proper view of what&apos;s happening inside.</p>
+        <details className="rp-how">
+          <summary>How we worked it out</summary>
+          <p>We look at what you told us together, not one answer at a time. Some answers matter more than others, and we let you know when we&apos;re unsure. It can&apos;t see inside you. Your biomarkers can.</p>
+        </details>
+      </main>
+
+      <dialog ref={box} className="rp-sheet" onClose={() => setSheet("")} aria-labelledby="sheet-h">
+        {sheet === "done" ? (
+          <div>
+            <h2 id="sheet-h">Done. It&apos;s going to {sent.email}</h2>
+            <p>Give it a few minutes. If you can&apos;t see it, look in your spam folder.</p>
+            {err ? <p role="alert" className="ck-err">{err}</p> : null}
+            <button type="button" className="btn" onClick={() => setSheet("")}>Back to my report</button>
+            <button type="button" className="ck-plain" disabled={busy} onClick={() => resend(sent.email)}>{busy ? "Sending…" : "Send it again"}</button>
+          </div>
+        ) : (
+          <form onSubmit={change} noValidate>
+            <h2 id="sheet-h">Where should it go instead?</h2>
+            <label>Email address<input className="field" type="email" autoComplete="email" autoCapitalize="none" maxLength={254} value={email} onChange={(e) => { setEmail(e.target.value); setErr(""); }} /></label>
+            {err ? <p role="alert" className="ck-err">{err}</p> : null}
+            <button type="submit" className="btn" disabled={busy}>{busy ? "Sending…" : "Send it here"}</button>
+            <button type="button" className="ck-plain" onClick={() => setSheet("")}>Keep {sent.email}</button>
+          </form>
+        )}
+      </dialog>
+    </div>
   );
 }
 
-const years = (n: number) => { const v = Math.abs(n).toFixed(1); return v === "0.0" ? "0" : `${n > 0 ? "+" : "−"}${v}`; };
-
-/** How the score and body age are worked out, using the visitor's own numbers. Only ever shown with a result. */
-function Method({ r }: { r: Result }) {
-  const sum = r.areas.reduce((s, x) => s + x.years, 0);
-  const trimmed = Math.round(r.age + sum) !== r.bodyAge;
-  const weights = r.areas.map((x) => ({ key: x.key, w: AREAS[x.key].worst - AREAS[x.key].best }));
-  const all = weights.reduce((s, x) => s + x.w, 0);
+function Support({ text }: { text: string }) {
   return (
-    <section className="hc-method hc-noprint" aria-labelledby="hc-how">
-      <h3 id="hc-how" className="d2">How we measure it</h3>
-      <div className="faq">
-        <details>
-          <summary>We read patterns, not answers</summary>
-          <div><p>No single answer decides anything. The third floor, where you walk among friends, and the last time you lost your breath all say something about how your body moves. Put together, they say more than &ldquo;do you exercise?&rdquo; ever could.</p></div>
-        </details>
-        <details>
-          <summary>Some things count more than others</summary>
-          <div>
-            <p>The more years something tends to add or take away, the more it counts towards your score.</p>
-            <ul className="hc-parts">{[...weights].sort((x, y) => y.w - x.w).map((x) => <li key={x.key}><span>{AREAS[x.key].name}</span><b aria-hidden="true"><i style={{ width: `${(x.w / weights[6].w) * 100}%` }} /></b><span className="hc-pts">{Math.round((x.w / all) * 100)}%</span></li>)}</ul>
-            {r.held ? <p>One heavy weight can hold the whole score down, however good the rest is. It&apos;s holding yours at {r.score}.</p> : null}
-          </div>
-        </details>
-        <details>
-          <summary>Your answers check each other</summary>
-          <div><p>We ask about the same thing from different sides, sometimes the other way round. When the answers agree, we&apos;re surer and the range is narrow. When they don&apos;t, we widen it.</p><p>{r.agreement === "close" ? "Yours told the same story almost every time." : r.agreement === "mixed" ? "Yours mostly agreed, with a few surprises." : "Yours pulled in different directions, so your range is wider."}</p></div>
-        </details>
-        <details>
-          <summary>How {r.age} became {r.bodyAge}</summary>
-          <div>
-            <p>We start with your real age. Each part of your life then adds a little time, or takes some off.</p>
-            <ul className="hc-sum">
-              <li><span>Your real age</span><b>{r.age}</b></li>
-              {r.areas.map((x) => <li key={x.key}><span>{AREAS[x.key].name}</span><b>{years(x.years)}</b></li>)}
-              <li><span>Your body age</span><b>{r.bodyAge}</b></li>
-            </ul>
-            {trimmed ? <p>We limit how far the total can move. A few questions can&apos;t support a bigger claim than that.</p> : null}
-          </div>
-        </details>
-        <details>
-          <summary>What it can&apos;t see</summary>
-          <div><p>Anything inside you. The weights draw on large, long-running health studies, mostly from Europe and the United States, but the way we combine them is our own and hasn&apos;t been tested as a medical tool. Think of it as an informed guess. Your biomarkers are how you find out.</p></div>
-        </details>
+    <div className="rp-support">
+      <h2>You don&apos;t have to carry this alone</h2>
+      <p>{text}</p>
+      <a href="https://findahelpline.com" target="_blank" rel="noreferrer" className="btn">Find a free support line</a>
+      <p className="fine">If you ever feel you might hurt yourself, call your local emergency number or go to the nearest hospital now.</p>
+    </div>
+  );
+}
+
+const MESSAGE = `I just checked my healthy years, because I want more of them. I want that for you too. It takes six minutes: ${site.domain}/check`;
+
+function Share({ sex, close }: { sex: "f" | "m"; close: () => void }) {
+  const [text, setText] = useState(MESSAGE);
+  const [note, setNote] = useState("");
+  const file = useRef<File | null>(null);
+  const src = `/share/check-${sex}.jpg`;
+  // Fetched early: phones only allow sharing straight after a tap.
+  useEffect(() => {
+    fetch(src).then((r) => r.blob()).then((b) => { file.current = new File([b], "aurea-check.jpg", { type: "image/jpeg" }); }).catch(() => {});
+  }, [src]);
+  async function status() {
+    const data = file.current ? { files: [file.current] } : null;
+    if (data && navigator.canShare?.(data)) {
+      try { await navigator.share(data); } catch {}
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = src;
+    link.download = "aurea-check.jpg";
+    link.click();
+    setNote("We've saved the picture. Add it to your status from your photos.");
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(`https://${site.domain}/check`); setNote("Link copied."); }
+    catch { setNote(`The link is ${site.domain}/check`); }
+  }
+  return (
+    <div className="ck ck-one">
+      <div className="ck-main">
+        <div className="ck-top"><a href="/" className="logo" aria-label="Aurea home"><Logo /></a><button type="button" className="ck-plain" onClick={close}>Close</button></div>
+        <h2 tabIndex={-1}>Who do you want to check next?</h2>
+        <p className="ck-help">They&apos;ll get this picture and a link to start their own.</p>
+        <img className="ck-card" src={src} width="1080" height="1350" alt="A card that says: I want more healthy years, so I just checked mine. I want them for you too." />
+        <label className="ck-msg">Your message<textarea rows={4} maxLength={400} value={text} onChange={(e) => setText(e.target.value)} /></label>
+        <a className="btn" data-track="share_whatsapp" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Send on WhatsApp</a>
+        <div className="ck-two">
+          <button type="button" className="btn btn-line" data-track="share_status" onClick={status}>Post to status</button>
+          <button type="button" className="btn btn-line" data-track="share_copy" onClick={copy}>Copy link</button>
+        </div>
+        <p className="fine" role="status">{note}</p>
       </div>
-    </section>
+    </div>
   );
 }

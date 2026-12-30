@@ -26,7 +26,7 @@ function Bills({ pricing: { price, perDay, visit, code } }: { pricing: Pricing }
       </div>
       <div className="bill bill-us">
         <Photo name="hug" alt="A daughter hugging her smiling mother" sizes="(max-width: 860px) 100vw, 50vw" position="50% 20%" />
-        <p className="bill-sum"><strong>{price}</strong><span>The whole team, your reading and your plan, all year. About {perDay} a day.</span></p>
+        <p className="bill-sum"><strong>{price}</strong><span>Your doctors and specialists, your reading and your plan, all year. About {perDay} a day.</span></p>
       </div>
     </div>
   );
@@ -65,7 +65,7 @@ export function PriceBand({ pricing }: { pricing: Pricing }) {
   const span = SPANS[s];
   return (
     <section className="kit" aria-labelledby="price-h">
-      <div className="kit-img kit-low"><Photo name="teal-smile" alt="A woman in an orange blouse, smiling" sizes="(max-width: 860px) 100vw, 60vw" position="50% 30%" /></div>
+      <div className="kit-img kit-low"><Photo name="headscarf" alt="A woman in a headscarf with her eyes closed" sizes="(max-width: 860px) 100vw, 60vw" position="50% 40%" /></div>
       <div className="kit-copy">
         <h2 id="price-h" className="d2">One price for a year of being looked after</h2>
         <div role="group" aria-label="Show the price by" className="seg">
@@ -94,7 +94,7 @@ const Again = (
 );
 
 const TILES: { t: string; d: string; cls: string; photo?: string; alt?: string; position?: string; ui?: ReactNode }[] = [
-  { t: "A full team of experts", d: "Behind every result.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
+  { t: "Doctors, nutrition experts and specialists", d: "Behind every result.", cls: "bn-big bn-photo", photo: "consultation", alt: "A doctor talking with someone across a desk", position: "42% 30%" },
   { t: "Your full reading", d: "", cls: "bn-tall bn-gold", ui: Reading },
   { t: "A plan made for you", d: "", cls: "bn-mist", ui: Plan },
   { t: "Time one to one", d: "With a nutritionist.", cls: "bn-photo", photo: "breakfast", alt: "A family having breakfast together", position: "50% 70%" },

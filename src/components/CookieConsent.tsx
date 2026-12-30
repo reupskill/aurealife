@@ -50,22 +50,7 @@ export function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      style={{
-        position: "fixed",
-        left: 16,
-        right: 16,
-        bottom: 16,
-        zIndex: 60,
-        maxWidth: 520,
-        margin: "0 auto",
-        background: "#ffffff",
-        color: "#14211f",
-        borderRadius: 16,
-        padding: "18px 20px",
-        boxShadow: "0 12px 40px rgba(14,30,34,0.25)",
-        fontSize: 14,
-        lineHeight: 1.5,
-      }}
+      className="cookies"
     >
       <p style={{ margin: 0 }}>
         We use cookies to understand how people use this site and to make it better. We never record what you type.

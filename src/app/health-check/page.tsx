@@ -3,7 +3,7 @@ import { HealthCheckView } from "@/views/HealthCheckView";
 
 export const metadata: Metadata = {
   title: "Healthy Years Check — Aurea",
-  description: "Five minutes of ordinary questions. Find out your body age and your Healthy Years Score, and where to start.",
+  description: "Hi. How are you, really? Let's talk, the way friends do. It takes six minutes.",
 };
 
 export default function Page() {

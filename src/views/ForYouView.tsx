@@ -62,7 +62,7 @@ export function ForYouView() {
             </p>
           </div>
           <div style={{ flex: "1 1 560px", minWidth: 0 }}>
-            <HealthCheck source="for-you-check" />
+            <HealthCheck />
           </div>
         </div>
       </section>

@@ -51,11 +51,11 @@ export default function Page() {
           <div className="wrap legal-top">
             <div className="stack" style={{ gap: 12 }}>
               <h1 className="d1">Privacy Notice</h1>
-              <p className="fine">Effective date: 29 December 2026 · Version 1.1</p>
+              <p className="fine">Effective date: 30 December 2026 · Version 1.2</p>
             </div>
             <ul className="cols" aria-label="In short">
-              <li><h2 className="h3">What this covers</h2><p className="body">This website and the waitlist. Members will get a separate notice before any health data is collected.</p></li>
-              <li><h2 className="h3">What we don&apos;t collect here</h2><p className="body">Financial data, or your answers to the Healthy Years Check. Your score reaches us only if you choose to send it.</p></li>
+              <li><h2 className="h3">What this covers</h2><p className="body">This website, the waitlist and the Healthy Years Check. Members will get a separate notice about their membership.</p></li>
+              <li><h2 className="h3">The Healthy Years Check</h2><p className="body">When you ask for your report, your answers are used to write it, and Aurea&apos;s team reads it so we can look after you. You can ask us to delete it at any time.</p></li>
               <li><h2 className="h3">Your choice</h2><p className="body">Unsubscribe from any email, or write to <a className="link" href="mailto:hello@aurealife.co?subject=Data%20Protection">hello@aurealife.co</a> about your data.</p></li>
             </ul>
           </div>
@@ -67,7 +67,7 @@ export default function Page() {
           <div className="legal">
         <h2 id="s1" style={h2}>1. Introduction and scope</h2>
         <ol style={ol}>
-          <Clause n="1.1">This Privacy Notice (the &ldquo;Notice&rdquo;) sets out how Aurea Life Science Limited (&ldquo;Aurea&rdquo;, the &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) collects, uses, discloses, retains and protects Personal Data when you visit aurealife.co (the &ldquo;Website&rdquo;) or register your interest in our services through the Website waitlist (the &ldquo;Waitlist&rdquo;).</Clause>
+          <Clause n="1.1">This Privacy Notice (the &ldquo;Notice&rdquo;) sets out how Aurea Life Science Limited (&ldquo;Aurea&rdquo;, the &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) collects, uses, discloses, retains and protects Personal Data when you visit aurealife.co (the &ldquo;Website&rdquo;) register your interest in our services through the Website waitlist (the &ldquo;Waitlist&rdquo;), or complete the Healthy Years Check on the Website (the &ldquo;Check&rdquo;).</Clause>
           <Clause n="1.2">This Notice is issued in accordance with the Nigeria Data Protection Act 2023 (the &ldquo;NDPA&rdquo;) and, to the extent applicable, the United Kingdom General Data Protection Regulation and Data Protection Act 2018 (the &ldquo;UK GDPR&rdquo;) and Regulation (EU) 2016/679 (the &ldquo;EU GDPR&rdquo;) (together, &ldquo;Data Protection Law&rdquo;).</Clause>
           <Clause n="1.3">This Notice does not apply to the processing of health or other sensitive Personal Data in connection with any Aurea membership. Such processing will be governed by a separate notice, which will be provided to you, and your explicit consent obtained, before any such data is collected.</Clause>
         </ol>
@@ -85,10 +85,11 @@ export default function Page() {
 
         <h2 id="s4" style={h2}>4. Personal Data we collect</h2>
         <ol style={ol}>
-          <Clause n="4.1"><strong>Information you provide.</strong> When you join the Waitlist, we collect your first name, email address, the person or organisation on whose behalf you are registering, and, where you elect to provide it, how you heard about us. When you join through the Healthy Years Check, we also collect your phone number.</Clause>
+          <Clause n="4.1"><strong>Information you provide.</strong> When you join the Waitlist, we collect your first name, email address, the person or organisation on whose behalf you are registering, and, where you elect to provide it, how you heard about us. When you complete the Check, we collect your first name, email address and phone number, and you join the Waitlist.</Clause>
           <Clause n="4.2"><strong>Information collected automatically.</strong> We record the Website page from which you registered; the date and time of registration and of email confirmation; your country of access, derived from your internet connection (your IP address is not stored with your Waitlist record); and any campaign parameters contained in the link by which you reached the Website.</Clause>
           <Clause n="4.3"><strong>Website usage data.</strong> Subject to clause 6, we collect information about your use of the Website, including pages visited, interactions, device and browser type, and referring source.</Clause>
-          <Clause n="4.4">Your answers to the Healthy Years Check are processed only in your browser and are not transmitted to us. Where you expressly choose to send us your result, we receive your score and score band only, which we treat as health data. We do not otherwise collect health data, financial data or other sensitive Personal Data through the Website or the Waitlist.</Clause>
+          <Clause n="4.4"><strong>The Healthy Years Check.</strong> While you answer, your answers are kept only in your browser tab. When you tap &ldquo;Agree and send my report&rdquo;, your answers, including your age, your sex recorded at birth and what you tell us about your health, your habits and your family&rsquo;s health, are sent to us to prepare your report (the &ldquo;Report&rdquo;). We treat them as health data. We email the Report to you, and a copy goes to a restricted Aurea mailbox, where authorised members of Aurea&rsquo;s team read it. Your answers are not stored on your Waitlist record and are never sent to our analytics provider.</Clause>
+          <Clause n="4.5">We do not otherwise collect health data, financial data or other sensitive Personal Data through the Website or the Waitlist.</Clause>
         </ol>
 
         <h2 id="s5" style={h2}>5. Purposes and lawful bases of Processing</h2>
@@ -99,9 +100,9 @@ export default function Page() {
             </thead>
             <tbody>
               <tr><td style={td}>Verifying your email address and administering your place on the Waitlist</td><td style={td}>Name, email address, registration details</td><td style={td}>Consent (NDPA s.25(1)(a); UK/EU GDPR Art. 6(1)(a))</td></tr>
-              <tr><td style={td}>Sending updates about Aurea, early access and founding-member offers</td><td style={td}>Name, email address</td><td style={td}>Consent</td></tr>
+              <tr><td style={td}>Sending updates about Aurea and your place on the Waitlist</td><td style={td}>Name, email address</td><td style={td}>Consent</td></tr>
               <tr><td style={td}>Contacting you by phone or message about your place on the Waitlist and Aurea membership</td><td style={td}>Name, phone number</td><td style={td}>Consent, given at registration</td></tr>
-              <tr><td style={td}>Discussing your Healthy Years Check result with you</td><td style={td}>Score and score band</td><td style={td}>Explicit consent, given by ticking the box on the form</td></tr>
+              <tr><td style={td}>Preparing and emailing your Report, having Aurea&rsquo;s team read it, and talking to you about it</td><td style={td}>Name, contact details, answers to the Check, the Report</td><td style={td}>Explicit consent, given by tapping &ldquo;Agree and send my report&rdquo; (NDPA s.30; UK/EU GDPR Art. 9(2)(a))</td></tr>
               <tr><td style={td}>Understanding demand and the effectiveness of our marketing channels</td><td style={td}>Registration details, country, campaign parameters, how you heard about us</td><td style={td}>Consent, given at registration</td></tr>
               <tr><td style={td}>Website analytics using cookies</td><td style={td}>Website usage data</td><td style={td}>Consent, through our cookie banner</td></tr>
               <tr><td style={td}>Aggregate, cookieless measurement of visits and keeping the Website secure and operational</td><td style={td}>Non-identifying usage data, technical logs</td><td style={td}>Legitimate interests (NDPA s.25(1)(e); UK/EU GDPR Art. 6(1)(f))</td></tr>
@@ -115,14 +116,14 @@ export default function Page() {
 
         <h2 id="s6" style={h2}>6. Cookies and similar technologies</h2>
         <ol style={ol}>
-          <Clause n="6.1">Where you accept cookies, we use analytics cookies and session recording to understand how the Website is used. All text entered into form fields is masked and is not recorded.</Clause>
+          <Clause n="6.1">Where you accept cookies, we use analytics cookies and session recording to understand how the Website is used. All text entered into form fields is masked and is not recorded, and the Check is never recorded.</Clause>
           <Clause n="6.2">Where you decline cookies, we do not place analytics cookies on your device and measure visits only in aggregate, without identifying you.</Clause>
           <Clause n="6.3">You may withdraw or change your cookie preferences at any time <a href="#" data-cookie-settings="" style={{ color: "inherit", textDecoration: "underline" }}>here</a>, or by clearing your browser&rsquo;s cookies for this Website.</Clause>
         </ol>
 
         <h2 id="s7" style={h2}>7. Disclosure of Personal Data</h2>
         <ol style={ol}>
-          <Clause n="7.1">We disclose Personal Data only to Data Processors engaged under written contracts that require them to process it solely on our documented instructions and to maintain appropriate security. These are: Sendinblue SAS (&ldquo;Brevo&rdquo;), for Waitlist management and email delivery; Vercel Inc., for Website hosting; and PostHog Inc., using its European Union hosting region, for Website analytics.</Clause>
+          <Clause n="7.1">We disclose Personal Data only to Data Processors engaged under written contracts that require them to process it solely on our documented instructions and to maintain appropriate security. These are: Sendinblue SAS (&ldquo;Brevo&rdquo;), for Waitlist management and email delivery, including delivery of the Report; Google, for our mailboxes; Vercel Inc., for Website hosting; and PostHog Inc., using its European Union hosting region, for Website analytics.</Clause>
           <Clause n="7.2">We may also disclose Personal Data where required by law, regulation, court order or a competent authority, or where necessary to establish, exercise or defend legal claims.</Clause>
           <Clause n="7.3">In the event of a merger, acquisition, reorganisation or sale of all or part of our business, Personal Data may be transferred to the successor entity, which will be bound by obligations consistent with this Notice.</Clause>
         </ol>
@@ -136,7 +137,8 @@ export default function Page() {
         <ol style={ol}>
           <Clause n="9.1">Waitlist data is retained until you unsubscribe, withdraw your consent or request erasure, and in any event for no longer than is necessary for the purposes set out in clause 5.</Clause>
           <Clause n="9.2">Following an unsubscribe request, we retain your email address on a suppression list solely to ensure that we honour your request.</Clause>
-          <Clause n="9.3">Website analytics data is retained for no longer than is necessary for the analytical purposes for which it was collected.</Clause>
+          <Clause n="9.3">Reports are kept only for as long as we need them to look after your place on the Waitlist or your membership. You may withdraw your consent and ask us to delete your Report at any time, and this does not affect your place on the Waitlist.</Clause>
+          <Clause n="9.4">Website analytics data is retained for no longer than is necessary for the analytical purposes for which it was collected.</Clause>
         </ol>
 
         <h2 id="s10" style={h2}>10. Security</h2>

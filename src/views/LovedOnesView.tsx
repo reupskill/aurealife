@@ -132,7 +132,7 @@ export function LovedOnesView() {
 
         <NoteCard />
 
-        <JoinSection source="loved-ones" title="Who would you like to look after?" relation="A parent" />
+        <JoinSection source="loved-ones" relation="someone I love" />
 
         <Questions
           id="gift-faq"

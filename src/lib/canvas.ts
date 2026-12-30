@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { track } from "./analytics";
 
 /** Campaign tags from the page address, kept with each sign-up. */
 export function utm() {
@@ -27,6 +28,7 @@ function heard(data: FormData) {
 /** Waitlist sign-up shared by every form on the site. Posts to /api/waitlist. */
 export function useWaitlist(source: string) {
   const [joined, setJoined] = useState(false);
+  const [confirm, setConfirm] = useState(true);
   const [error, setError] = useState("");
 
   async function join(e: FormEvent<HTMLFormElement>) {
@@ -39,17 +41,18 @@ export function useWaitlist(source: string) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: data.get("email"), company: data.get("company"), source, details: heard(data), ...utm() }),
       });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Something went wrong. Please try again.");
-      }
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "Something went wrong. Please try again.");
+      // False when they were already on the list, so there's nothing new to confirm.
+      setConfirm(body.confirm !== false);
+      track("lead_form_submitted", { form: "waitlist", source, new: body.confirm !== false });
       setJoined(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     }
   }
 
-  return { joined, join, error };
+  return { joined, confirm, join, error };
 }
 
 const PRICES = { NGN: "₦300,000", USD: "$215", GBP: "£170" } as const;

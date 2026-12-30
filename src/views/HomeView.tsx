@@ -50,7 +50,7 @@ export function HomeView() {
 
         <YearBand pricing={pricing} more />
 
-        <JoinSection source="home" title="Start while you still feel well" />
+        <JoinSection source="home" />
         <Faq />
       </main>
       <SiteFooter joinHref="#join" />

@@ -12,7 +12,7 @@ const FeelHealthy = "Yes, and it's the best time. High blood pressure, blood sug
 
 const EarlyPlace = (
   <>
-    <p>Yes. After you join, our concierge can hold an early place for you with ₦50,000, so you start in {site.earlyWait}. It comes off your {price} membership, so it isn&apos;t an extra cost.</p>
+    <p>Yes. After you join, your own care manager can hold an early place for you with ₦50,000, so you start in {site.earlyWait}. It comes off your {price} membership, so it isn&apos;t an extra cost.</p>
     <p>If we don&apos;t open your place in time, you get it all back. <a className="link" href="/priority">See how it works</a></p>
   </>
 );
@@ -21,14 +21,14 @@ const CheckupAnswer = (
   <ul>
     <li><strong>A check-up</strong> asks if something is wrong today.</li>
     <li><strong>A tracker</strong> counts steps, sleep and heart rate.</li>
-    <li><strong>Aurea</strong> asks where you&apos;re heading, with {site.markerCount} biomarkers to choose from and a full team to act on the answer.</li>
+    <li><strong>Aurea</strong> asks where you&apos;re heading, with {site.markerCount} biomarkers to choose from and doctors, nutrition experts and specialists to act on the answer.</li>
   </ul>
 );
 
 const MemberGets = (
   <ul>
     <li><strong>Your full reading</strong>, chosen from {site.markerCount} biomarkers</li>
-    <li><strong>A full team</strong> of doctors, scientists and specialists</li>
+    <li><strong>Your team</strong> of doctors, nutrition experts and specialists</li>
     <li><strong>One plan</strong> for food, movement, sleep and stress</li>
     <li><strong>One-to-one time</strong> with a nutritionist</li>
     <li><strong>A second look</strong> where something needs checking again</li>
@@ -40,7 +40,7 @@ const WorthIt = (
   <>
     <p><strong>{price} for the whole year, paid once.</strong> About {perDay} a day.</p>
     <p>One private consultation at a leading Lagos hospital costs about {visit}, before any tests. See one specialist a month and you&apos;ve spent {price} on visits alone.</p>
-    <p>Aurea brings the whole team, your reading, your plan and a year of support into that same amount.</p>
+    <p>Aurea brings doctors, nutrition experts, specialists, your reading, your plan and a year of support into that same amount.</p>
   </>
 );
 
@@ -90,9 +90,9 @@ export const FAQ: [string, [string, ReactNode][]][] = [
   ]],
   ["Joining", [
     ["Why can't I just sign up today?", "We only take on as many people as our team can look after properly, so new members join on a rolling basis."],
-    ["How long will I wait?", `Expect ${site.freeWait}. ${site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have joined, and we only open a place when a full team is free to look after you.`],
+    ["How long will I wait?", `Expect ${site.freeWait}. ${site.waitlistCount[0].toUpperCase() + site.waitlistCount.slice(1)} people have joined, and we only open a place when our doctors and specialists are free to look after you.`],
     ...(site.earlyPlace ? [["Can I start sooner?", EarlyPlace] as [string, ReactNode]] : []),
-    ["What happens after I join the waitlist?", "You'll get an email to confirm your address. After that, we only write when there's something useful to say."],
+    ["What happens after I join the waitlist?", "You'll get an email to confirm your address. If you joined through the Healthy Years Check, you're already in.\nAfter that, we only write when there's something useful to say."],
     ["What will I need to do in the first few weeks?", "Very little. A ten-minute conversation, and a kit with a short guide in plain words."],
   ]],
 ];

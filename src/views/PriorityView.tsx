@@ -1,140 +1,85 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages */
-/* The optional deposit offered once someone has confirmed they're on the free waitlist.
-   Nobody pays on the site: the team talks to each person and sends the company's account details themselves. */
+/* The early place, for people already on the free waitlist. It leads with what they gain, not the money.
+   Nobody pays on the site: their care manager talks to them and explains the rest in a private chat. */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CHECK_KEY } from "@/components/HealthCheck";
 import { Logo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
-import { site } from "@/lib/site";
-import { NAIRA, PRICE_NUM, formatPrice } from "@/lib/canvas";
+import { formatPrice, PRICE_NUM } from "@/lib/canvas";
+import { site, talkHref } from "@/lib/site";
 
-const SIZES = "(max-width: 860px) 100vw, 50vw";
-const DEPOSIT = 50000;
-const deposit = formatPrice("NGN", DEPOSIT);
-const balance = formatPrice("NGN", PRICE_NUM.NGN - DEPOSIT);
+const deposit = formatPrice("NGN", 50000);
+const HELLO = "Hello, I'm on the Aurea waitlist and I'd like to know more about an early place.";
 
-type Step = "choose" | "free" | "concierge";
-
-const { whatsapp, phone, email } = site.concierge;
-const HELLO = "Hello, I'm on the Aurea waitlist and I'd like to hold an early place.";
-const WAYS = [
-  { label: "WhatsApp us", href: whatsapp && `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(HELLO)}`, main: true },
-  { label: "Call us", href: phone && `tel:${phone.replace(/[^+\d]/g, "")}` },
-  { label: "Email us", href: `mailto:${email}?subject=${encodeURIComponent("I'd like an early place")}&body=${encodeURIComponent(HELLO)}` },
+const GAINS = [
+  ["Your own care manager, from today", "One person who gets to know you. Message them whenever something's on your mind."],
+  ["Your doctors will already know you", "So you won't have to tell your story twice."],
+  ["You find out sooner", "What's going well inside, and what could use some care."],
+];
+const CHAT: [string, boolean][] = [
+  ["Hi! I'm your care manager. So glad you're here. What made you sign up?", false],
+  ["Honestly? I'm tired all the time.", true],
+  ["Oh, that's no fun. How long has it been like that?", false],
+  ["Since about September.", true],
+  ["That's a long time. Let me tell your doctors, so they're already thinking about it when you meet.", false],
 ];
 
-/** The yearly price as one bar: the part paid today and the part paid later. */
-function Split() {
-  return (
-    <div className="pri-split">
-      <div><strong>{deposit}</strong><span>First</span></div>
-      <div><strong>{balance}</strong><span>When your place opens</span></div>
-    </div>
-  );
+/** Their first name, if they have just done the check in this tab. */
+function readName() {
+  try { return String(JSON.parse(sessionStorage.getItem(CHECK_KEY) ?? "{}").a?.name ?? ""); } catch { return ""; }
 }
-
-/** Six months drawn as six blocks, with the months someone would wait filled in. */
-function Wait({ months }: { months: number }) {
-  return (
-    <span className="pri-wait" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, i) => <i key={i} className={i < months ? "on" : undefined} />)}
-    </span>
-  );
-}
+const noop = () => () => {};
 
 export function PriorityView() {
-  const [step, setStep] = useState<Step>("choose");
-  const [early, setEarly] = useState(true);
-  const card = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState<"gain" | "meet" | "wait">("gain");
+  const name = useSyncExternalStore(noop, readName, () => "");
   const moved = useRef(false);
-
+  const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (!moved.current) return;
-    card.current?.focus({ preventScroll: true });
-    card.current?.scrollIntoView({ block: "nearest" });
+    window.scrollTo(0, 0);
+    title.current?.focus({ preventScroll: true });
   }, [step]);
+  const go = (s: typeof step) => { moved.current = true; setStep(s); };
 
-  function go(next: Step) {
-    moved.current = true;
-    setStep(next);
-  }
+  const head = {
+    gain: { photo: "morning-light", at: "18% 50%", h: name ? `You're in, ${name}. Would you like to know sooner?` : "You're in. Would you like to know sooner?", p: `An early place means you start in ${site.earlyWait}.` },
+    meet: { photo: "away-call", at: "42% 40%", h: "Meet your care manager", p: "One person who remembers what you tell them, and speaks to your doctors for you." },
+    wait: { photo: "floral", at: "50% 20%", h: name ? `Your place is safe, ${name}.` : "Your place is safe.", p: "We'll let you know when it's your turn." },
+  }[step];
 
   return (
-    <main className="pri">
-      <div className="pri-photo">
-        {step === "concierge"
-          ? <Photo key="call" name="away-call" alt="Someone smiling on a video call" priority sizes={SIZES} />
-          : <Photo key="morning" name="morning-light" alt="A woman with her eyes closed, enjoying warm morning light" position="24% 40%" priority sizes={SIZES} />}
-        <a href="/" aria-label="Aurea home" className="logo"><Logo /></a>
-        <div>
-          <h1 className="d1">{step === "concierge" ? "Someone from our team will look after you" : "You\u2019re on the waitlist. Want to start sooner?"}</h1>
-          <p className="lede">{step === "concierge" ? "From your first question to the day your place opens." : "Every member gets a full team, so we open places a few at a time."}</p>
-        </div>
+    <main className="ep">
+      <div className="ep-head">
+        <Photo key={head.photo} name={head.photo} alt="" position={head.at} sizes="(max-width: 860px) 100vw, 50vw" priority />
+        <a href="/" className="logo logo-light" aria-label="Aurea home"><Logo /></a>
+        <div data-ph-mask><h1 ref={title} tabIndex={-1}>{head.h}</h1><p>{head.p}</p></div>
       </div>
-      <div className="pri-side">
-        <div className="pri-card" ref={card} tabIndex={-1} aria-live="polite">
-          {step === "choose" ? (
-            <>
-              <fieldset className="pri-pick">
-                <legend className="d2">Choose how you&apos;d like to wait</legend>
-                <label>
-                  <input type="radio" name="wait" checked={early} onChange={() => setEarly(true)} />
-                  <span><strong>Hold an early place</strong><span>Start in {site.earlyWait}</span></span>
-                  <b>{deposit}</b>
-                  <Wait months={3} />
-                </label>
-                <label>
-                  <input type="radio" name="wait" checked={!early} onChange={() => setEarly(false)} />
-                  <span><strong>Stay on the free list</strong><span>Start in {site.freeWait}</span></span>
-                  <b>Free</b>
-                  <Wait months={6} />
-                </label>
-              </fieldset>
-              {early ? (
-                <>
-                  <Split />
-                  <p className="body">Your {deposit} tells us you&apos;re ready, so we set your team&apos;s time aside now. It isn&apos;t an extra cost: it comes off your {NAIRA.price} membership.</p>
-                </>
-              ) : (
-                <p className="body">Nothing to pay. We keep places in every group for people on the free list.</p>
-              )}
-              <button type="button" className="btn" onClick={() => go(early ? "concierge" : "free")}>{early ? "Talk to our concierge" : "Stay on the free list"}</button>
-              <p className="fine">Paying never changes medical care. If you feel unwell, please see a doctor now.</p>
-            </>
-          ) : null}
-
-          {step === "concierge" ? (
-            <>
-              <h2 className="d2">Talk to a person, not a payment page</h2>
-              <ul className="pri-chat">
-                <li>Hello. I&apos;ll be looking after your early place. Any questions first?</li>
-                <li className="me">What if I change my mind?</li>
-                <li>You get all {deposit} back. When you&apos;re ready, I&apos;ll send Aurea&apos;s account details and your refund terms.</li>
-              </ul>
-              <div className="pri-ways">
-                {WAYS.map((w) => w.href ? (
-                  <a key={w.label} href={w.href} className={w.main ? "btn" : "btn btn-line"}>{w.label}</a>
-                ) : (
-                  <span key={w.label} className={w.main ? "btn" : "btn btn-line"}>{w.label} <mark>number to add</mark></span>
-                ))}
-              </div>
-              <p className="body">{deposit} by bank transfer, then {balance} when your place opens. If that takes more than 3 months, we send your {deposit} back.</p>
-              <p className="fine">Only pay into Aurea&apos;s company account, never a person&apos;s. A deposit doesn&apos;t give medical priority.</p>
-              <button type="button" className="link pri-back" onClick={() => go("choose")}>Go back</button>
-            </>
-          ) : null}
-
-          {step === "free" ? (
-            <>
-              <h2 className="d2">You&apos;re all set</h2>
-              <p className="body">Your free place on the waitlist is safe. Expect to hear from us in {site.freeWait}.</p>
-              <a href="/" className="btn">Back to Aurea</a>
-              <button type="button" className="link pri-back" onClick={() => go("choose")}>See my options again</button>
-            </>
-          ) : null}
-        </div>
-        <p className="fine pri-note">Preview only. This page isn&apos;t on the live site yet.</p>
+      <div className="ep-side">
+        {step === "gain" ? (
+          <div className="ep-in">
+            <dl>{GAINS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+            <button type="button" className="btn" data-track="early_meet" onClick={() => go("meet")}>Meet your care manager</button>
+            <button type="button" className="ck-plain" data-track="early_wait" onClick={() => go("wait")}>I&apos;m happy to wait, {site.freeWait}</button>
+            <p className="fine">Waiting is free. An early place is held with {deposit}, which is part of your membership and fully refundable until you pay the rest.</p>
+          </div>
+        ) : step === "meet" ? (
+          <div className="ep-in">
+            <ul className="ep-chat" aria-label="A chat with a care manager">{CHAT.map(([t, me]) => <li key={t} className={me ? "me" : undefined}>{t}</li>)}</ul>
+            {site.concierge.whatsapp ? <a className="btn" data-track="early_whatsapp" href={talkHref(HELLO)}>Say hello on WhatsApp</a> : null}
+            <a className={site.concierge.whatsapp ? "btn btn-line" : "btn"} data-track="early_email" href={talkHref(HELLO, "I'd like an early place", "email")}>Email us</a>
+            {site.concierge.whatsapp ? null : <p className="fine ep-mid">{site.concierge.email}</p>}
+            <p className="fine">{deposit} holds your place and comes off your {formatPrice("NGN", PRICE_NUM.NGN)} membership. Not started in 3 months? You get it back. Please only pay Aurea&apos;s company account, never a person. And if you feel unwell now, don&apos;t wait for us. See a doctor.</p>
+            <button type="button" className="ck-plain" onClick={() => go("gain")}>Back</button>
+          </div>
+        ) : (
+          <div className="ep-in">
+            <a className="btn" href="/">Back to aurea</a>
+            <button type="button" className="ck-plain" onClick={() => go("gain")}>See the early place again</button>
+          </div>
+        )}
       </div>
     </main>
   );
