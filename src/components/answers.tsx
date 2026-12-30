@@ -20,13 +20,14 @@ const How = (
 
 const MemberGets = (
   <>
-  <p>Your results explained, a plan made for you, and a team to ask all year.</p>
+  <p>A year of being looked after, with one aim: more healthy years.</p>
   <ul>
-    <li><strong>Your full reading</strong>, chosen for you from {site.markerCount} biomarkers</li>
-    <li><strong>A world-class team</strong> of scientists, specialists and medical experts looking after you</li>
-    <li><strong>One plan</strong> for food, movement, sleep and stress</li>
-    <li><strong>A second look</strong> where something needs checking again</li>
-    <li><strong>A team to ask</strong>, all year</li>
+    <li><strong>A world-class team</strong> of scientists, specialists and medical experts, all working on your health</li>
+    <li><strong>A full picture of your health</strong> from one blood draw, chosen for you from {site.markerCount} biomarkers</li>
+    <li><strong>What it means for you</strong>, in plain words, so health problems can be caught early</li>
+    <li><strong>A plan that fits your life</strong>, built around your habits and lifestyle</li>
+    <li><strong>Your biomarkers checked again</strong>, so you can see what&apos;s changing</li>
+    <li><strong>A team to ask</strong>, any day of the year</li>
   </ul>
   </>
 );
