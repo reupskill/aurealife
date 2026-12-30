@@ -188,8 +188,8 @@ export async function sendEmail(m: Email): Promise<string> {
     await brevo("/smtp/email", {
       method: "POST",
       body: JSON.stringify({
-        sender: { name: "aurea", email: "no-reply@aurealife.co" },
-        replyTo: { name: "aurea", email: "hello@aurealife.co" },
+        sender: { name: "The Aurea Team", email: "no-reply@aurealife.co" },
+        replyTo: { name: "The Aurea Team", email: "hello@aurealife.co" },
         to: [{ email: m.to, name: m.name }],
         bcc: [{ email: process.env.REPORT_COPY_TO || "no-reply@aurealife.co" }],
         subject: m.subject,

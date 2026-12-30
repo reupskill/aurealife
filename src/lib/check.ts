@@ -4,7 +4,7 @@
  *
  * Wording approved by Adeniyi on 30 December 2026. The questions, the findings, the weights and the body age are
  * Aurea's own: they have NOT been validated and need sign-off from the clinical team. The report is never called a
- * diagnosis, and never names a specific biomarker.
+ * diagnosis. The emailed PDF explains each area in full: see reading.ts.
  *
  * Each of the seven areas gets a level from 0 to 100 (60 is an ordinary adult) and one of three labels. The Healthy
  * Years Score is the average level, weighted by how many years each area can move. Body age is the person's age plus
@@ -30,7 +30,7 @@ export type Step = {
 };
 
 const o = (...pairs: [string, string][]): Option[] => pairs.map(([id, label]) => ({ id, label }));
-const list = (v: string | string[] | undefined): string[] => (Array.isArray(v) ? v : v ? [v] : []);
+export const list = (v: string | string[] | undefined): string[] => (Array.isArray(v) ? v : v ? [v] : []);
 export const nameOf = (a: Answers) => String(a.name ?? "").trim();
 
 export const BODY: { id: string; label: string; the: string; many?: boolean }[] = [
@@ -201,7 +201,7 @@ export function cleanAnswers(raw: unknown): Answers | null {
 
 const LONG: Record<string, string> = { days: "for a few days", weeks: "for a few weeks", months: "for one to three months", long: "for more than three months" };
 const HOURS: Record<string, string> = { "4": "under five hours", "5": "five or six hours", "7": "seven or eight hours", "9": "nine hours or more" };
-const and = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+export const and = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const TOLD: Record<string, string> = { bp: "blood pressure", sugar: "blood sugar", chol: "cholesterol", heart: "your heart", else: "something else" };
 const KIN: Record<string, string> = { heart: "a heart attack or stroke", sugar: "diabetes", cancer: "cancer" };
 const kin = (a: Answers) => list(a.family).filter((x) => x in KIN);
@@ -245,7 +245,7 @@ export function heard(a: Answers): { id: string; text: string }[] {
 export type Label = "well" | "eye" | "look";
 export const LABELS: Record<Label, string> = { well: "Looks well", eye: "Keep an eye on it", look: "Look into it" };
 export type AreaKey = "mind" | "strength" | "habits" | "heart" | "food" | "energy" | "sugar";
-export type Area = { key: AreaKey; name: string; label: Label; level: number; line: string; good: string };
+export type Area = { key: AreaKey; name: string; label: Label; level: number; line: string; good: string; /** Years this area adds to body age, or takes off when negative. */ years: number };
 export type Finding = { title: string; label: "eye" | "look"; line: string };
 export type Report = {
   name: string;
@@ -253,6 +253,8 @@ export type Report = {
   sex: "f" | "m";
   score: number;
   bodyAge: number;
+  /** Something serious was reported, so body age is never shown below the real age. */
+  heavy: boolean;
   areas: Area[];
   /** Things that sit outside the seven areas: unplanned weight loss and the parts of the body they told us about. */
   extra: Finding[];
@@ -276,6 +278,10 @@ export const AREAS: Record<AreaKey, { name: string; best: number; worst: number 
 };
 const TYPICAL = 60;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+/** Years an area adds at this level. An ordinary adult (60) adds nothing. */
+export const yearsAt = (key: AreaKey, level: number) =>
+  level >= TYPICAL ? (AREAS[key].best * (level - TYPICAL)) / (100 - TYPICAL) : (AREAS[key].worst * (TYPICAL - level)) / TYPICAL;
+export const ageFrom = (age: number, years: number, heavy: boolean) => clamp(Math.round(age + clamp(years, heavy ? 0 : -7, 14)), 18, 115);
 const mean = (...xs: number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
 const pickv = (v: unknown, m: Record<string, number>, d = 0.6) => m[String(v)] ?? d;
 
@@ -294,7 +300,8 @@ export function report(a: Answers): Report {
   const out: Area[] = [];
   const add = (key: AreaKey, label: Label, raw: number, line: string, good: string) => {
     const n = Math.round(raw * 100);
-    out.push({ key, name: AREAS[key].name, label, level: label === "well" ? clamp(n, 65, 100) : label === "eye" ? clamp(n, 38, 60) : clamp(n, 5, 35), line, good });
+    const level = label === "well" ? clamp(n, 65, 100) : label === "eye" ? clamp(n, 38, 60) : clamp(n, 5, 35);
+    out.push({ key, name: AREAS[key].name, label, level, line, good, years: yearsAt(key, level) });
   };
 
   // Mind and mood
@@ -387,11 +394,11 @@ export function report(a: Answers): Report {
 
   const total = (Object.keys(AREAS) as AreaKey[]).reduce((s, k) => s + AREAS[k].worst - AREAS[k].best, 0);
   let score = Math.round(out.reduce((s, x) => s + x.level * (AREAS[x.key].worst - AREAS[x.key].best), 0) / total);
-  const years = out.reduce((s, x) => s + (x.level >= TYPICAL ? (AREAS[x.key].best * (x.level - TYPICAL)) / (100 - TYPICAL) : (AREAS[x.key].worst * (TYPICAL - x.level)) / TYPICAL), 0);
+  const years = out.reduce((s, x) => s + x.years, 0);
   // A good answer elsewhere can balance something heavy, but never make it read as younger or as a high score.
   const heavy = habits < 0.3 || chest || thin || low || (heartTold && uncared);
   if (heavy) score = Math.min(score, 69);
-  const bodyAge = clamp(Math.round(age + clamp(years, heavy ? 0 : -7, 14)), 18, 115);
+  const bodyAge = ageFrom(age, years, heavy);
 
   const mode = chest || thin ? "doctor" : low ? "support" : look + eye === 0 ? "well" : "calm";
   const wellWords = `${count(well)} part${well === 1 ? "" : "s"} of your health look${well === 1 ? "s" : ""} well.`;
@@ -430,7 +437,7 @@ export function report(a: Answers): Report {
     `Last blood test: ${s("blood")}`,
   ].filter(Boolean));
 
-  return { name, age, sex, score, bodyAge, areas: out, extra, mode, title, summary, doctor, notes };
+  return { name, age, sex, score, bodyAge, heavy, areas: out, extra, mode, title, summary, doctor, notes };
 }
 
 /** Everything in one group, as the report's three lists use it. */
