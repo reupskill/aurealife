@@ -57,7 +57,7 @@ export default function Page() {
             <ul className="cols" aria-label="In short">
               <li><h2 className="h3">What this covers</h2><p className="body">This website, the waitlist, the Healthy Years Check and asking us about an early place. Members will get a separate notice about their membership.</p></li>
               <li><h2 className="h3">The Healthy Years Check</h2><p className="body">When you ask for your report, we use your answers to write it, and Aurea&apos;s team reads it so we can look after you. It isn&apos;t a diagnosis. You can ask us to delete it at any time.</p></li>
-              <li><h2 className="h3">Your choice</h2><p className="body">Unsubscribe from any email, or write to <a className="link" href="mailto:hello@aurealife.co?subject=Data%20Protection">hello@aurealife.co</a> about your data.</p></li>
+              <li><h2 className="h3">Your choice</h2><p className="body">Unsubscribe from any email, or write to <a className="link" href="mailto:privacy@aurealife.co">privacy@aurealife.co</a> about your data.</p></li>
             </ul>
           </div>
         </header>
@@ -90,7 +90,7 @@ export default function Page() {
         <h2 id="s3" style={h2}>3. Data Controller</h2>
         <ol style={ol}>
           <Clause n="3.1">Aurea Life Science Limited is the Data Controller of the Personal Data described in this Notice and determines the purposes and means of its Processing.</Clause>
-          <Clause n="3.2">Enquiries concerning this Notice or the exercise of your rights should be addressed to us at <a href="mailto:hello@aurealife.co?subject=Data%20Protection" style={a}>hello@aurealife.co</a>, marked for the attention of Data Protection.</Clause>
+          <Clause n="3.2">Enquiries concerning this Notice or the exercise of your rights should be addressed to us at <a href="mailto:privacy@aurealife.co" style={a}>privacy@aurealife.co</a>, marked for the attention of Data Protection.</Clause>
           <Clause n="3.3">Where we engage a Data Processor to act on our behalf, we remain responsible to you for the Processing it carries out on our instructions, to the extent required by Data Protection Law.</Clause>
         </ol>
 
