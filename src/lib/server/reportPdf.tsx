@@ -1,8 +1,8 @@
 import path from "node:path";
 import { Document, Font, Image, Link, Page, Path, Circle, G, Svg, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 // Line heights are set on each Text: react-pdf fixes an inherited one at the parent's font size.
-import { HURT_YOURSELF, LABELS, list, tally, type Answers, type Area, type Label, type Report } from "@/lib/check";
-import { ageStory, readings, unseen, yearsWords, type AgeStory, type Reading } from "@/lib/reading";
+import { HURT_YOURSELF, LABELS, and, group, list, type Answers, type Area, type Label, type Report } from "@/lib/check";
+import { ageStory, glance, readings, unseen, yearsWords, type AgeStory, type Glance, type Reading } from "@/lib/reading";
 import { Body, COLOUR, DRAWING, PAGE_W, PIC_H, photoFor, polar } from "@/lib/server/reportArt";
 import { site, talkHref } from "@/lib/site";
 
@@ -44,128 +44,157 @@ function Photo({ name, h, top = 0 }: { name: string; h: number; top?: number }) 
   return <Image src={asset(`${name}.jpg`)} style={{ position: "absolute", top, left: 0, width: PAGE_W, height: h, objectFit: "cover" }} />;
 }
 
-const RANK: Label[] = ["well", "eye", "look"];
-const GAP = 26, SEG = (360 - GAP) / 7;
+const KEY: [Label, string][] = [["well", "keep going"], ["eye", "worth some care"], ["look", "worth a proper check"]];
 
-/** One piece per area, drawn as the ring of the aurea logo. */
-function Arcs({ r, cx, cy, rad, width }: { r: Report; cx: number; cy: number; rad: number; width: number }) {
-  const areas = [...r.areas].sort((a, b) => RANK.indexOf(a.label) - RANK.indexOf(b.label));
-  const pad = (width / rad) * 34.5;
+
+/** Body age as a dial. The dashed ring is their real age. Each area pushes out of it when it adds years, or dips inside when it takes them off. */
+function AgeDial({ r, rows }: { r: Report; rows: Area[] }) {
+  const w = PAGE_W - 72, h = 396, cx = w / 2, cy = h / 2, R = 96, step = 360 / rows.length, gap = 5;
+  const most = Math.max(1, ...rows.map((x) => Math.abs(x.years)));
+  const wedge = (from: number, to: number, r0: number, r1: number) => {
+    const [a, b] = polar(cx, cy, from, r1), [c, d] = polar(cx, cy, to, r1), [e, f] = polar(cx, cy, to, r0), [g, k] = polar(cx, cy, from, r0);
+    return `M${a.toFixed(1)} ${b.toFixed(1)}A${r1} ${r1} 0 0 1 ${c.toFixed(1)} ${d.toFixed(1)}L${e.toFixed(1)} ${f.toFixed(1)}A${r0} ${r0} 0 0 0 ${g.toFixed(1)} ${k.toFixed(1)}Z`;
+  };
   return (
-    <>
-      {areas.map((x, i) => {
-        const [x0, y0] = polar(cx, cy, GAP / 2 + i * SEG + pad, rad), [x1, y1] = polar(cx, cy, GAP / 2 + (i + 1) * SEG - pad, rad);
-        return <Path key={x.key} d={`M${x0.toFixed(1)} ${y0.toFixed(1)}A${rad} ${rad} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`} stroke={COLOUR[x.label]} strokeWidth={width} strokeLinecap="round" fill="none" />;
-      })}
-      <Circle cx={cx} cy={cy - rad} r={width * 0.68} fill="#4FE3CB" />
-    </>
-  );
-}
-
-function Ring({ r }: { r: Report }) {
-  const cx = 255.6, cy = 172, rad = 138, w = PAGE_W - 84;
-  const areas = [...r.areas].sort((a, b) => RANK.indexOf(a.label) - RANK.indexOf(b.label));
-  return (
-    <View style={{ width: w, height: 352 }}>
-      <Svg width={w} height={352} viewBox={`0 0 ${w} 352`} style={{ position: "absolute" }}>
-        {Array.from({ length: 120 }, (_, i) => { const [x0, y0] = polar(cx, cy, i * 3, rad - 20), [x1, y1] = polar(cx, cy, i * 3, rad - 14); return <Path key={i} d={`M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`} stroke="#b9c8c4" strokeWidth={0.8} />; })}
-        <Arcs r={r} cx={cx} cy={cy} rad={rad} width={9} />
-      </Svg>
-      {areas.map((x, i) => {
-        const [lx, ly] = polar(cx, cy, GAP / 2 + (i + 0.5) * SEG, rad + 17);
-        const mid = Math.abs(lx - cx) < 17, right = lx > cx;
-        return <Text key={x.key} style={{ position: "absolute", top: ly - (mid ? 0 : 8), width: 118, left: mid ? lx - 59 : right ? lx : lx - 118, textAlign: mid ? "center" : right ? "left" : "right", fontSize: 11, lineHeight: 1.3 }}>{x.name}</Text>;
-      })}
-      <View style={{ position: "absolute", top: cy - 62, left: cx - 110, width: 220, alignItems: "center" }}>
-        <Text style={{ fontSize: 104, lineHeight: 1, letterSpacing: -5, color: PINE }}>{r.score}</Text>
-        <Text style={{ color: SOFT, fontSize: 11, marginTop: 6, lineHeight: 1.35, textAlign: "center" }}>Healthy Years Score, out of 100</Text>
-      </View>
-    </View>
-  );
-}
-
-const KEY: [Label, string][] = [
-  ["well", "What you told us is a good sign. Keep doing what you're doing."],
-  ["eye", "Nothing urgent, but it's worth some care now, before it grows."],
-  ["look", "This deserves a proper check, so you know what's behind it."],
-];
-
-function scoreWords(r: Report) {
-  const where = r.score >= 75 ? "well above that" : r.score >= 63 ? "a little above that" : r.score >= 57 ? "about there" : r.score >= 45 ? "a little below that" : "below that";
-  return `An ordinary adult would score about 60, and you're ${where}. The score brings together seven parts of your health. The parts that can change your healthy years the most count for more, so smoking, strength and your heart move it further than a single meal does.${r.heavy && r.score === 69 ? " When something needs attention first, we don't let the score go above 69." : ""}`;
-}
-
-/** Nought to a hundred, with this person and an ordinary adult on it. */
-function ScoreLine({ r }: { r: Report }) {
-  const w = PAGE_W - 84, at = (n: number) => 6 + (n / 100) * (w - 12);
-  return (
-    <View style={{ width: w, height: 62 }}>
-      <Svg width={w} height={62} viewBox={`0 0 ${w} 62`} style={{ position: "absolute" }}>
-        <Path d={`M${at(0)} 31H${at(100)}`} stroke="#a9bab5" strokeWidth={1.2} strokeLinecap="round" />
-        <Path d={`M${at(0)} 31H${at(r.score)}`} stroke={PINE} strokeWidth={3.4} strokeLinecap="round" />
-        <Path d={`M${at(60)} 24v14`} stroke={INK} strokeWidth={1.2} />
-        <Circle cx={at(r.score)} cy={31} r={8} fill={GOLD} stroke="#fff" strokeWidth={2.4} />
-      </Svg>
-      <Text style={{ position: "absolute", top: 2, left: Math.min(w - 90, Math.max(0, at(r.score) - 45)), width: 90, textAlign: r.score > 90 ? "right" : r.score < 9 ? "left" : "center", fontSize: 12.5, lineHeight: 1.2, fontWeight: 500 }}>You, {r.score}</Text>
-      <Text style={{ position: "absolute", top: 45, left: at(60) - 70, width: 140, textAlign: "center", fontSize: 9.8, lineHeight: 1.2, color: SOFT }}>An ordinary adult, 60</Text>
-      <Text style={{ position: "absolute", top: 45, left: 2, fontSize: 9.8, lineHeight: 1.2, color: SOFT }}>0</Text>
-      <Text style={{ position: "absolute", top: 45, right: 0, fontSize: 9.8, lineHeight: 1.2, color: SOFT }}>100</Text>
-    </View>
-  );
-}
-
-/** Real age on the left, body age on the right, and one step between them for each area. */
-function AgeSteps({ r, rows, height }: { r: Report; rows: Area[]; height: number }) {
-  const left = 236, full = PAGE_W - 84, w = full - left, one = height / 7;
-  const ends = rows.reduce<number[]>((s, x) => [...s, s[s.length - 1] + x.years], [r.age]);
-  const lo = Math.min(...ends), hi = Math.max(...ends), span = Math.max(2, hi - lo);
-  const at = (n: number) => left + 6 + ((n - lo) / span) * (w - 76), y = (i: number) => one * i + one / 2;
-  return (
-    <View style={{ height }}>
-      <Svg width={full} height={height} viewBox={`0 0 ${full} ${height}`} style={{ position: "absolute" }}>
-        {rows.map((x, i) => <Path key={x.key} d={`M0 ${one * i + 0.4}H${full}`} stroke="#dbe4e1" strokeWidth={0.8} />)}
-        <Path d={`M${at(r.age)} 0V${height}`} stroke="#9fb0ab" strokeWidth={0.8} strokeDasharray="1.5 3" />
-        {ends.slice(1, -1).map((n, i) => <Path key={i} d={`M${at(n)} ${y(i)}V${y(i + 1)}`} stroke="#9fb0ab" strokeWidth={0.9} />)}
+    <View style={{ width: w, height: h }}>
+      <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute" }}>
+        <Circle cx={cx} cy={cy} r={R + 58} fill="#f5f8f7" />
+        <Circle cx={cx} cy={cy} r={R - 44} fill="#fff" />
         {rows.map((x, i) => {
-          const a = at(ends[i]), b = at(ends[i + 1]), c = x.years > 0 ? GOLD : "#12A28F";
-          return <G key={x.key}><Path d={`M${a} ${y(i)}H${b}`} stroke={c} strokeWidth={5} strokeLinecap="round" /><Circle cx={b} cy={y(i)} r={5} fill={c} stroke="#fff" strokeWidth={1.6} /></G>;
+          const from = i * step + gap / 2, to = (i + 1) * step - gap / 2, flat = Math.abs(x.years) < 0.05;
+          const len = flat ? 0 : x.years > 0 ? 8 + (x.years / most) * 46 : 6 + (-x.years / most) * 34;
+          const [mx, my] = polar(cx, cy, (from + to) / 2, R), [lx, ly] = polar(cx, cy, (from + to) / 2, R + 58), [kx, ky] = polar(cx, cy, (from + to) / 2, R + 68);
+          return (
+            <G key={x.key}>
+              {flat ? <Circle cx={mx} cy={my} r={4} fill="#12A28F" /> : <Path d={x.years > 0 ? wedge(from, to, R + 1.5, R + len) : wedge(from, to, R - len, R - 1.5)} fill={x.years > 0 ? GOLD : "#12A28F"} />}
+              <Path d={`M${lx.toFixed(1)} ${ly.toFixed(1)}L${kx.toFixed(1)} ${ky.toFixed(1)}`} stroke="#9fb0ab" strokeWidth={0.8} />
+            </G>
+          );
         })}
+        <Circle cx={cx} cy={cy} r={R} stroke={INK} strokeWidth={1} strokeDasharray="2 3" fill="none" />
       </Svg>
+      <View style={{ position: "absolute", top: cy - 38, left: cx - 48, width: 96, alignItems: "center" }}>
+        <Text style={{ fontSize: 8.6, lineHeight: 1.2, color: SOFT }}>Body age</Text>
+        <Text style={{ fontSize: 52, lineHeight: 1, letterSpacing: -2.4, color: PINE }}>{r.bodyAge}</Text>
+        <Text style={{ fontSize: 8.6, lineHeight: 1.2, color: SOFT, marginTop: 1 }}>Real age {r.age}</Text>
+      </View>
       {rows.map((x, i) => {
-        const line = (x.line || x.good).replace(/[.]?$/, ".");
+        const [lx, ly] = polar(cx, cy, (i + 0.5) * step, R + 74), right = lx > cx + 4, mid = Math.abs(lx - cx) < 20, flat = Math.abs(x.years) < 0.05;
         return (
-          <View key={x.key}>
-            <View style={{ position: "absolute", left: 0, top: one * i, height: one, width: left - 20, justifyContent: "center" }}>
-              <Text style={{ fontSize: 11.8, lineHeight: 1.25 }}>{x.name}</Text>
-              <Text style={{ fontSize: line.length > 80 ? 8 : 9, lineHeight: 1.28, color: SOFT }}>{line}</Text>
-            </View>
-            <Text style={{ position: "absolute", left: Math.max(at(ends[i]), at(ends[i + 1])) + 11, top: y(i) - 6.5, width: 70, fontSize: 10.4, lineHeight: 1.25 }}>{Math.abs(x.years) < 0.05 ? "No change" : `${x.years > 0 ? "+" : "-"}${yearsWords(x.years)}`}</Text>
+          <View key={x.key} style={{ position: "absolute", width: 150, left: mid ? lx - 75 : right ? lx : lx - 150, top: mid ? ly - 4 : ly - 14, alignItems: mid ? "center" : right ? "flex-start" : "flex-end" }}>
+            <Text style={{ fontSize: 11.4, lineHeight: 1.25, fontWeight: 500 }}>{x.name}</Text>
+            <Text style={{ fontSize: 10.2, lineHeight: 1.3, color: flat ? SOFT : x.years > 0 ? "#a06a00" : "#0c7d6e" }}>{flat ? "No change" : `${yearsWords(x.years)} ${x.years > 0 ? "older" : "younger"}`}</Text>
           </View>
         );
       })}
     </View>
   );
 }
-function Ages({ r }: { r: Report }) {
-  const num = { fontSize: 92, lineHeight: 1, letterSpacing: -4 } as const, cap = { fontSize: 11.5, lineHeight: 1.3, color: SOFT, marginTop: 4 } as const;
+
+/* The first three pages read like a dashboard: white cards on a pale page, one fact in each. */
+const M = 36;
+const TINT: Record<Label, string> = { well: "#dff3ef", eye: "#fbf1d6", look: "#ffe3a6" };
+
+function Chip({ label, text }: { label: Label; text?: string }) {
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", height: 122 }}>
-      <View><Text style={[num, { color: "#8fa39d" }]}>{r.age}</Text><Text style={cap}>Your real age</Text></View>
-      <Svg width={200} height={60} viewBox="0 0 200 60">
-        {Array.from({ length: 25 }, (_, i) => <Circle key={i} cx={6 + i * 7.6} cy={30} r={0.9 + i * 0.12} fill={i > 21 ? GOLD : "#9fb0ab"} />)}
+    <View style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", backgroundColor: TINT[label], borderRadius: 9, paddingVertical: 2.5, paddingLeft: 6, paddingRight: 8 }}>
+      <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: label === "eye" ? "#e2b94a" : COLOUR[label], marginRight: 5 }} />
+      <Text style={{ fontSize: 8.6, lineHeight: 1.3, color: INK }}>{text ?? LABELS[label]}</Text>
+    </View>
+  );
+}
+/** The seven areas as a wheel. Each piece reaches further out the better it looks; the dotted ring is an ordinary adult. */
+function Wheel({ r, areas }: { r: Report; areas: Area[] }) {
+  const w = PAGE_W - 72, h = 372, cx = w / 2, cy = h / 2, R0 = 50, span = 70, step = 360 / areas.length, gap = 5;
+  const wedge = (from: number, to: number, r0: number, r1: number) => {
+    const [a, b] = polar(cx, cy, from, r1), [c, d] = polar(cx, cy, to, r1), [e, f] = polar(cx, cy, to, r0), [g, k] = polar(cx, cy, from, r0);
+    return `M${a.toFixed(1)} ${b.toFixed(1)}A${r1} ${r1} 0 0 1 ${c.toFixed(1)} ${d.toFixed(1)}L${e.toFixed(1)} ${f.toFixed(1)}A${r0} ${r0} 0 0 0 ${g.toFixed(1)} ${k.toFixed(1)}Z`;
+  };
+  return (
+    <View style={{ width: w, height: h }}>
+      <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute" }}>
+        {areas.map((x, i) => {
+          const from = i * step + gap / 2, to = (i + 1) * step - gap / 2, [lx, ly] = polar(cx, cy, (from + to) / 2, R0 + span + 3), [kx, ky] = polar(cx, cy, (from + to) / 2, R0 + span + 13);
+          return (
+            <G key={x.key}>
+              <Path d={wedge(from, to, R0, R0 + span)} fill="#f0f4f3" />
+              <Path d={wedge(from, to, R0, R0 + Math.max(10, (x.level / 100) * span))} fill={DOT[x.label]} />
+              <Path d={`M${lx.toFixed(1)} ${ly.toFixed(1)}L${kx.toFixed(1)} ${ky.toFixed(1)}`} stroke="#9fb0ab" strokeWidth={0.8} />
+            </G>
+          );
+        })}
+        <Circle cx={cx} cy={cy} r={R0 + span * 0.6} stroke={INK} strokeWidth={1} strokeDasharray="2 3" fill="none" />
       </Svg>
-      <View style={{ alignItems: "flex-end" }}><Text style={[num, { color: PINE }]}>{r.bodyAge}</Text><Text style={cap}>Your body age</Text></View>
+      <View style={{ position: "absolute", top: cy - 30, left: cx - 48, width: 96, alignItems: "center" }}>
+        <Text style={{ fontSize: 50, lineHeight: 1, letterSpacing: -2.4, color: PINE }}>{r.score}</Text>
+        <Text style={{ fontSize: 8.6, lineHeight: 1.2, color: SOFT, marginTop: 1 }}>out of 100</Text>
+      </View>
+      {areas.map((x, i) => {
+        const [lx, ly] = polar(cx, cy, (i + 0.5) * step, R0 + span + 19), right = lx > cx + 4, mid = Math.abs(lx - cx) < 20;
+        return (
+          <View key={x.key} style={{ position: "absolute", width: 150, left: mid ? lx - 75 : right ? lx : lx - 150, top: mid ? ly - 4 : ly - 14, alignItems: mid ? "center" : right ? "flex-start" : "flex-end" }}>
+            <Text style={{ fontSize: 11.4, lineHeight: 1.25, fontWeight: 500 }}>{x.name}</Text>
+            <Text style={{ fontSize: 10.2, lineHeight: 1.3, color: x.label === "well" ? "#0c7d6e" : "#a06a00" }}>{LABELS[x.label]}</Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+const ORDER: Label[] = ["look", "eye", "well"];
+const one = (x: string) => x.split(/(?<=[.!?])\s/)[0];
+/** What to do before anything else. */
+function first(r: Report, parts: Reading[]) {
+  if (r.mode === "support") return "Tell someone you trust how you've been, or talk to a doctor or a counsellor this week. You don't have to carry this alone.";
+  if (r.doctor) { const l = /chest/i.test(r.doctor) ? [] : group(r, "look").map((x) => x.title.toLowerCase()); return l.length ? `${r.doctor} Start with ${and(l.slice(0, 3))}.` : r.doctor; }
+  const top = parts.find((x) => x.label !== "well");
+  return top ? one(top.start) : "Keep doing what you're doing. Next, let's see whether the inside agrees.";
+}
+
+/** Their day as a clock, noon at the top and midnight at the bottom, with what they told us placed around it. */
+const HOUR: Record<string, number> = { morning: 7, plate: 13, three: 15, stairs: 17.2, breath: 19.4, alcohol: 21.6, people: 2 };
+const DOT: Record<Label, string> = { well: "#12A28F", eye: "#e2b94a", look: "#f0a400" };
+function DayClock({ tiles, a }: { tiles: Glance[]; a: Answers }) {
+  const w = PAGE_W - 72, h = 384, cx = w / 2, cy = h / 2, R = 108, at = (hr: number) => (hr - 12) * 15;
+  const slept = { "4": 4.5, "5": 5.5, "7": 7.5, "9": 9 }[String(a.hours)] ?? 7, sleep = tiles.find((x) => x.id === "hours");
+  const bow = (from: number, to: number) => { const [x0, y0] = polar(cx, cy, from, R), [x1, y1] = polar(cx, cy, to, R); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${to - from > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const round = tiles.filter((x) => x.id in HOUR);
+  return (
+    <View style={{ width: w, height: h }}>
+      <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute" }}>
+        <Path d={bow(at(6), at(18))} stroke="#fbf1d6" strokeWidth={20} fill="none" />
+        <Path d={bow(at(18), at(30))} stroke={PALE} strokeWidth={20} fill="none" />
+        <Path d={bow(at(23), at(23 + slept))} stroke={PINE} strokeWidth={20} strokeLinecap="round" fill="none" />
+        {Array.from({ length: 24 }, (_, i) => { const [x0, y0] = polar(cx, cy, i * 15, R - 17), [x1, y1] = polar(cx, cy, i * 15, R - (i % 6 ? 13 : 20)); return <Path key={i} d={`M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`} stroke="#9fb0ab" strokeWidth={0.8} />; })}
+        {round.map((x) => {
+          const [dx, dy] = polar(cx, cy, at(HOUR[x.id]), R), [lx, ly] = polar(cx, cy, at(HOUR[x.id]), R + 24);
+          return <G key={x.id}><Path d={`M${dx.toFixed(1)} ${dy.toFixed(1)}L${lx.toFixed(1)} ${ly.toFixed(1)}`} stroke="#9fb0ab" strokeWidth={0.8} /><Circle cx={dx} cy={dy} r={6.5} fill={x.label ? DOT[x.label] : "#9fb0ab"} stroke="#fff" strokeWidth={2} /></G>;
+        })}
+      </Svg>
+      <Text style={{ position: "absolute", top: cy - R + 24, left: cx - 40, width: 80, textAlign: "center", fontSize: 7.8, color: SOFT }}>Noon</Text>
+      <Text style={{ position: "absolute", top: cy + R - 34, left: cx - 40, width: 80, textAlign: "center", fontSize: 7.8, color: SOFT }}>Midnight</Text>
+      <View style={{ position: "absolute", top: cy - 24, left: cx - 58, width: 116, alignItems: "center" }}>
+        <Text style={{ fontSize: 8.6, lineHeight: 1.2, color: SOFT }}>Sleep most nights</Text>
+        <Text style={{ fontSize: 19, lineHeight: 1.12, letterSpacing: -0.5, color: PINE, textAlign: "center", marginTop: 2 }}>{sleep?.value ?? ""}</Text>
+        {sleep?.label ? <View style={{ width: 22, height: 4, borderRadius: 2, backgroundColor: DOT[sleep.label], marginTop: 5 }} /> : null}
+      </View>
+      {round.map((x) => {
+        const [lx, ly] = polar(cx, cy, at(HOUR[x.id]), R + 30), right = lx > cx;
+        return (
+          <View key={x.id} style={{ position: "absolute", width: 160, left: right ? lx : lx - 160, top: ly - 13, alignItems: right ? "flex-start" : "flex-end" }}>
+            <Text style={{ fontSize: 8.8, lineHeight: 1.25, color: SOFT }}>{x.title}</Text>
+            <Text style={{ fontSize: x.value.length > 30 ? 9.6 : 11.6, lineHeight: 1.22, textAlign: right ? "left" : "right" }}>{x.value}</Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
 
-const body = { fontSize: 11, lineHeight: 1.52, color: BODY } as const;
 
 /** A page for one area: a photograph with their own drawing over it, then what it means, where to start and what we'd track. */
 function AreaPage({ x, a, r, flip }: { x: Reading; a: Answers; r: Report; flip: boolean }) {
-  const side = x.start.length + x.told.join(". ").length, n = Math.max(x.means.length, side * 1.45), size = n > 480 ? 10.2 : n > 400 ? 10.8 : n > 300 ? 11.8 : 13, small = size - 0.8;
-  const Draw = DRAWING[x.key], text = { fontSize: size, lineHeight: 1.5, color: BODY } as const;
-  const head = { fontSize: 11.4, lineHeight: 1.3, fontWeight: 500, color: INK, marginBottom: 4 } as const;
+  const Draw = DRAWING[x.key];
   const line = (x.line || x.good).replace(/[.]?$/, ".");
   return (
     <Page size="A4" style={s.page}>
@@ -176,32 +205,23 @@ function AreaPage({ x, a, r, flip }: { x: Reading; a: Answers; r: Report; flip: 
       <View style={{ position: "absolute", left: 42, right: 42, top: flip ? 30 : PIC_H + 22, height: PAGE_H - PIC_H - (flip ? 50 : 22 + STRIP), justifyContent: "space-between" }}>
         <View>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ fontSize: 28, lineHeight: 1.12, letterSpacing: -0.9 }}>{x.name}</Text>
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: COLOUR[x.label], marginRight: 7 }} />
-              <Text style={{ fontSize: 11, lineHeight: 1.3 }}>{LABELS[x.label]}</Text>
-            </View>
+            <Text style={{ fontSize: 34, lineHeight: 1.1, letterSpacing: -1.2 }}>{x.name}</Text>
+            <Chip label={x.label} />
           </View>
-          <Text style={{ fontSize: line.length > 85 ? 11.6 : 13, lineHeight: 1.35, color: SOFT, marginTop: 4 }}>{line}</Text>
+          <Text style={{ fontSize: line.length > 85 ? 13 : 15.5, lineHeight: 1.35, color: SOFT, marginTop: 6 }}>{line}</Text>
         </View>
-        <View style={{ flexDirection: "row", gap: 30 }}>
-          <View style={{ width: 280 }}><Text style={head}>What it means</Text><Text style={text}>{x.means}</Text></View>
+        <Text style={{ fontSize: 14.5, lineHeight: 1.45, color: BODY, width: 440 }}>{one(x.means)}</Text>
+        <View style={{ backgroundColor: PINE, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center" }}>
+          <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: x.label === "well" ? "#12A28F" : GOLD, marginRight: 14, alignItems: "center", justifyContent: "center" }}><View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: PINE }} /></View>
           <View style={{ flex: 1 }}>
-            <Text style={head}>A good place to start</Text>
-            <Text style={[text, { fontSize: small }]}>{x.start}</Text>
-            <Text style={[head, { marginTop: 9 }]}>What you told us</Text>
-            <Text style={{ fontSize: small - 0.7, lineHeight: 1.42, color: SOFT }}>{x.told.map((q) => `${q}.`).join(" ")}</Text>
+            <Text style={{ fontSize: 8.4, lineHeight: 1.3, color: "#4FE3CB", textTransform: "uppercase", letterSpacing: 0.8 }}>{x.label === "well" ? "Keep going" : "Start here"}</Text>
+            <Text style={{ fontSize: 13, lineHeight: 1.36, color: "#fff", marginTop: 2 }}>{/doctor|emergency/i.test(x.start) ? x.start : one(x.start)}</Text>
           </View>
         </View>
-        <View style={{ borderTopWidth: 0.8, borderTopColor: "#c4d0cc", paddingTop: 8 }}>
-          <Text style={{ fontSize: 9.4, lineHeight: 1.3, color: SOFT, marginBottom: 4 }}>{r.mode === "support" ? "What a doctor may check" : "Markers we may track with you"}</Text>
-          <View style={{ flexDirection: "row", gap: 18 }}>
-            {x.markers.map(([m, d]) => (
-              <View key={m} style={{ flex: 1 }}>
-                <Text style={{ fontSize: x.markers.length > 3 ? 11.4 : 13, lineHeight: 1.25, letterSpacing: -0.2 }}>{m}</Text>
-                <Text style={{ fontSize: x.markers.length > 3 ? 8.2 : 8.9, lineHeight: 1.4, color: SOFT, marginTop: 2 }}>{d}</Text>
-              </View>
-            ))}
+        <View>
+          <Text style={{ fontSize: 9.4, lineHeight: 1.3, color: SOFT, marginBottom: 6 }}>{r.mode === "support" ? "What a doctor may check" : "Markers we may track with you"}</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+            {x.markers.map(([m]) => <Text key={m} style={{ fontSize: 11, lineHeight: 1.3, backgroundColor: MIST, borderRadius: 11, paddingVertical: 4, paddingHorizontal: 11 }}>{m}</Text>)}
           </View>
         </View>
       </View>
@@ -218,14 +238,14 @@ function Below({ a }: { a: Answers }) {
       <Photo name="below" h={841} />
       <View style={{ position: "absolute", left: 42, top: 45, width: 470 }}>
         <Text style={s.h2}>What your answers can&apos;t show</Text>
-        <Text style={{ fontSize: 13, lineHeight: 1.5, marginTop: 10, width: 380 }}>You can feel tiredness, an ache, a bad night or a flight of stairs. Those sit near the surface. These sit deeper, and only a test can show them.</Text>
+        <Text style={{ fontSize: 13, lineHeight: 1.5, marginTop: 10, width: 380 }}>These sit deeper than how you feel. Only a test can show them.</Text>
       </View>
       <Svg width={14} height={350} viewBox="0 0 14 350" style={{ position: "absolute", left: 42, top: 262 }}>
         <Path d="M4 4V346" stroke="#fff" opacity={0.5} strokeWidth={0.9} />
         {HIDDEN.map((x, i) => <Circle key={x} cx={4} cy={18 + i * 58} r={3.6} fill={GOLD} />)}
       </Svg>
       {HIDDEN.map((x, i) => <Text key={x} style={{ position: "absolute", left: 66, top: 263 + i * 58, fontSize: 27, lineHeight: 1.2, letterSpacing: -0.8 }}>{x}</Text>)}
-      <Text style={{ position: "absolute", left: 42, bottom: STRIP + 22, width: 511, fontSize: 11.8, lineHeight: 1.55 }}>{unseen(a)}</Text>
+      <Text style={{ position: "absolute", left: 42, bottom: STRIP + 22, width: 511, fontSize: 14, lineHeight: 1.45 }}>{unseen(a).split(/(?<=[.!?])\s/).slice(2).join(" ")}</Text>
       <Foot light />
     </Page>
   );
@@ -239,7 +259,7 @@ function BodyPage({ a, r }: { a: Answers; r: Report }) {
       <View style={{ position: "absolute", left: -34, top: 166 }}><Body a={a} width={404} /></View>
       <View style={{ position: "absolute", left: 42, top: 45, width: 511 }}>
         <Text style={s.h2}>You also told us</Text>
-        <Text style={{ fontSize: 12.5, lineHeight: 1.5, color: PALE, marginTop: 9, width: 400 }}>These sit outside the seven areas, so they don&apos;t change your score. They still matter.{list(a.body).some((x) => x !== "none") ? "" : " You said no part of your body is asking for care right now."}</Text>
+        <Text style={{ fontSize: 12.5, lineHeight: 1.5, color: PALE, marginTop: 9, width: 400 }}>Outside the seven areas, but they still matter.{list(a.body).some((x) => x !== "none") ? "" : " You said no part of your body is asking for care right now."}</Text>
       </View>
       <View style={{ position: "absolute", left: 384, top: 190, bottom: STRIP + 40, width: 176, justifyContent: "center" }}>
         {r.extra.map((x) => (
@@ -283,67 +303,110 @@ function ReportDoc({ r, a, date }: { r: Report; a: Answers; date: string }) {
   const notes = r.notes.length > 620 ? 8.2 : r.notes.length > 440 ? 9.2 : 10.4;
   const wait = r.doctor || "Take this page with you if you see a doctor, so they know what you told us.";
   const both = Boolean(site.concierge.whatsapp);
+  const sorted = [...r.areas].sort((x, y) => ORDER.indexOf(x.label) - ORDER.indexOf(y.label) || y.years - x.years), well = r.areas.filter((x) => x.label === "well").length;
+  const ranked = [...parts].sort((x, y) => ORDER.indexOf(x.label) - ORDER.indexOf(y.label) || y.years - x.years), moves = ranked.slice(0, 3), todo = first(r, ranked), tiles = glance(a);
   return (
     <Document title={`${r.name}, here's how you are today`} author="aurea" creator="aurea" producer="aurea" language="en">
-      <Page size="A4" style={[s.page, { color: "#fff", backgroundColor: PINE }]}>
-        <Photo name={`cover-${p}`} h={841} />
-        <View style={{ position: "absolute", left: 42, right: 42, top: 40, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+      <Page size="A4" style={s.page}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <Image src={asset(`cover-${p}.jpg`)} style={{ position: "absolute", top: 0, left: 0, width: PAGE_W, height: 236, objectFit: "cover", objectPosition: "50% 30%" }} />
+        <View style={{ position: "absolute", top: 0, left: 0, width: PAGE_W, height: 236, backgroundColor: PINE, opacity: 0.3 }} />
+        <View style={{ position: "absolute", left: M, right: M, top: 30, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
-          <Image src={asset("logo-light.png")} style={{ height: 28 }} />
-          <Text style={{ fontSize: 11 }}>{date}</Text>
+          <Image src={asset("logo-light.png")} style={{ height: 24 }} />
+          <Text style={{ fontSize: 10.5, color: "#fff" }}>Healthy Years Report · {date}</Text>
         </View>
-        <Svg width={PAGE_W} height={640} viewBox={`0 0 ${PAGE_W} 640`} style={{ position: "absolute", top: 0, left: 0 }}><Arcs r={r} cx={297.6} cy={338} rad={236} width={5} /></Svg>
-        <View style={{ position: "absolute", left: 42, right: 42, bottom: 44 }}>
-          <Text style={{ fontSize: r.name.length > 14 ? 40 : r.name.length > 8 ? 50 : 58, lineHeight: 1.02, letterSpacing: -2 }}>{r.name},{"\n"}this is you today.</Text>
-          <Text style={{ fontSize: 13, lineHeight: 1.5, color: PALE, marginTop: 16, width: 400 }}>Your Healthy Years Report. Each piece of the ring is a part of your health, and what you told us about it.</Text>
+        <Text style={{ position: "absolute", left: M, top: 124, width: 440, color: "#fff", fontSize: r.name.length > 14 ? 30 : r.name.length > 8 ? 36 : 42, lineHeight: 1.04, letterSpacing: -1.5 }}>{r.name},{"\n"}this is you today.</Text>
+        <View style={{ position: "absolute", left: M, top: 250 }}><Wheel r={r} areas={sorted} /></View>
+        <Text style={{ position: "absolute", left: M, right: M, top: 624, textAlign: "center", fontSize: 9.4, lineHeight: 1.3, color: SOFT }}>Your Healthy Years Score. Fuller is better. The dotted ring is an ordinary adult.</Text>
+        <View style={{ position: "absolute", left: 0, right: 0, top: 650, bottom: 0, backgroundColor: PINE, color: "#fff", paddingHorizontal: M, paddingTop: 22, flexDirection: "row", gap: 22 }}>
+          <View style={{ width: 118 }}>
+            <Text style={{ fontSize: 8.4, lineHeight: 1.3, color: "#4FE3CB", textTransform: "uppercase", letterSpacing: 0.8 }}>Body age</Text>
+            <Text style={{ fontSize: 54, lineHeight: 1, letterSpacing: -2.4, marginTop: 4 }}>{r.bodyAge}</Text>
+            <Text style={{ fontSize: 9.6, lineHeight: 1.3, color: PALE, marginTop: 2 }}>{r.bodyAge === r.age ? "The same as you" : `${Math.abs(r.bodyAge - r.age)} year${Math.abs(r.bodyAge - r.age) === 1 ? "" : "s"} ${r.bodyAge > r.age ? "older" : "younger"} than you`}</Text>
+          </View>
+          <View style={{ width: 110 }}>
+            <Text style={{ fontSize: 8.4, lineHeight: 1.3, color: "#4FE3CB", textTransform: "uppercase", letterSpacing: 0.8 }}>Looking well</Text>
+            <Text style={{ fontSize: 54, lineHeight: 1, letterSpacing: -2.4, marginTop: 4 }}>{well}<Text style={{ fontSize: 20, letterSpacing: -0.5, color: PALE }}> of 7</Text></Text>
+            <View style={{ flexDirection: "row", gap: 4, marginTop: 5 }}>
+              {sorted.map((x) => <View key={x.key} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: DOT[x.label] }} />)}
+            </View>
+          </View>
+          <View style={{ flex: 1, borderLeftWidth: 3, borderLeftColor: GOLD, paddingLeft: 14, height: 92, justifyContent: "center" }}>
+            <Text style={{ fontSize: 8.4, lineHeight: 1.3, color: "#4FE3CB", textTransform: "uppercase", letterSpacing: 0.8 }}>Start here</Text>
+            <Text style={{ fontSize: todo.length > 150 ? 10.4 : todo.length > 90 ? 12 : 14, lineHeight: 1.36, marginTop: 4 }}>{todo}</Text>
+          </View>
         </View>
+        <Text style={{ position: "absolute", left: M, width: 400, bottom: STRIP + 4, fontSize: 8.4, color: PALE }}>Based only on your answers. An estimate, not a diagnosis.</Text>
+        <Foot light />
       </Page>
 
       <Page size="A4" style={s.page}>
-        <View style={[s.side, { paddingTop: 45, height: 506 }]}>
-          <Text style={[s.h2, { width: 470 }]}>{tally(r)}</Text>
-          <View style={{ position: "absolute", left: 42, bottom: 0 }}><Ring r={r} /></View>
+        <View style={{ paddingHorizontal: M, paddingTop: 40, height: 506 }}>
+          <Text style={[s.h2, { fontSize: age.title.length > 30 ? 26 : 30 }]}>{age.title}</Text>
+          <AgeDial r={r} rows={rows} />
+          <View style={{ flexDirection: "row", justifyContent: "center", gap: 22 }}>
+            {([[GOLD, "Outside the ring adds years"], ["#12A28F", "Inside the ring takes years off"]] as const).map(([c, d]) => (
+              <View key={d} style={{ flexDirection: "row", alignItems: "center" }}><View style={{ width: 9, height: 9, borderRadius: 2, backgroundColor: c, marginRight: 6 }} /><Text style={{ fontSize: 9.4, lineHeight: 1.3, color: SOFT }}>{d}</Text></View>
+            ))}
+            <Text style={{ fontSize: 9.4, lineHeight: 1.3, color: SOFT }}>The dotted ring is your real age, {r.age}</Text>
+          </View>
         </View>
-        <View style={[s.side, { flex: 1, backgroundColor: MIST, paddingTop: 18, paddingBottom: STRIP + 2, justifyContent: "space-between" }]}>
-          <ScoreLine r={r} />
-          <View style={{ flexDirection: "row", gap: 32 }}>
-            <View style={{ flex: 1 }}>
-              <Text style={s.h3}>What {r.score} means</Text>
-              <Text style={[body, { marginTop: 6 }]}>{scoreWords(r)}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={s.h3}>What the colours mean</Text>
-              {KEY.map(([k, d]) => (
-                <View key={k} style={{ flexDirection: "row", marginTop: 6 }}>
-                  <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: COLOUR[k], marginRight: 9, marginTop: 3 }} />
-                  <Text style={[body, { flex: 1 }]}><Text style={{ color: INK, fontWeight: 500 }}>{LABELS[k]}. </Text>{d}</Text>
+        <View style={{ flex: 1, backgroundColor: PINE, color: "#fff", paddingHorizontal: M, paddingTop: 16, paddingBottom: STRIP + 2, justifyContent: "space-between" }}>
+          <Text style={{ fontSize: age.sum.length > 110 ? 11 : 13.5, lineHeight: 1.35, letterSpacing: -0.2 }}>{age.sum}</Text>
+          <View>
+            <View style={{ position: "absolute", left: 20, right: 20, top: 19, borderTopWidth: 1, borderTopColor: "#4FE3CB", borderStyle: "dashed" }} />
+            <View style={{ flexDirection: "row", gap: 18 }}>
+              {moves.map((x, i) => (
+                <View key={x.key} style={{ flex: 1 }}>
+                  <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: x.label === "well" ? "#12A28F" : GOLD, borderWidth: 3, borderColor: PINE, alignItems: "center", justifyContent: "center" }}>
+                    <Text style={{ fontSize: 17, lineHeight: 1, color: INK, fontWeight: 500 }}>{i + 1}</Text>
+                  </View>
+                  <Text style={{ fontSize: 8.4, lineHeight: 1.3, color: "#4FE3CB", textTransform: "uppercase", letterSpacing: 0.8, marginTop: 8 }}>{x.label === "well" ? "Keep going" : i ? "Then" : "Start here"}</Text>
+                  <Text style={{ fontSize: 13.5, lineHeight: 1.25, marginTop: 1, marginBottom: 4 }}>{x.name}</Text>
+                  <Text style={{ fontSize: 10.4, lineHeight: 1.42, color: PALE }}>{one(x.start)}</Text>
                 </View>
               ))}
             </View>
           </View>
-          <Text style={{ fontSize: 9.4, lineHeight: 1.4, color: SOFT }}>This comes only from what you told us. The score and body age are estimates, and this isn&apos;t a diagnosis.</Text>
+          <Text style={{ fontSize: 9.2, lineHeight: 1.45, color: PALE }}>Body age is an estimate from your answers. It can move as they do.</Text>
         </View>
-        <Foot />
+        <Foot light />
       </Page>
 
       <Page size="A4" style={s.page}>
-        <View style={[s.side, { paddingTop: 45, height: 612 }]}>
-          <Text style={[s.h2, age.title.length > 30 ? { fontSize: 28, lineHeight: 1.32 } : {}]}>{age.title}</Text>
-          <Ages r={r} />
-          <Text style={{ fontSize: 11, lineHeight: 1.5, color: BODY, marginTop: 8, marginBottom: 12 }}>{age.intro}</Text>
-          <AgeSteps r={r} rows={rows} height={338} />
+        <View style={{ paddingHorizontal: M, paddingTop: 40 }}>
+          <Text style={[s.h2, { fontSize: 30 }]}>Your days and nights, at a glance.</Text>
+          <Text style={{ fontSize: 11, lineHeight: 1.45, color: SOFT, marginTop: 6 }}>Green is a good sign. Gold is worth some care. The dark band is your sleep.</Text>
+          <DayClock tiles={tiles} a={a} />
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            {tiles.filter((x) => !(x.id in HOUR) && x.id !== "hours").map((x) => (
+              <View key={x.id} style={{ flex: 1, height: 66, borderRadius: 14, padding: 10, backgroundColor: x.label ? TINT[x.label] : MIST, justifyContent: "space-between" }}>
+                <Text style={{ fontSize: 8.8, lineHeight: 1.3, color: SOFT }}>{x.title}</Text>
+                <Text style={{ fontSize: x.value.length > 18 ? 10.4 : 12.6, lineHeight: 1.2, letterSpacing: -0.2 }}>{x.value}</Text>
+                <View style={{ width: 22, height: 4, borderRadius: 2, backgroundColor: x.label ? DOT[x.label] : "#fff" }} />
+              </View>
+            ))}
+          </View>
+          <Text style={[s.h3, { marginTop: 14 }]}>What your answers can&apos;t show</Text>
+          <View style={{ flexDirection: "row", gap: 6, marginTop: 8 }}>
+            {HIDDEN.map((h) => (
+              <View key={h} style={{ flex: 1, height: 58, borderRadius: 12, borderWidth: 1, borderColor: "#a9bab5", borderStyle: "dashed", padding: 8, justifyContent: "space-between" }}>
+                <Text style={{ fontSize: 9, lineHeight: 1.22 }}>{h}</Text>
+                <Text style={{ fontSize: 7.6, lineHeight: 1.2, color: SOFT }}>Not measured yet</Text>
+              </View>
+            ))}
+          </View>
         </View>
-        <View style={[s.side, { flex: 1, backgroundColor: MIST, paddingTop: 17, paddingBottom: STRIP, justifyContent: "space-between" }]}>
-          <Text style={{ fontSize: age.sum.length > 110 ? 12 : 15, lineHeight: 1.35, letterSpacing: -0.2 }}>{age.sum}</Text>
-          <View style={{ flexDirection: "row", gap: 32 }}>
-            <View style={{ flex: 1 }}>
-              <Text style={s.h3}>Should you worry?</Text>
-              <Text style={[body, { marginTop: 4, fontSize: 10.5, lineHeight: 1.46 }]}>{age.worry}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={s.h3}>What could change it</Text>
-              <Text style={[body, { marginTop: 4, fontSize: 10.5, lineHeight: 1.46 }]}>{age.next} It&apos;s still an estimate. Two people can give the same answers and have very different results inside, which is why we measure.</Text>
-            </View>
+        <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 118, backgroundColor: MIST, paddingHorizontal: M, paddingTop: 16 }}>
+          <Text style={{ fontSize: 13.5, lineHeight: 1.3, letterSpacing: -0.2 }}>You scored {r.score}. An ordinary adult scores about 60.{r.heavy && r.score === 69 ? " We hold it at 69 when something needs attention first." : ""}</Text>
+          <View style={{ flexDirection: "row", gap: 18, marginTop: 9 }}>
+            {KEY.map(([k, d]) => (
+              <View key={k} style={{ flexDirection: "row", alignItems: "center" }}>
+                <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: DOT[k], marginRight: 6 }} />
+                <Text style={{ fontSize: 9.6, lineHeight: 1.3 }}>{LABELS[k]}: <Text style={{ color: SOFT }}>{d}</Text></Text>
+              </View>
+            ))}
           </View>
         </View>
         <Foot />
@@ -374,7 +437,7 @@ function ReportDoc({ r, a, date }: { r: Report; a: Answers; date: string }) {
               <>
                 <Text style={{ fontSize: 31, lineHeight: 1.1, letterSpacing: -1, width: 420 }}>Now let&apos;s see what&apos;s happening inside.</Text>
                 <View style={{ flexDirection: "row", gap: 30, alignItems: "flex-end", marginTop: 12 }}>
-                  <Text style={{ flex: 1, fontSize: 11.5, lineHeight: 1.5, color: "#dbe7e4" }}>We check more than 150 biomarkers to help find what&apos;s behind how you&apos;re feeling. Our team of scientists, specialists and medical experts then makes a plan with you, and stays with you all year.</Text>
+                  <Text style={{ flex: 1, fontSize: 11.5, lineHeight: 1.5, color: "#dbe7e4" }}>We check more than 150 biomarkers, and our team makes a plan with you.</Text>
                   <View style={{ alignItems: "center" }}>
                     <Link src={talkHref()} style={{ backgroundColor: "#ffc247", color: INK, textDecoration: "none", borderRadius: 7, paddingVertical: 9, paddingHorizontal: 15, fontSize: 11.5, fontWeight: 500 }}>Talk to us to find out more</Link>
                     <Text style={{ fontSize: 9.8, marginTop: 5 }}>{both ? "On WhatsApp or by email" : site.concierge.email}</Text>

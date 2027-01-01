@@ -1,4 +1,4 @@
-import { ageFrom, and, chestTight, list, stopsForBreath, yearsAt, type Answers, type Area, type AreaKey, type Report } from "@/lib/check";
+import { STEPS, ageFrom, and, chestTight, list, stopsForBreath, yearsAt, type Answers, type Area, type AreaKey, type Label, type Report } from "@/lib/check";
 
 /**
  * The long form of the report, used in the emailed PDF: what each area means, what we'd track, where to start, and
@@ -216,3 +216,27 @@ export function ageStory(r: Report): AgeStory {
 /** The gap between answers and measurements. */
 export const unseen = (a: Answers) =>
   `Blood pressure, cholesterol, blood sugar, iron, your kidneys and your liver can all change for years without giving you a single sign. You could feel well, answer everything honestly, and still not know. ${say(a.blood, { year: "You've had a blood test this year, which is a good start. Seeing how the numbers move from one year to the next tells you far more than one result.", few: "Your last blood test was one to three years ago, and a lot can change in that time.", long: "Your last blood test was more than three years ago, so there's a lot you may not know yet.", never: "You've never had a blood test, so your first one will tell you things nobody has been able to tell you before." })}`;
+
+/** Twelve of their own answers for the page of tiles in the report, in their words, with how each one counted. */
+export type Glance = { id: string; title: string; value: string; label: Label | null };
+export function glance(a: Answers): Glance[] {
+  const said = (id: string) => STEPS.find((x) => x.id === id)?.options.find((o) => o.id === a[id])?.label ?? "";
+  const g = (id: string, m: Record<string, Label>): Label | null => m[String(a[id])] ?? null;
+  const nights = say(a.nights, { "1": "one night a week at most", "2": "two or three nights a week", "4": "four or more nights a week" });
+  const drinks: Label = a.alcohol === "3" ? (a.nights === "1" ? "eye" : "look") : a.alcohol === "1" && a.nights === "4" ? "eye" : "well";
+  const rows: Glance[] = [
+    { id: "hours", title: "Sleep most nights", value: `${said("hours")} hours`, label: g("hours", { "7": "well", "9": "eye", "5": "eye", "4": "look" }) },
+    { id: "morning", title: "The first hour of your morning", value: said("morning"), label: g("morning", { rested: "well", slow: "eye", none: "look" }) },
+    { id: "three", title: "At 3pm", value: said("three"), label: g("three", { fine: "well", coffee: "eye", fight: "look" }) },
+    { id: "stairs", title: "Three flights of stairs", value: said("stairs"), label: g("stairs", { chat: "well", breath: "eye", rest: "look", down: "look" }) },
+    { id: "breath", title: "Last happily out of breath", value: said("breath"), label: g("breath", { week: "well", month: "eye", cant: "look" }) },
+    { id: "balance", title: "One leg for ten seconds", value: said("balance"), label: g("balance", { easy: "well", wobble: "eye", stop: "look" }) },
+    { id: "plate", title: "Most of your last plate", value: said("plate"), label: g("plate", { veg: "well", meat: "well", carb: "eye", fried: "look" }) },
+    { id: "string", title: "String round your waist", value: a.string === "skip" ? "Not tried yet" : said("string"), label: g("string", { room: "well", just: "eye", no: "look" }) },
+    { id: "alcohol", title: "Alcohol", value: a.alcohol === "0" ? "I don't drink" : `${said("alcohol")} drinks, ${nights}`, label: drinks },
+    { id: "smoke", title: "Smoking", value: said("smoke"), label: g("smoke", { never: "well", past: "well", some: "eye", daily: "look" }) },
+    { id: "people", title: "People to call at 2am", value: said("people"), label: g("people", { many: "well", few: "well", none: "eye" }) },
+    { id: "blood", title: "Last blood test", value: said("blood"), label: g("blood", { year: "well" }) },
+  ];
+  return rows.filter((x) => x.value.trim() && x.value !== " hours");
+}
