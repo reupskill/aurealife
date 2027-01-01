@@ -1,7 +1,7 @@
 import path from "node:path";
 import { Document, Font, Image, Link, Page, Path, Circle, G, Svg, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 // Line heights are set on each Text: react-pdf fixes an inherited one at the parent's font size.
-import { LABELS, list, tally, type Answers, type Area, type Label, type Report } from "@/lib/check";
+import { HURT_YOURSELF, LABELS, list, tally, type Answers, type Area, type Label, type Report } from "@/lib/check";
 import { ageStory, readings, unseen, yearsWords, type AgeStory, type Reading } from "@/lib/reading";
 import { Body, COLOUR, DRAWING, PAGE_W, PIC_H, photoFor, polar } from "@/lib/server/reportArt";
 import { site, talkHref } from "@/lib/site";
@@ -368,6 +368,7 @@ function ReportDoc({ r, a, date }: { r: Report; a: Answers; date: string }) {
                 <Text style={{ fontSize: 31, lineHeight: 1.1, letterSpacing: -1, width: 420 }}>You don&apos;t have to carry this alone.</Text>
                 <Text style={{ fontSize: 12, lineHeight: 1.5, color: "#dbe7e4", marginTop: 12, width: 420 }}>A doctor or a counsellor can help, and so can a free support line near you.</Text>
                 <Link src="https://findahelpline.com" style={{ alignSelf: "flex-start", marginTop: 16, backgroundColor: "#ffc247", color: INK, textDecoration: "none", borderRadius: 7, paddingVertical: 9, paddingHorizontal: 15, fontSize: 11.5, fontWeight: 500 }}>Find a support line</Link>
+                <Text style={{ fontSize: 10, lineHeight: 1.5, color: "#dbe7e4", marginTop: 14, width: 420 }}>{HURT_YOURSELF}</Text>
               </>
             ) : (
               <>

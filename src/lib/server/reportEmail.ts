@@ -1,5 +1,5 @@
 import { site, talkHref } from "@/lib/site";
-import type { Report } from "@/lib/check";
+import { HURT_YOURSELF, type Report } from "@/lib/check";
 
 /* The email that carries the report. No results in the email itself: they are only in the attached PDF. */
 
@@ -17,7 +17,7 @@ export function reportEmail(r: Report) {
   // Low mood: support comes first and nothing is sold.
   const support = r.mode === "support";
   const wait = support
-    ? `<p style="margin:0 0 6px;font-weight:500">You don&#39;t have to carry this alone</p><p style="margin:0 0 14px;color:#46544f;font-size:14px">A doctor or a counsellor can help, and so can a free support line near you.</p>${button("https://findahelpline.com", "Find a support line")}`
+    ? `<p style="margin:0 0 6px;font-weight:500">You don&#39;t have to carry this alone</p><p style="margin:0 0 14px;color:#46544f;font-size:14px">A doctor or a counsellor can help, and so can a free support line near you.</p>${button("https://findahelpline.com", "Find a support line")}<p style="margin:14px 0 0;color:#46544f;font-size:13px">${esc(HURT_YOURSELF)}</p>`
     : `<p style="margin:0 0 6px;font-weight:500">You&#39;re on the waitlist too</p><p style="margin:0 0 14px;color:#46544f;font-size:14px">We&#39;ll let you know when it&#39;s your turn.${site.earlyPlace ? " Would you like to start sooner?" : ""}</p>${
         site.earlyPlace
           ? `${button(`${BASE}/priority`, "Move up the waitlist")}<p style="margin:14px 0 0;text-align:center"><a href="${esc(talk)}" style="color:#0b5d55;font-weight:500;text-decoration:none">Talk to us to find out more</a></p>`
@@ -40,7 +40,7 @@ export function reportEmail(r: Report) {
     `Your report is here, ${r.name}.`,
     `${about} It's attached.`,
     support
-      ? "You don't have to carry this alone. A doctor or a counsellor can help, and so can a free support line near you: https://findahelpline.com"
+      ? `You don't have to carry this alone. A doctor or a counsellor can help, and so can a free support line near you: https://findahelpline.com\n${HURT_YOURSELF}`
       : `You're on the waitlist too. We'll let you know when it's your turn.${site.earlyPlace ? ` Would you like to start sooner? ${BASE}/priority` : ""}\nTalk to us to find out more: ${site.concierge.email}`,
     ...(support ? [] : [`Then make a promise, to yourself or someone you love: ${BASE}/loved-ones#promise`]),
     "The report is based only on what you told us. It isn't a diagnosis. If you feel unwell, see a doctor.",

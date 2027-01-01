@@ -54,8 +54,13 @@ export const CARE = { feel: FEELS, long: HOW_LONG };
 const OFTEN = o(["0", "Not at all"], ["1", "Several days"], ["2", "More than half the days"], ["3", "Nearly every day"]);
 
 const parts = (a: Answers) => list(a.body).filter((x) => x !== "none");
-export const chestTight = (a: Answers) =>
-  a.why === "chest" || a.chest === "active" || a.chest === "rest" || ["heart", "lungs"].some((p) => parts(a).includes(p) && list(a[`care-${p}`])[0] === "tight");
+const chestFeel = (a: Answers, feels: string[]) => ["heart", "lungs"].some((p) => parts(a).includes(p) && feels.includes(list(a[`care-${p}`])[0]));
+/** They used the word tight, on the stairs, in the chest question or on the body map. */
+const chestIsTight = (a: Answers) => a.why === "chest" || a.chest === "active" || a.chest === "rest" || chestFeel(a, ["tight"]);
+/** Tightness, pain or burning in the chest. Any of them gets the same care, whatever word they chose. */
+export const chestTight = (a: Answers) => chestIsTight(a) || chestFeel(a, ["hurts", "burns"]);
+/** They have to stop on the stairs because they are out of breath. */
+export const stopsForBreath = (a: Answers) => (a.stairs === "rest" || a.stairs === "down") && a.why === "breath";
 const losing = (a: Answers) => a.outfit === "looser" && a.trying === "no";
 const alone = (a: Answers) => a.people === "none";
 const lowMood = (a: Answers) => Number(a.interest ?? 0) + Number(a.low ?? 0) >= 3;
@@ -63,7 +68,12 @@ const lowMood = (a: Answers) => Number(a.interest ?? 0) + Number(a.low ?? 0) >= 
 const serious = (a: Answers) => chestTight(a) || losing(a) || alone(a) || lowMood(a);
 const joke = (a: Answers, funny: string, plain = "Thank you.") => (serious(a) ? plain : funny);
 
-export const TIGHT_CHEST = "A tight chest is worth seeing a doctor about this week. If it's happening now, call your local emergency number.";
+/** Shown wherever low mood is answered: the page, the PDF and the email. */
+export const HURT_YOURSELF = "If you ever feel you might hurt yourself, call your local emergency number or go to the nearest hospital now.";
+export const CHEST_AT_REST = "Chest pain or tightness while you're resting needs a doctor today. If it's happening now, or comes with sweating, breathlessness or pain in your arm or jaw, call your local emergency number.";
+/** The line for this person's chest answers: today when it comes at rest, this week otherwise. */
+export const chestLine = (a: Answers) => (a.chest === "rest" ? CHEST_AT_REST : TIGHT_CHEST);
+export const TIGHT_CHEST = "Chest pain or tightness is worth seeing a doctor about this week. If it's happening now, call your local emergency number.";
 
 const CARE_STEPS: Step[] = BODY.map((b) => ({
   id: `care-${b.id}`, part: "Hello" as const, kind: "care" as const, about: b.id,
@@ -87,7 +97,7 @@ export const STEPS: Step[] = [
     reply: (a) => (parts(a).length ? "Thank you. We'll keep that in mind." : "That's good to hear.") },
   { id: "most", part: "Hello", kind: "pick", ask: "Which bothers you most?", when: (a) => parts(a).length > 1, options: BODY.map(({ id, label }) => ({ id, label })) },
   ...CARE_STEPS,
-  { id: "chest", part: "Hello", kind: "pick", ask: "Does your chest ever feel tight?", when: (a) => parts(a).includes("heart") || parts(a).includes("lungs"),
+  { id: "chest", part: "Hello", kind: "pick", ask: "Does your chest ever hurt or feel tight?", when: (a) => parts(a).includes("heart") || parts(a).includes("lungs"),
     options: o(["no", "No"], ["active", "When I'm moving about"], ["rest", "Even when I'm resting"]) },
 
   { id: "stairs", part: "Your days", kind: "pick", ask: "You're meeting a friend on the third floor, and the lift's broken. What happens?", photo: { name: "video-call", position: "42% 22%" },
@@ -99,8 +109,8 @@ export const STEPS: Step[] = [
     options: o(["week", "This week"], ["month", "This month"], ["cant", "Can't remember"]), reply: (a) => (a.breath === "cant" ? joke(a, "Then you're due a dance.") : "") },
   { id: "three", part: "Your days", kind: "pick", ask: "It's 3pm on an ordinary day. How are you holding up?",
     options: o(["fine", "Fine"], ["coffee", "I need a coffee"], ["fight", "Fighting to stay awake"]), reply: (a) => (a.three === "fight" ? "That sounds hard to carry all day." : "") },
-  { id: "thirst", part: "Your days", kind: "pick", ask: "Are you thirstier than you used to be?", when: (a) => a.three === "fight", options: o(["no", "No"], ["yes", "Yes"]) },
-  { id: "pee", part: "Your days", kind: "pick", ask: "Do you get up at night to pee?", when: (a) => a.three === "fight", options: o(["no", "Hardly ever"], ["once", "Once"], ["yes", "Twice or more"]), reply: () => "Thank you." },
+  { id: "thirst", part: "Your days", kind: "pick", ask: "Are you thirstier than you used to be?", options: o(["no", "No"], ["yes", "Yes"]) },
+  { id: "pee", part: "Your days", kind: "pick", ask: "Do you get up at night to pee?", options: o(["no", "Hardly ever"], ["once", "Once"], ["yes", "Twice or more"]), reply: () => "Thank you." },
   { id: "plate", part: "Your days", kind: "pick", ask: "What did you eat last? Tell us what took up most of the plate.", photo: { name: "breakfast", position: "50% 62%" },
     options: o(["veg", "Vegetables or beans"], ["meat", "Meat or fish"], ["carb", "Rice, bread or swallow"], ["fried", "Something fried or packaged"]),
     reply: (a) => joke(a, "No judgement. We were just hungry for details.", "No judgement here.") },
@@ -118,11 +128,11 @@ export const STEPS: Step[] = [
     reply: (a) => (a.sleep === "well" ? "" : "Sorry about that. Long nights are hard.") },
   { id: "hours", part: "Your nights", kind: "pick", ask: "About how many hours do you usually get?", options: o(["4", "Under five"], ["5", "Five or six"], ["7", "Seven or eight"], ["9", "Nine or more"]) },
   { id: "morning", part: "Your nights", kind: "pick", ask: "And how do you feel in the first hour of the morning?", options: o(["rested", "Rested"], ["slow", "Slow, then fine"], ["none", "As if I hadn't slept"]), reply: () => "Thank you." },
-  { id: "snore", part: "Your nights", kind: "pick", ask: "Has anyone said you snore loudly, or stop breathing in your sleep?", when: (a) => a.morning === "none", options: o(["no", "No"], ["yes", "Yes"], ["unsure", "I'm not sure"]) },
+  { id: "snore", part: "Your nights", kind: "pick", ask: "Has anyone said you snore loudly, or stop breathing in your sleep?", options: o(["no", "No"], ["yes", "Yes"], ["unsure", "I'm not sure"]) },
   { id: "mind", part: "Your nights", kind: "pick", ask: "When something worries you at night, what does your mind do?", options: o(["go", "Lets it go"], ["round", "Goes round for a while"], ["up", "Keeps me up"]),
     reply: (a) => (a.mind === "up" ? "That's a lot to hold on your own. Thank you for telling us." : "") },
-  { id: "interest", part: "Your nights", kind: "pick", ask: "In the past two weeks, how often have you had little interest in things you usually enjoy?", when: (a) => a.mind === "up" || list(a.different).includes("mood"), options: OFTEN },
-  { id: "low", part: "Your nights", kind: "pick", ask: "How often have you felt low?", when: (a) => a.mind === "up" || list(a.different).includes("mood"), options: OFTEN, reply: () => "Thank you for trusting us with that." },
+  { id: "interest", part: "Your nights", kind: "pick", ask: "In the past two weeks, how often have you had little interest in things you usually enjoy?", options: OFTEN },
+  { id: "low", part: "Your nights", kind: "pick", ask: "And how often have you felt low?", options: OFTEN, reply: (a) => (Number(a.interest ?? 0) + Number(a.low ?? 0) > 0 ? "Thank you for trusting us with that." : "") },
   { id: "alcohol", part: "Your nights", kind: "pick", ask: "You're out with friends. How many alcoholic drinks do you usually have?", options: o(["0", "I don't drink"], ["1", "One or two"], ["3", "Three or more"]), reply: () => "Thanks for being honest." },
   { id: "nights", part: "Your nights", kind: "pick", ask: "How many nights a week?", when: (a) => a.alcohol === "1" || a.alcohol === "3", options: o(["1", "One at most"], ["2", "Two or three"], ["4", "Four or more"]) },
   { id: "smoke", part: "Your nights", kind: "pick", ask: "Do you smoke, or did you once?", options: o(["never", "Never"], ["past", "I stopped"], ["some", "Sometimes"], ["daily", "Every day"]), reply: (a) => (a.smoke === "past" ? "That takes real strength. Well done." : "") },
@@ -225,7 +235,7 @@ export function heard(a: Answers): { id: string; text: string }[] {
   else if (a.month === "well" || a.month === "fine") out.push({ id: "month", text: a.month === "well" ? "You've been really well this month" : "You've been mostly fine this month" });
   else out.push({ id: "month", text: "You haven't been quite yourself this month" });
   for (const p of parts(a)) out.push({ id: `care-${p}`, text: feeling([p], a) });
-  if (chestTight(a)) out.push({ id: a.why === "chest" ? "why" : a.chest === "active" || a.chest === "rest" ? "chest" : "body", text: "Your chest feels tight at times" });
+  if (chestIsTight(a)) out.push({ id: a.why === "chest" ? "why" : a.chest === "active" || a.chest === "rest" ? "chest" : "body", text: "Your chest feels tight at times" });
   if (losing(a)) out.push({ id: "trying", text: "You've lost weight without trying" });
   out.push({ id: "hours", text: `You usually sleep ${HOURS[String(a.hours)]}${a.morning === "none" ? " and wake up tired" : a.morning === "rested" ? " and wake up rested" : ""}` });
   const w = [a.thirst === "yes" ? "you're thirstier than usual" : "", a.pee === "yes" ? "you're up at night to pee" : ""].filter(Boolean);
@@ -255,6 +265,8 @@ export type Report = {
   bodyAge: number;
   /** Something serious was reported, so body age is never shown below the real age. */
   heavy: boolean;
+  /** Something they told us matters more than the number, so body age is never shown below the real age. */
+  floor: boolean;
   areas: Area[];
   /** Things that sit outside the seven areas: unplanned weight loss and the parts of the body they told us about. */
   extra: Finding[];
@@ -281,7 +293,7 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 /** Years an area adds at this level. An ordinary adult (60) adds nothing. */
 export const yearsAt = (key: AreaKey, level: number) =>
   level >= TYPICAL ? (AREAS[key].best * (level - TYPICAL)) / (100 - TYPICAL) : (AREAS[key].worst * (TYPICAL - level)) / TYPICAL;
-export const ageFrom = (age: number, years: number, heavy: boolean) => clamp(Math.round(age + clamp(years, heavy ? 0 : -7, 14)), 18, 115);
+export const ageFrom = (age: number, years: number, floor: boolean) => clamp(Math.round(age + clamp(years, floor ? 0 : -7, 14)), 18, 115);
 const mean = (...xs: number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
 const pickv = (v: unknown, m: Record<string, number>, d = 0.6) => m[String(v)] ?? d;
 
@@ -296,7 +308,7 @@ export function report(a: Answers): Report {
   const diff = list(a.different), told = list(a.told), fam = list(a.family);
   const uncared = a.care === "no";
   const lasting = a.howlong === "months" || a.howlong === "long";
-  const chest = chestTight(a), low = lowMood(a), thin = losing(a);
+  const chest = chestTight(a), low = lowMood(a), thin = losing(a), stops = stopsForBreath(a);
   const out: Area[] = [];
   const add = (key: AreaKey, label: Label, raw: number, line: string, good: string) => {
     const n = Math.round(raw * 100);
@@ -311,8 +323,10 @@ export function report(a: Answers): Report {
   else add("mind", "well", mind, "", a.people === "many" ? "You have people to call on a bad day" : "Worries don't hold on to you for long");
 
   // Strength and balance
+  const unsteady = age >= 65 && a.balance === "stop";
   const str = mean(pickv(a.balance, { easy: 1, wobble: 0.55, stop: 0.15 }), pickv(a.breath, { week: 1, month: 0.65, cant: 0.15 }), a.why === "legs" ? 0.3 : 0.8);
-  if (a.balance === "stop" || a.why === "legs" || (a.breath === "cant" && a.balance !== "easy")) add("strength", "eye", str, a.balance === "stop" ? "Ten seconds on one leg was hard to hold." : a.why === "legs" ? "Your legs ache on the stairs." : "It's been a while since you moved enough to get out of breath.", "");
+  if (unsteady) add("strength", "look", str, "Ten seconds on one leg was hard to hold, and at your age that's worth a doctor's check.", "");
+  else if (a.balance === "stop" || a.why === "legs" || (a.breath === "cant" && a.balance !== "easy")) add("strength", "eye", str, a.balance === "stop" ? "Ten seconds on one leg was hard to hold." : a.why === "legs" ? "Your legs ache on the stairs." : "It's been a while since you moved enough to get out of breath.", "");
   else add("strength", "well", str, "", a.balance === "easy" ? "You're steady on your feet" : "You still get moving");
 
   // Smoking and alcohol: the heavier of the two decides, so one can't hide the other
@@ -332,18 +346,20 @@ export function report(a: Answers): Report {
   const heartTold = told.includes("heart"), watch = heartTold || told.includes("bp") || told.includes("chol");
   const what = and(told.filter((x) => ["bp", "chol", "heart"].includes(x)).map((x) => TOLD[x]));
   const heart = mean(pickv(a.stairs, { chat: 1, breath: 0.7, rest: 0.3, down: 0.25 }), watch ? (uncared ? 0.1 : 0.4) : 0.9, fam.includes("heart") ? 0.4 : 0.85, chest ? 0 : 0.9);
-  if (chest) add("heart", "look", heart, "Your chest feels tight at times, and that's worth a doctor's time this week.", "");
+  const when = a.chest === "rest" ? "today" : "this week";
+  if (chest) add("heart", "look", heart, chestIsTight(a) ? `Your chest feels tight at times, and that's worth a doctor's time ${when}.` : `You told us about pain in your chest, and that's worth a doctor's time ${when}.`, "");
   else if (watch && uncared) add("heart", "look", heart, `A doctor has mentioned ${what}, and nobody is looking after it with you now.`, "");
+  else if (stops) add("heart", "look", heart, "You have to stop for breath on the stairs, and that's worth a doctor's time.", "");
   else if (breathless) add("heart", "eye", heart, "Stairs shouldn't leave you this breathless.", "");
   else if (watch) add("heart", "eye", heart, `A doctor has mentioned ${what}, so it's worth keeping close.`, "");
   else if (fam.includes("heart")) add("heart", "eye", heart, "Heart trouble runs in your family, so it's worth looking early.", "");
-  else add("heart", "well", heart, "", "Stairs don't slow you down");
+  else add("heart", "well", heart, "", a.stairs === "chat" ? "Stairs don't slow you down" : a.stairs === "breath" ? "You manage three flights of stairs" : "Nothing you told us points to your heart");
 
   // Food and drink
   const food = mean(pickv(a.plate, { veg: 1, meat: 0.8, carb: 0.45, fried: 0.1 }), pickv(a.drink, { water: 1, tea: 0.8, sweet: 0.1 }));
   const plate = a.plate === "fried" ? "fried or packaged food filled most of your plate" : a.plate === "carb" ? "rice, bread or swallow filled most of your plate" : "";
   if (food < 0.63) add("food", "eye", food, `${[plate, a.drink === "sweet" ? "you had something sweet to drink" : ""].filter(Boolean).join(", and ").replace(/^./, (c) => c.toUpperCase())}.`, "");
-  else add("food", "well", food, "", "You eat well");
+  else add("food", "well", food, "", "Your last meal was a good one");
 
   // Energy and sleep
   const tired = diff.includes("tired") || diff.includes("sleep");
@@ -351,7 +367,7 @@ export function report(a: Answers): Report {
   const energy = mean(pickv(a.sleep, { well: 1, ages: 0.45, waking: 0.4, short: 0.35 }), pickv(a.hours, { "4": 0.1, "5": 0.5, "7": 1, "9": 0.65 }), pickv(a.morning, { rested: 1, slow: 0.7, none: 0.1 }), pickv(a.three, { fine: 1, coffee: 0.65, fight: 0.15 }), tired ? (lasting ? 0 : 0.35) : 0.9);
   if (snores) add("energy", "look", energy, "Your nights may not be giving you real rest, even when they're long enough.", "");
   else if (diff.includes("tired") && lasting) add("energy", "look", energy, "You've been tired for a while, and sleep isn't fixing it.", "");
-  else if (energy < 0.62 || a.hours === "4") add("energy", "eye", energy, a.hours === "4" ? "You usually get less than five hours of sleep." : a.morning === "none" ? "You wake up as if you hadn't slept." : a.three === "fight" ? "Afternoons are a fight to stay awake." : "Your sleep has been a bit broken.", "");
+  else if (energy < 0.62 || a.hours === "4" || a.snore === "yes") add("energy", "eye", energy, a.snore === "yes" ? "Someone has noticed that you snore loudly or stop breathing in your sleep." : a.hours === "4" ? "You usually get less than five hours of sleep." : a.morning === "none" ? "You wake up as if you hadn't slept." : a.three === "fight" ? "Afternoons are a fight to stay awake." : "Your sleep has been a bit broken.", "");
   else add("energy", "well", energy, "", a.morning === "rested" ? "You wake up rested" : "You sleep well enough");
 
   // Blood sugar
@@ -372,7 +388,7 @@ export function report(a: Answers): Report {
   const sets = new Map<string, string[]>();
   for (const p of parts(a)) {
     const k = list(a[`care-${p}`]).join();
-    if (chest && k.startsWith("tight") && (p === "heart" || p === "lungs")) continue;
+    if (chest && /^(tight|hurts|burns)/.test(k) && (p === "heart" || p === "lungs")) continue;
     sets.set(k, [...(sets.get(k) ?? []), p]);
   }
   const lasts = (k: string) => k.endsWith("months") || k.endsWith("long");
@@ -384,8 +400,15 @@ export function report(a: Answers): Report {
       line: n > 4 ? `You told us about ${n} parts of your body${ache ? ", some for more than a month" : ""}. It's worth going through them together.` : sentences([...sets.values()].map((ids) => feeling(ids, a))),
     });
   }
+  // Not themselves, for a reason the body map and the seven areas don't pick up.
+  const unwell = (a.month === "notme" || a.month === "bad") && (diff.includes("pain") || diff.includes("else")) && !parts(a).length;
+  if (unwell) extra.push({ title: "How you've been", label: lasting ? "look" : "eye", line: lasting ? "You haven't felt like yourself for more than a month, and that deserves a doctor's time." : "You haven't felt like yourself lately. If it doesn't lift in a few weeks, see a doctor." });
   const untold = told.includes("else") && uncared;
   if (untold) extra.push({ title: "What your doctor told you", label: "look", line: "Something was worth watching, and nobody is looking after it with you now." });
+  // Someone who knows them well is worried, which often comes before the person notices anything.
+  if (a.knows === "go") extra.push({ title: "Someone close to you", label: "eye", line: "The person who knows you best wants you to get checked. People close to us often notice a change first, so it's worth listening." });
+  if (a.meds === "3") extra.push({ title: "Your medicines", label: "eye", line: "You take three or more medicines every day. Ask a doctor or pharmacist to go through them with you once a year." });
+  if (age >= 40 && (a.blood === "long" || a.blood === "never")) extra.push({ title: "Your last blood test", label: "eye", line: a.blood === "never" ? "You've never had a blood test. From 40, a check every year or two is a good habit." : "Your last blood test was more than three years ago. From 40, a check every year or two is a good habit." });
   if (fam.includes("cancer")) extra.push({ title: "Your family", label: "eye", line: "Cancer runs in your family, so it's worth looking early." });
 
   const well = out.filter((x) => x.label === "well").length;
@@ -396,9 +419,12 @@ export function report(a: Answers): Report {
   let score = Math.round(out.reduce((s, x) => s + x.level * (AREAS[x.key].worst - AREAS[x.key].best), 0) / total);
   const years = out.reduce((s, x) => s + x.years, 0);
   // A good answer elsewhere can balance something heavy, but never make it read as younger or as a high score.
-  const heavy = habits < 0.3 || chest || thin || low || (heartTold && uncared);
+  // Anything marked for a closer look counts as heavy, so the headline numbers never reassure more than the words do.
+  const heavy = habits < 0.3 || chest || thin || low || (heartTold && uncared) || look > 0;
   if (heavy) score = Math.min(score, 69);
-  const bodyAge = ageFrom(age, years, heavy);
+  // Smoking, heavy drinking and a condition a doctor has named can't be cancelled out by good answers elsewhere.
+  const floor = heavy || a.smoke === "some" || a.smoke === "daily" || a.alcohol === "3" || watch || sugarTold || a.meds === "1" || a.meds === "3";
+  const bodyAge = ageFrom(age, years, floor);
 
   const mode = chest || thin ? "doctor" : low ? "support" : look + eye === 0 ? "well" : "calm";
   const wellWords = `${count(well)} part${well === 1 ? "" : "s"} of your health look${well === 1 ? "s" : ""} well.`;
@@ -408,8 +434,8 @@ export function report(a: Answers): Report {
     : mode === "support" ? "You've been carrying a lot. This is common, and it gets easier with help."
     : `${well ? `${wellWords} ` : ""}${look ? `${things(look, well)} ${look === 1 ? "is" : "are"} worth a closer look` : `${things(eye, well)} ${eye === 1 ? "is" : "are"} worth keeping an eye on`}, and we can do that with you.`;
 
-  const soon = sugarLook || ache || untold || (watch && uncared);
-  const doctor = chest ? `${TIGHT_CHEST}${thin ? " Tell them about the weight you've lost too." : ""}`
+  const soon = sugarLook || ache || untold || (watch && uncared) || stops || unsteady || (unwell && lasting) || (diff.includes("tired") && lasting);
+  const doctor = chest ? `${chestLine(a)}${thin ? " Tell them about the weight you've lost too." : ""}`
     : thin ? "See a doctor this week about the weight you've lost. Don't wait for your place."
     : low ? "Please talk to a doctor or a counsellor soon. You don't have to wait for us."
     : soon ? "See a doctor about these in the next week or two, while you wait for your place."
@@ -424,7 +450,7 @@ export function report(a: Answers): Report {
       const where = and(parts(a).filter((p) => list(a[`care-${p}`]).join() === k).map((p) => (p === "else" ? "another part" : thing(p))));
       return `${where[0].toUpperCase()}${where.slice(1)}: ${({ hurts: "pain", tight: "tightness", burns: "burning", swollen: "swelling", off: "not right" } as Record<string, string>)[f]} ${LONG[l]}`;
     }),
-    chest ? "Chest tightness reported" : "",
+    chest ? (chestIsTight(a) ? "Chest tightness reported" : "Chest pain reported") : "",
     `Sleeps ${HOURS[String(a.hours)]}, ${a.morning === "none" ? "wakes unrefreshed" : a.morning === "rested" ? "wakes rested" : "slow to start"}${a.snore === "yes" ? ", snores or stops breathing" : ""}`,
     signs ? `${a.thirst === "yes" ? "Increased thirst" : ""}${signs === 2 ? ", " : ""}${a.pee === "yes" ? "Up at night to pee" : ""}`.replace(", Up", ", up") : "",
     a.stairs === "chat" ? "Climbs three flights without trouble" : a.why ? `Stops on three flights: ${({ breath: "breathless", legs: "leg ache", chest: "chest tightness", tired: "tired" } as Record<string, string>)[String(a.why)]}` : "Breathless after three flights",
@@ -437,7 +463,7 @@ export function report(a: Answers): Report {
     `Last blood test: ${s("blood")}`,
   ].filter(Boolean));
 
-  return { name, age, sex, score, bodyAge, heavy, areas: out, extra, mode, title, summary, doctor, notes };
+  return { name, age, sex, score, bodyAge, heavy, floor, areas: out, extra, mode, title, summary, doctor, notes };
 }
 
 /** Everything in one group, as the report's three lists use it. */
