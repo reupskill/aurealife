@@ -812,3 +812,5 @@ body:has(.ck, .ck-cover, .rp) .cookies-act .btn { width: auto; padding: 0 12px; 
 .pair .pair-check::after { background: linear-gradient(180deg, rgba(8, 32, 29, 0) 35%, rgba(8, 32, 29, .88) 84%); }
 .pair .pair-check .lede { color: rgba(255, 255, 255, .9); }
 @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair > .pair-check { min-height: 460px; } .pair > section:first-child { min-height: 0; } .pair > section:first-child .photo { flex: none; aspect-ratio: 4 / 3; } }
+
+.ck-tag { justify-self: start; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .45); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; backdrop-filter: blur(6px); }
