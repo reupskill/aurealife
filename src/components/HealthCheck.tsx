@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 import { utm } from "@/lib/canvas";
-import { answered, BODY, CARE, chestTight, cleanAnswers, FIRST_NIGHT, group, heard, nameOf, ONLY, report, STEPS, TIGHT_CHEST, validAge, validName, visible, type Answers, type Step } from "@/lib/check";
+import { answered, BODY, CARE, chestTight, cleanAnswers, FIRST_NIGHT, group, heard, HURT_YOURSELF, nameOf, ONLY, report, STEPS, TIGHT_CHEST, validAge, validName, visible, type Answers, type Step } from "@/lib/check";
 import { site, talkHref } from "@/lib/site";
 import { BodyMap } from "./BodyMap";
 import { Logo } from "./Logo";
@@ -439,7 +439,7 @@ function Support({ text }: { text: string }) {
       <h2>You don&apos;t have to carry this alone</h2>
       <p>{text}</p>
       <a href="https://findahelpline.com" target="_blank" rel="noreferrer" className="btn">Find a free support line</a>
-      <p className="fine">If you ever feel you might hurt yourself, call your local emergency number or go to the nearest hospital now.</p>
+      <p className="fine">{HURT_YOURSELF}</p>
     </div>
   );
 }

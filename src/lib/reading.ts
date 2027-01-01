@@ -1,4 +1,4 @@
-import { ageFrom, and, chestTight, list, yearsAt, type Answers, type Area, type AreaKey, type Report } from "@/lib/check";
+import { ageFrom, and, chestTight, list, stopsForBreath, yearsAt, type Answers, type Area, type AreaKey, type Report } from "@/lib/check";
 
 /**
  * The long form of the report, used in the emailed PDF: what each area means, what we'd track, where to start, and
@@ -22,7 +22,11 @@ const say = (v: unknown, m: Record<string, string>) => m[String(v)] ?? "";
 
 export function readings(a: Answers, r: Report): Reading[] {
   const told = list(a.told), fam = list(a.family), diff = list(a.different);
-  const chest = chestTight(a), careful = chest || told.includes("heart") || r.mode === "doctor";
+  const chest = chestTight(a), stops = stopsForBreath(a);
+  const watched = told.some((t) => ["bp", "chol", "heart"].includes(t));
+  // No exercise advice until a doctor has looked: chest symptoms, a heart condition, stopping for breath, or a condition nobody is treating.
+  const careful = chest || told.includes("heart") || r.mode === "doctor" || stops || (watched && a.care === "no");
+  const tightWord = a.why === "chest" || a.chest === "active" || a.chest === "rest" || ["heart", "lungs"].some((p) => list(a[`care-${p}`])[0] === "tight");
   const low = r.mode === "support" || Number(a.interest ?? 0) + Number(a.low ?? 0) >= 3;
   const breathless = a.stairs !== "chat";
 
@@ -85,17 +89,18 @@ export function readings(a: Answers, r: Report): Reading[] {
     }),
     heart: (x) => ({
       told: [
-        chest ? "Your chest feels tight at times" : "",
+        chest ? (tightWord ? "Your chest feels tight at times" : "You have pain in your chest at times") : "",
         say(a.stairs, { chat: "Three flights of stairs are no trouble", breath: "Three flights leave you a bit breathless", rest: "You stop for a rest on three flights", down: "You'd rather skip three flights of stairs" }),
         told.some((t) => ["bp", "chol", "heart"].includes(t)) ? `A doctor has mentioned ${and([told.includes("bp") ? "blood pressure" : "", told.includes("chol") ? "cholesterol" : "", told.includes("heart") ? "your heart" : ""].filter(Boolean))}${a.care === "no" ? ", and nobody is looking after it with you now" : ""}` : "",
         fam.includes("heart") ? "Someone close to you had a heart attack or stroke before 60" : "",
       ],
       means: chest
-        ? "A tight chest can come from many things, including muscles, stomach acid and worry. It can also come from the heart, so it's the one thing here that needs a doctor to look at it in person, this week. Our report can't tell you which it is."
+        ? "Chest pain or tightness can come from many things, including muscles, stomach acid and worry. It can also come from the heart, so it's the one thing here that needs a doctor to look at it in person, this week. Our report can't tell you which it is."
         : x.label === "well"
-          ? "Your heart and lungs seem to cope well with everyday effort. What this can't show is your blood pressure or cholesterol. Both can be high for years while you feel completely fine, so feeling well is a good sign but not the full story."
+          ? `${a.stairs === "rest" || a.stairs === "down" ? "The stairs are hard for you, though not because of your breathing or your chest." : "Your heart and lungs seem to cope well with everyday effort."} What this can't show is your blood pressure or cholesterol. Both can be high for years while you feel completely fine, so feeling well is a good sign but not the full story.`
           : `${breathless ? "Getting breathless on the stairs can simply mean you're out of practice. It can also mean your heart, lungs or blood are working harder than they should to carry oxygen. " : "Your heart and lungs seem to cope well with everyday effort, which is a good sign. "}${told.some((t) => ["bp", "chol", "heart"].includes(t)) ? "What a doctor has already mentioned matters here, because blood pressure and cholesterol do their damage quietly. " : ""}${fam.includes("heart") ? "Your family history means it's worth looking earlier than most people do. " : ""}The only way to know is to measure.`,
       start: chest ? "See a doctor this week, and take this report with you. If it happens now, or comes with sweating or breathlessness, call your local emergency number."
+        : stops ? "Tell a doctor about the breathlessness, and ask them to check your blood pressure and your blood count. Until then, take the stairs at your own pace."
         : careful ? "Ask your doctor to go through your numbers with you, and what they should be."
         : x.label === "well" ? "Get your blood pressure checked once this year, even though you feel fine. Many pharmacies do it in five minutes." : "Get your blood pressure checked this month at a pharmacy. Take the stairs for one floor each day, and add a floor when it feels easy.",
       markers: [
@@ -134,6 +139,7 @@ export function readings(a: Answers, r: Report): Reading[] {
           ? `Sleep is when your body repairs itself, steadies your blood sugar and clears your mind. ${a.hours === "5" ? "You're coping well on five or six hours, but most adults do best on seven to nine. The cost of short sleep often shows up slowly." : "You seem to be getting what you need from it, and that supports almost everything else in this report."}`
           : `Short or broken sleep adds up. It can raise your blood pressure, make you hungrier and leave you foggy by the afternoon. ${diff.includes("tired") || a.morning === "none" || a.three === "fight" ? "But when tiredness doesn't lift after rest, sleep may not be the whole reason. Low iron, a slow thyroid and high blood sugar all feel like simple tiredness, and each is easy to miss." : "Most adults do best on seven to nine hours."}`,
       start: a.snore === "yes" && a.morning === "none" ? "Tell a doctor about the snoring and ask about a sleep test. Sleeping on your side can help while you wait."
+        : a.snore === "yes" ? "Mention the snoring next time you see a doctor. Sleeping on your side can help."
         : x.label === "well" && a.hours !== "5" ? "Keep your wake-up time the same at weekends. It protects the sleep you already have." : a.hours === "4" || a.hours === "5" ? "Go to bed thirty minutes earlier for the next two weeks, with your phone out of reach. Notice what changes by 3pm." : "Get daylight in the first hour after you wake, and stop coffee after lunch. Give it two weeks.",
       markers: [
         ["Ferritin", "Your iron store. It can run low long before you become anaemic, and it leaves you tired."],
@@ -192,12 +198,12 @@ export function ageStory(r: Report): AgeStory {
   const how = [up.length ? `${yearsWords(added)} added` : "", down.length ? `${yearsWords(off)} taken off` : ""].filter(Boolean).join(" and ");
   const sum = plain
     ? `${cap(how)} brings you to about ${r.bodyAge}.`
-    : r.heavy && total < 0
-      ? `${cap(how)} would make you look younger than ${r.age}. We don't show that when something you told us needs attention first, so we've kept it at ${r.bodyAge}.`
+    : r.floor && total < 0
+      ? `${cap(how)} would make you look younger than ${r.age}. We don't show a younger age when something you told us matters more than the number, so we've kept it at ${r.bodyAge}.`
       : `${cap(how)}. We keep the estimate within a sensible range, so we show ${r.bodyAge}.`;
   // What the same sum would say if the heaviest areas looked well. Arithmetic, not a promise.
   const worst = up.filter((x) => x.label !== "well").slice(0, 2);
-  const better = ageFrom(r.age, total - worst.reduce((s, x) => s + x.years - yearsAt(x.key, 75), 0), r.heavy);
+  const better = ageFrom(r.age, total - worst.reduce((s, x) => s + x.years - yearsAt(x.key, 75), 0), r.floor);
   const next = worst.length && better < r.bodyAge && !r.heavy
     ? `If ${and(worst.map((x) => x.name.toLowerCase()))} looked well next time, the same sum would give about ${better}.`
     : r.heavy ? "The number matters less than the next step. Start with what we've marked for a closer look." : worst.length ? `The place to start is ${worst[0].name.toLowerCase()}.` : "Nothing here is pulling you up. The aim now is to keep it that way.";
