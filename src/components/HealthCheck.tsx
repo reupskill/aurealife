@@ -146,12 +146,12 @@ export function HealthCheck({ friend = false }: { friend?: boolean }) {
   return <div ref={top} data-ph-block>{body}</div>;
 }
 
-function Cover({ photo, position, title, text, children, breathe }: { photo: string; position: string; title: string; text: string; children: ReactNode; breathe?: boolean }) {
+function Cover({ photo, position, title, text, children, breathe, label }: { label?: string; photo: string; position: string; title: string; text: string; children: ReactNode; breathe?: boolean }) {
   return (
     <div className={breathe ? "ck-cover ck-breathe" : "ck-cover"}>
       <Photo name={photo} alt="" position={position} priority />
       <a href="/" className="logo logo-light" aria-label="Aurea home"><Logo /></a>
-      <div className="ck-cover-in"><h1 tabIndex={-1}>{title}</h1><p>{text}</p>{children}</div>
+      <div className="ck-cover-in">{label ? <p className="ck-tag">{label}</p> : null}<h1 tabIndex={-1}>{title}</h1><p>{text}</p>{children}</div>
     </div>
   );
 }
@@ -160,10 +160,11 @@ function Start({ friend, onStart }: { friend: boolean; onStart: () => void }) {
   return (
     <Cover
       photo={friend ? "group-hug" : "away-call"} position={friend ? "45% 60%" : "42% 40%"}
+      label="The free Healthy Years Check · 3 minutes"
       title={friend ? "Someone wants more healthy years for you." : "Hi. How are you, really?"}
-      text={friend ? "They've just checked theirs. Now it's your turn." : "Let's talk, the way friends do."}
+      text={friend ? "They've just checked theirs. Now it's your turn. Answer a few questions and get your score and body age." : "Answer a few questions, the way friends talk, and get your Healthy Years Score and body age."}
     >
-      <button type="button" className="btn" onClick={onStart}>Let&apos;s talk</button>
+      <button type="button" className="btn" onClick={onStart}>Start my free check</button>
       <p className="fine">Not suited to pregnancy.</p>
     </Cover>
   );
@@ -444,7 +445,7 @@ function Support({ text }: { text: string }) {
   );
 }
 
-const MESSAGE = `I just checked my healthy years, because I want more of them. I want that for you too. It takes six minutes: ${site.domain}/check`;
+const MESSAGE = `I just checked my healthy years, because I want more of them. I want that for you too. It takes three minutes: ${site.domain}/check`;
 
 function Share({ sex, close }: { sex: "f" | "m"; close: () => void }) {
   const [text, setText] = useState(MESSAGE);

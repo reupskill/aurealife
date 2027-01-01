@@ -10,15 +10,17 @@ export function StartBand() {
         <Photo name="one-tube" alt="One Aurea sample tube with a yellow cap" position="50% 40%" sizes="(max-width: 860px) 100vw, 50vw" />
         <div>
           <h2 id="draw-h" className="d2">One draw. More healthy years.</h2>
-          <p className="lede">One blood draw to start. We take it from there.</p>
+          <p className="lede">One blood draw to start. Before your draw, take the free Healthy Years Check, so we already know how you feel.</p>
+          <Link href="/health-check" className="btn btn-ink">Take the check before your draw</Link>
         </div>
       </section>
       <section className="pair-check" aria-labelledby="check-h">
         <Photo name="away-call" alt="A woman on a bench outside, smiling at her phone" position="42% 30%" sizes="(max-width: 860px) 100vw, 50vw" />
         <div>
-          <h2 id="check-h" className="d2">How are you, really?</h2>
-          <p className="lede">Do the free Healthy Years Check now. It takes six minutes.</p>
-          <Link href="/health-check" className="btn">Let&apos;s talk</Link>
+          <p className="ck-tag">Free · 3 minutes</p>
+          <h2 id="check-h" className="d2">Take the Healthy Years Check.</h2>
+          <p className="lede">How are you, really? Answer a few questions and get your score and body age.</p>
+          <Link href="/health-check" className="btn">Start my free check</Link>
         </div>
       </section>
     </div>
