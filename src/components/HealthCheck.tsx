@@ -160,7 +160,7 @@ function Start({ friend, onStart }: { friend: boolean; onStart: () => void }) {
   return (
     <Cover
       photo={friend ? "group-hug" : "away-call"} position={friend ? "45% 60%" : "42% 40%"}
-      label="The free Healthy Years Check · 6 minutes"
+      label="The free Healthy Years Check · 3 minutes"
       title={friend ? "Someone wants more healthy years for you." : "Hi. How are you, really?"}
       text={friend ? "They've just checked theirs. Now it's your turn. Answer a few questions and get your score and body age." : "Answer a few questions, the way friends talk, and get your Healthy Years Score and body age."}
     >
@@ -445,7 +445,7 @@ function Support({ text }: { text: string }) {
   );
 }
 
-const MESSAGE = `I just checked my healthy years, because I want more of them. I want that for you too. It takes six minutes: ${site.domain}/check`;
+const MESSAGE = `I just checked my healthy years, because I want more of them. I want that for you too. It takes three minutes: ${site.domain}/check`;
 
 function Share({ sex, close }: { sex: "f" | "m"; close: () => void }) {
   const [text, setText] = useState(MESSAGE);

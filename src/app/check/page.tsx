@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HealthCheckView } from "@/views/HealthCheckView";
 
 const title = "Someone wants more healthy years for you";
-const description = "They've just checked theirs. Now it's your turn. It takes six minutes.";
+const description = "They've just checked theirs. Now it's your turn. It takes three minutes.";
 
 // Where the shared card and message lead. It never says who sent it, to keep their health private.
 export const metadata: Metadata = {

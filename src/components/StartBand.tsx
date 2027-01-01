@@ -17,7 +17,7 @@ export function StartBand() {
       <section className="pair-check" aria-labelledby="check-h">
         <Photo name="away-call" alt="A woman on a bench outside, smiling at her phone" position="42% 30%" sizes="(max-width: 860px) 100vw, 50vw" />
         <div>
-          <p className="ck-tag">Free · 6 minutes</p>
+          <p className="ck-tag">Free · 3 minutes</p>
           <h2 id="check-h" className="d2">Take the Healthy Years Check.</h2>
           <p className="lede">How are you, really? Answer a few questions and get your score and body age.</p>
           <Link href="/health-check" className="btn">Start my free check</Link>
