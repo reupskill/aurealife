@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 import { utm } from "@/lib/canvas";
-import { answered, BODY, CARE, chestTight, cleanAnswers, FIRST_NIGHT, group, heard, HURT_YOURSELF, nameOf, ONLY, report, STEPS, TIGHT_CHEST, validAge, validName, visible, type Answers, type Step } from "@/lib/check";
+import { answered, BODY, CARE, chestLine, chestTight, cleanAnswers, FIRST_NIGHT, group, heard, HURT_YOURSELF, nameOf, ONLY, report, STEPS, validAge, validName, visible, type Answers, type Step } from "@/lib/check";
 import { site, talkHref } from "@/lib/site";
 import { BodyMap } from "./BodyMap";
 import { Logo } from "./Logo";
@@ -213,7 +213,7 @@ function Ask({ step, a, prev, onAnswer }: { step: Step; a: Answers; prev?: Step;
     <div className="ck-ask">
       {photo ? <div className="ck-photo"><Photo name={photo.name} alt="" position={photo.position} sizes="390px" /></div> : null}
       {prev ? <p className="ck-said"><span className="sr-only">You said: </span>{labels(prev, a)}</p> : null}
-      {tight ? <p className="ck-tight">{TIGHT_CHEST}</p> : reply ? <p className="ck-reply">{reply}</p> : null}
+      {tight ? <p className="ck-tight">{chestLine(a)}</p> : reply ? <p className="ck-reply">{reply}</p> : null}
       <h2 tabIndex={-1}>{step.ask}</h2>
       {step.help ? <p className="ck-help">{step.help}</p> : null}
 

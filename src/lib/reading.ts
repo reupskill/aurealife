@@ -95,11 +95,11 @@ export function readings(a: Answers, r: Report): Reading[] {
         fam.includes("heart") ? "Someone close to you had a heart attack or stroke before 60" : "",
       ],
       means: chest
-        ? "Chest pain or tightness can come from many things, including muscles, stomach acid and worry. It can also come from the heart, so it's the one thing here that needs a doctor to look at it in person, this week. Our report can't tell you which it is."
+        ? "Chest pain or tightness can come from many things, including muscles, stomach acid and worry. It can also come from the heart, so it's the one thing here that needs a doctor to look at it in person. Our report can't tell you which it is."
         : x.label === "well"
           ? `${a.stairs === "rest" || a.stairs === "down" ? "The stairs are hard for you, though not because of your breathing or your chest." : "Your heart and lungs seem to cope well with everyday effort."} What this can't show is your blood pressure or cholesterol. Both can be high for years while you feel completely fine, so feeling well is a good sign but not the full story.`
           : `${breathless ? "Getting breathless on the stairs can simply mean you're out of practice. It can also mean your heart, lungs or blood are working harder than they should to carry oxygen. " : "Your heart and lungs seem to cope well with everyday effort, which is a good sign. "}${told.some((t) => ["bp", "chol", "heart"].includes(t)) ? "What a doctor has already mentioned matters here, because blood pressure and cholesterol do their damage quietly. " : ""}${fam.includes("heart") ? "Your family history means it's worth looking earlier than most people do. " : ""}The only way to know is to measure.`,
-      start: chest ? "See a doctor this week, and take this report with you. If it happens now, or comes with sweating or breathlessness, call your local emergency number."
+      start: chest ? `See a doctor ${a.chest === "rest" ? "today" : "this week"}, and take this report with you. If it happens now, or comes with sweating or breathlessness, call your local emergency number.`
         : stops ? "Tell a doctor about the breathlessness, and ask them to check your blood pressure and your blood count. Until then, take the stairs at your own pace."
         : careful ? "Ask your doctor to go through your numbers with you, and what they should be."
         : x.label === "well" ? "Get your blood pressure checked once this year, even though you feel fine. Many pharmacies do it in five minutes." : "Get your blood pressure checked this month at a pharmacy. Take the stairs for one floor each day, and add a floor when it feels easy.",

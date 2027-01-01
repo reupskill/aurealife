@@ -70,6 +70,9 @@ const joke = (a: Answers, funny: string, plain = "Thank you.") => (serious(a) ? 
 
 /** Shown wherever low mood is answered: the page, the PDF and the email. */
 export const HURT_YOURSELF = "If you ever feel you might hurt yourself, call your local emergency number or go to the nearest hospital now.";
+export const CHEST_AT_REST = "Chest pain or tightness while you're resting needs a doctor today. If it's happening now, or comes with sweating, breathlessness or pain in your arm or jaw, call your local emergency number.";
+/** The line for this person's chest answers: today when it comes at rest, this week otherwise. */
+export const chestLine = (a: Answers) => (a.chest === "rest" ? CHEST_AT_REST : TIGHT_CHEST);
 export const TIGHT_CHEST = "Chest pain or tightness is worth seeing a doctor about this week. If it's happening now, call your local emergency number.";
 
 const CARE_STEPS: Step[] = BODY.map((b) => ({
@@ -320,8 +323,10 @@ export function report(a: Answers): Report {
   else add("mind", "well", mind, "", a.people === "many" ? "You have people to call on a bad day" : "Worries don't hold on to you for long");
 
   // Strength and balance
+  const unsteady = age >= 65 && a.balance === "stop";
   const str = mean(pickv(a.balance, { easy: 1, wobble: 0.55, stop: 0.15 }), pickv(a.breath, { week: 1, month: 0.65, cant: 0.15 }), a.why === "legs" ? 0.3 : 0.8);
-  if (a.balance === "stop" || a.why === "legs" || (a.breath === "cant" && a.balance !== "easy")) add("strength", "eye", str, a.balance === "stop" ? "Ten seconds on one leg was hard to hold." : a.why === "legs" ? "Your legs ache on the stairs." : "It's been a while since you moved enough to get out of breath.", "");
+  if (unsteady) add("strength", "look", str, "Ten seconds on one leg was hard to hold, and at your age that's worth a doctor's check.", "");
+  else if (a.balance === "stop" || a.why === "legs" || (a.breath === "cant" && a.balance !== "easy")) add("strength", "eye", str, a.balance === "stop" ? "Ten seconds on one leg was hard to hold." : a.why === "legs" ? "Your legs ache on the stairs." : "It's been a while since you moved enough to get out of breath.", "");
   else add("strength", "well", str, "", a.balance === "easy" ? "You're steady on your feet" : "You still get moving");
 
   // Smoking and alcohol: the heavier of the two decides, so one can't hide the other
@@ -341,7 +346,8 @@ export function report(a: Answers): Report {
   const heartTold = told.includes("heart"), watch = heartTold || told.includes("bp") || told.includes("chol");
   const what = and(told.filter((x) => ["bp", "chol", "heart"].includes(x)).map((x) => TOLD[x]));
   const heart = mean(pickv(a.stairs, { chat: 1, breath: 0.7, rest: 0.3, down: 0.25 }), watch ? (uncared ? 0.1 : 0.4) : 0.9, fam.includes("heart") ? 0.4 : 0.85, chest ? 0 : 0.9);
-  if (chest) add("heart", "look", heart, chestIsTight(a) ? "Your chest feels tight at times, and that's worth a doctor's time this week." : "You told us about pain in your chest, and that's worth a doctor's time this week.", "");
+  const when = a.chest === "rest" ? "today" : "this week";
+  if (chest) add("heart", "look", heart, chestIsTight(a) ? `Your chest feels tight at times, and that's worth a doctor's time ${when}.` : `You told us about pain in your chest, and that's worth a doctor's time ${when}.`, "");
   else if (watch && uncared) add("heart", "look", heart, `A doctor has mentioned ${what}, and nobody is looking after it with you now.`, "");
   else if (stops) add("heart", "look", heart, "You have to stop for breath on the stairs, and that's worth a doctor's time.", "");
   else if (breathless) add("heart", "eye", heart, "Stairs shouldn't leave you this breathless.", "");
@@ -353,7 +359,7 @@ export function report(a: Answers): Report {
   const food = mean(pickv(a.plate, { veg: 1, meat: 0.8, carb: 0.45, fried: 0.1 }), pickv(a.drink, { water: 1, tea: 0.8, sweet: 0.1 }));
   const plate = a.plate === "fried" ? "fried or packaged food filled most of your plate" : a.plate === "carb" ? "rice, bread or swallow filled most of your plate" : "";
   if (food < 0.63) add("food", "eye", food, `${[plate, a.drink === "sweet" ? "you had something sweet to drink" : ""].filter(Boolean).join(", and ").replace(/^./, (c) => c.toUpperCase())}.`, "");
-  else add("food", "well", food, "", "You eat well");
+  else add("food", "well", food, "", "Your last meal was a good one");
 
   // Energy and sleep
   const tired = diff.includes("tired") || diff.includes("sleep");
@@ -399,6 +405,10 @@ export function report(a: Answers): Report {
   if (unwell) extra.push({ title: "How you've been", label: lasting ? "look" : "eye", line: lasting ? "You haven't felt like yourself for more than a month, and that deserves a doctor's time." : "You haven't felt like yourself lately. If it doesn't lift in a few weeks, see a doctor." });
   const untold = told.includes("else") && uncared;
   if (untold) extra.push({ title: "What your doctor told you", label: "look", line: "Something was worth watching, and nobody is looking after it with you now." });
+  // Someone who knows them well is worried, which often comes before the person notices anything.
+  if (a.knows === "go") extra.push({ title: "Someone close to you", label: "eye", line: "The person who knows you best wants you to get checked. People close to us often notice a change first, so it's worth listening." });
+  if (a.meds === "3") extra.push({ title: "Your medicines", label: "eye", line: "You take three or more medicines every day. Ask a doctor or pharmacist to go through them with you once a year." });
+  if (age >= 40 && (a.blood === "long" || a.blood === "never")) extra.push({ title: "Your last blood test", label: "eye", line: a.blood === "never" ? "You've never had a blood test. From 40, a check every year or two is a good habit." : "Your last blood test was more than three years ago. From 40, a check every year or two is a good habit." });
   if (fam.includes("cancer")) extra.push({ title: "Your family", label: "eye", line: "Cancer runs in your family, so it's worth looking early." });
 
   const well = out.filter((x) => x.label === "well").length;
@@ -413,7 +423,7 @@ export function report(a: Answers): Report {
   const heavy = habits < 0.3 || chest || thin || low || (heartTold && uncared) || look > 0;
   if (heavy) score = Math.min(score, 69);
   // Smoking, heavy drinking and a condition a doctor has named can't be cancelled out by good answers elsewhere.
-  const floor = heavy || a.smoke === "some" || a.smoke === "daily" || a.alcohol === "3" || watch || sugarTold;
+  const floor = heavy || a.smoke === "some" || a.smoke === "daily" || a.alcohol === "3" || watch || sugarTold || a.meds === "1" || a.meds === "3";
   const bodyAge = ageFrom(age, years, floor);
 
   const mode = chest || thin ? "doctor" : low ? "support" : look + eye === 0 ? "well" : "calm";
@@ -424,8 +434,8 @@ export function report(a: Answers): Report {
     : mode === "support" ? "You've been carrying a lot. This is common, and it gets easier with help."
     : `${well ? `${wellWords} ` : ""}${look ? `${things(look, well)} ${look === 1 ? "is" : "are"} worth a closer look` : `${things(eye, well)} ${eye === 1 ? "is" : "are"} worth keeping an eye on`}, and we can do that with you.`;
 
-  const soon = sugarLook || ache || untold || (watch && uncared) || stops || (unwell && lasting) || (diff.includes("tired") && lasting);
-  const doctor = chest ? `${TIGHT_CHEST}${thin ? " Tell them about the weight you've lost too." : ""}`
+  const soon = sugarLook || ache || untold || (watch && uncared) || stops || unsteady || (unwell && lasting) || (diff.includes("tired") && lasting);
+  const doctor = chest ? `${chestLine(a)}${thin ? " Tell them about the weight you've lost too." : ""}`
     : thin ? "See a doctor this week about the weight you've lost. Don't wait for your place."
     : low ? "Please talk to a doctor or a counsellor soon. You don't have to wait for us."
     : soon ? "See a doctor about these in the next week or two, while you wait for your place."
